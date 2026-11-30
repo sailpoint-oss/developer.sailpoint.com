@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import type {ListingItem} from './ListingPage';
+import {DISCOURSE_BASE, DISCOURSE_ORIGIN} from '../community/types';
 
 /**
  * The landing pages come from the build. When a page opens, this hook loads
@@ -8,12 +9,12 @@ import type {ListingItem} from './ListingPage';
  *     their cards link to the forum until the next build.
  *   - updates the comment counts of the other cards.
  *
- * In production the forum is on the same origin (/discuss). On localhost the
- * forum blocks the request (CORS), and the page keeps the build content.
+ * The forum address comes from DISCOURSE_BASE. On localhost the forum blocks
+ * the request (CORS), and the page keeps the build content.
  */
 
-const ORIGIN = 'https://developer.sailpoint.com';
-const BASE = `${ORIGIN}/discuss`;
+const ORIGIN = DISCOURSE_ORIGIN;
+const BASE = DISCOURSE_BASE;
 
 interface ListedTopic {
   id: number;

@@ -136,3 +136,6 @@ yarn.lock
 .cursor/
 
 sdk-repos/
+
+# Certificates for scripts/test-auth-local.sh
+/.local-auth/

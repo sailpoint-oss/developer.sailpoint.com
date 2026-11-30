@@ -2,19 +2,31 @@
  * Discourse is the content store for community pages. The reader never sees
  * the forum: this module calls the Discourse API from our own pages.
  *
- * In production the pages and Discourse share one origin (developer.sailpoint.com),
- * so the browser sends the forum session cookie with these requests. On
- * localhost the forum blocks the requests (CORS), so the page acts as if the
- * reader is logged out.
+ * The forum session is the site session. The browser sends the forum session
+ * cookie with these requests when the page and the forum are on the same site
+ * (sailpoint.com): either the same origin (developer.sailpoint.com/discuss) or
+ * a subdomain (community.sailpoint.com). On a subdomain, the forum must allow
+ * this origin in its CORS settings. On localhost the browser does not send the
+ * cookie, so the page acts as if the reader is logged out.
  */
 import {useEffect, useState} from 'react';
-import {DISCOURSE_BASE} from './types';
+import {DISCOURSE_BASE, DISCOURSE_ORIGIN, SITE_API} from './types';
+
+/** A forum group that the reader is a member of. */
+export interface ForumGroup {
+  id: number;
+  name: string;
+}
 
 export interface ForumUser {
   id: number;
   username: string;
   name: string;
   avatar: string;
+  admin: boolean;
+  moderator: boolean;
+  /** The groups the reader is a member of and can see. */
+  groups: ForumGroup[];
 }
 
 /** A reply that Discourse returns after the reader posts one. */
@@ -33,8 +45,15 @@ const LIKE = 2; // Discourse post action type for "like".
 
 const avatarUrl = (template: string, size = 96) => {
   const url = template.replace('{size}', String(size));
-  return url.startsWith('/') ? `https://developer.sailpoint.com${url}` : url;
+  return url.startsWith('/') ? `${DISCOURSE_ORIGIN}${url}` : url;
 };
+
+/** The forum answered with an error status. */
+class ForumHttpError extends Error {
+  constructor(path: string, readonly status: number) {
+    super(`${path}: HTTP ${status}`);
+  }
+}
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${DISCOURSE_BASE}${path}`, {
@@ -42,7 +61,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     ...init,
     headers: {Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...init.headers},
   });
-  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  if (!res.ok) throw new ForumHttpError(path, res.status);
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
@@ -64,40 +83,159 @@ async function write<T>(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: 
 // The reader
 // ---------------------------------------------------------------------------
 
-// One request per page load, however many components ask.
-let currentUser: Promise<ForumUser | null> | null = null;
-function loadUser(): Promise<ForumUser | null> {
-  currentUser ??= request<{current_user?: {id: number; username: string; name?: string; avatar_template: string}}>(
-    '/session/current.json',
-  )
-    .then(({current_user: u}) =>
-      u ? {id: u.id, username: u.username, name: u.name || u.username, avatar: avatarUrl(u.avatar_template)} : null,
-    )
-    .catch(() => null);
-  return currentUser;
+// The forum session is the site session. Every component that asks for the
+// reader shares this one store, so the header avatar, the comment box and the
+// notification buttons always agree. The store asks the forum once per page
+// load, and again when the reader comes back to the tab, because the reader
+// can log in or out in another tab.
+
+interface CurrentUserJson {
+  current_user?: {
+    id: number;
+    username: string;
+    name?: string;
+    avatar_template: string;
+    admin?: boolean;
+    moderator?: boolean;
+    groups?: {id: number; name: string}[];
+  };
 }
 
-/** The logged-in reader. `undefined` while loading, `null` when logged out. */
+/** How long a session check stays fresh before a returning tab checks again. */
+const RECHECK_AFTER_MS = 60_000;
+
+let reader: ForumUser | null | undefined = undefined;
+let checkedAt = 0;
+let checking: Promise<ForumUser | null> | null = null;
+const listeners = new Set<() => void>();
+
+function setReader(next: ForumUser | null): void {
+  checkedAt = Date.now();
+  if (next?.id !== reader?.id) {
+    // Another reader, or none: the CSRF token and the per-reader topic state
+    // (likes, notification levels) belong to the old session.
+    csrfToken = null;
+    topics.clear();
+  }
+  reader = next;
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Asks the forum who the reader is, and updates every component that shows
+ * the reader. Resolves to `null` when the reader is logged out.
+ */
+export function refreshForumUser(): Promise<ForumUser | null> {
+  checking ??= request<CurrentUserJson>('/session/current.json')
+    .then(({current_user: u}): ForumUser | null =>
+      u
+        ? {
+            id: u.id,
+            username: u.username,
+            name: u.name || u.username,
+            avatar: avatarUrl(u.avatar_template),
+            admin: Boolean(u.admin),
+            moderator: Boolean(u.moderator),
+            groups: (u.groups ?? []).map(({id, name}) => ({id, name})),
+          }
+        : null,
+    )
+    // The forum answers 404 when nobody is logged in. Without an answer (no
+    // network, or CORS on localhost) keep what we knew, or treat the reader
+    // as logged out.
+    .catch((error) => (error instanceof ForumHttpError ? null : (reader ?? null)))
+    .then((user) => {
+      checking = null;
+      setReader(user);
+      return user;
+    });
+  return checking;
+}
+
+function recheckWhenVisible(): void {
+  if (document.visibilityState === 'visible' && Date.now() - checkedAt > RECHECK_AFTER_MS) {
+    refreshForumUser();
+  }
+}
+
+function subscribe(listener: () => void): () => void {
+  if (listeners.size === 0) document.addEventListener('visibilitychange', recheckWhenVisible);
+  listeners.add(listener);
+  if (reader === undefined) refreshForumUser();
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) document.removeEventListener('visibilitychange', recheckWhenVisible);
+  };
+}
+
+/**
+ * The logged-in reader. `undefined` while loading (and during server
+ * rendering), `null` when logged out.
+ */
 export function useForumUser(): ForumUser | null | undefined {
+  // Start at `undefined` on every render before mount, so the first client
+  // render matches the server render.
   const [user, setUser] = useState<ForumUser | null | undefined>(undefined);
   useEffect(() => {
-    let cancelled = false;
-    loadUser().then((u) => !cancelled && setUser(u));
-    return () => {
-      cancelled = true;
-    };
+    const update = () => setUser(reader);
+    const unsubscribe = subscribe(update);
+    update();
+    return unsubscribe;
   }, []);
   return user;
 }
 
 /**
- * Sends the reader to the SailPoint sign-in page and back to this page.
- * Discourse reads the `destination_url` cookie after sign-in and redirects
- * there. That works only when the page and the forum share an origin.
+ * The names of the forum groups the reader is a member of. `undefined` while
+ * loading, an empty list when logged out.
+ *
+ * Use this to show or hide parts of a page. It does not protect content: the
+ * site is static, so everything on a page is in the files the browser loads.
+ */
+export function useForumGroups(): string[] | undefined {
+  const user = useForumUser();
+  if (user === undefined) return undefined;
+  return user?.groups.map((group) => group.name) ?? [];
+}
+
+/** True when the reader is a member of at least one of the named groups. */
+export function isInGroup(user: ForumUser | null | undefined, ...groupNames: string[]): boolean {
+  return Boolean(user?.groups.some((group) => groupNames.includes(group.name)));
+}
+
+/** The OmniAuth provider that the forum uses to sign readers in. */
+const SIGN_IN_PROVIDER = 'oidc';
+
+/**
+ * Sends the reader to the SailPoint sign-in page and back to this page. The
+ * reader does not see the forum.
+ *
+ * The site API (backend/src/discourse-sso) runs the round trip, so it works
+ * when the forum is on this origin and when it has its own domain. Builds
+ * without the site API go to the forum directly. That works only when the
+ * page and the forum share an origin.
+ *
+ * Takes no arguments, so it can be an event handler (`onClick={logIn}`).
  */
 export function logIn(): void {
-  document.cookie = `destination_url=${encodeURIComponent(window.location.href)}; path=/; SameSite=Lax`;
-  window.location.assign(`${DISCOURSE_BASE}/login`);
+  const here = window.location.href;
+  // The forum reads this cookie after sign-in when it shares the origin.
+  document.cookie = `destination_url=${encodeURIComponent(here)}; path=/; SameSite=Lax`;
+  window.location.assign(
+    SITE_API
+      ? `${SITE_API}sso/login?return_to=${encodeURIComponent(here)}`
+      : `${DISCOURSE_BASE}/auth/${SIGN_IN_PROVIDER}?origin=${encodeURIComponent(here)}`,
+  );
+}
+
+/**
+ * Ends the forum session and shows every component the logged-out state. The
+ * SailPoint sign-in session stays, so the next log in is quick.
+ */
+export async function logOut(): Promise<void> {
+  if (!reader) return;
+  await write('DELETE', `/session/${encodeURIComponent(reader.username)}`);
+  setReader(null);
 }
 
 // ---------------------------------------------------------------------------

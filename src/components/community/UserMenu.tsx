@@ -1,13 +1,13 @@
 import React, {useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import {logIn, logOut, refreshForumUser, useForumUser} from './forum';
-import {DISCOURSE_BASE} from './types';
 import styles from './userMenu.module.css';
 
 /**
  * The reader's place in the site header. A logged-out reader gets a "Log in"
- * button. A logged-in reader gets their avatar, which opens a menu with links
- * to their forum profile and a "Log out" button.
+ * button. A logged-in reader gets their avatar, which opens a menu with their
+ * name and a "Log out" button. The menu has no links to the forum, so readers
+ * stay on the site. Add links here when the site has its own account pages.
  *
  * The forum session is the site session (see forum.ts), so this menu and the
  * comment boxes always show the same reader.
@@ -56,7 +56,6 @@ export default function UserMenu(): JSX.Element {
     );
   }
 
-  const profile = `${DISCOURSE_BASE}/u/${encodeURIComponent(user.username)}`;
   const signOut = async () => {
     setLeaving(true);
     try {
@@ -87,15 +86,6 @@ export default function UserMenu(): JSX.Element {
           <div className={styles.name}>{user.name}</div>
           <div className={styles.username}>@{user.username}</div>
         </div>
-        <a className="dropdown__link" role="menuitem" href={`${profile}/summary`}>
-          Profile
-        </a>
-        <a className="dropdown__link" role="menuitem" href={`${profile}/notifications`}>
-          Notifications
-        </a>
-        <a className="dropdown__link" role="menuitem" href={`${profile}/preferences`}>
-          Preferences
-        </a>
         <hr className={styles.divider} />
         <button
           type="button"

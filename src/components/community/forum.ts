@@ -242,9 +242,25 @@ export async function logOut(): Promise<void> {
 // Topics, likes and replies
 // ---------------------------------------------------------------------------
 
+interface PostJson {
+  id: number;
+  post_number: number;
+  post_type: number;
+  username: string;
+  name?: string | null;
+  avatar_template: string;
+  created_at: string;
+  cooked: string;
+  user_title?: string | null;
+  flair_url?: string | null;
+  flair_name?: string | null;
+  hidden?: boolean;
+  actions_summary?: {id: number; count?: number; acted?: boolean}[];
+}
+
 interface TopicJson {
-  details?: {notification_level?: number};
-  post_stream: {posts: {id: number; actions_summary?: {id: number; acted?: boolean}[]}[]};
+  details?: {notification_level?: number; created_by?: {username: string}};
+  post_stream: {posts: PostJson[]; stream?: number[]};
 }
 
 // The like state and the notification level both come from the topic. Load it once.
@@ -252,6 +268,70 @@ const topics = new Map<number, Promise<TopicJson>>();
 function loadTopic(topicId: number): Promise<TopicJson> {
   if (!topics.has(topicId)) topics.set(topicId, request<TopicJson>(`/t/${topicId}.json`));
   return topics.get(topicId)!;
+}
+
+/** Discourse post type for a normal post (not a whisper or a moderator action). */
+const REGULAR_POST = 1;
+/** Discourse returns at most this many posts per request. */
+const POSTS_PER_REQUEST = 20;
+
+/** Points the root-relative links and images in forum HTML at the forum. */
+const absoluteHtml = (html: string) =>
+  html.replace(/(\s(?:src|href|srcset)=")\/(?!\/)/g, `$1${DISCOURSE_ORIGIN}/`);
+
+/** A comment as the forum has it now. */
+export interface LiveComment {
+  id: number;
+  number: number;
+  username: string;
+  name: string;
+  avatar: string;
+  createdAt: string;
+  /** HTML that Discourse made from the Markdown. Discourse sanitizes it. */
+  cooked: string;
+  likes: number;
+  isAuthor: boolean;
+  userTitle: string | null;
+  flair: {url: string; name: string} | null;
+}
+
+/**
+ * The comments of a topic as the forum has them now, oldest first. The page
+ * has a snapshot from the build. This adds comments from after the build and
+ * drops deleted ones. Shares the topic request with the like state.
+ */
+export async function liveComments(topicId: number): Promise<LiveComment[]> {
+  const topic = await loadTopic(topicId);
+  const posts = [...topic.post_stream.posts];
+  const loaded = new Set(posts.map((p) => p.id));
+  const missing = (topic.post_stream.stream ?? []).filter((id) => !loaded.has(id));
+  for (let i = 0; i < missing.length; i += POSTS_PER_REQUEST) {
+    const query = missing
+      .slice(i, i + POSTS_PER_REQUEST)
+      .map((id) => `post_ids[]=${id}`)
+      .join('&');
+    const more = await request<{post_stream: {posts: PostJson[]}}>(`/t/${topicId}/posts.json?${query}`);
+    posts.push(...more.post_stream.posts);
+  }
+  const op = topic.details?.created_by?.username ?? posts.find((p) => p.post_number === 1)?.username;
+  return posts
+    .filter((p) => p.post_number > 1 && p.post_type === REGULAR_POST && !p.hidden)
+    .sort((a, b) => a.post_number - b.post_number)
+    .map((p) => ({
+      id: p.id,
+      number: p.post_number,
+      username: p.username,
+      name: p.name || p.username,
+      avatar: avatarUrl(p.avatar_template),
+      createdAt: p.created_at,
+      cooked: absoluteHtml(p.cooked),
+      likes: p.actions_summary?.find((a) => a.id === LIKE)?.count ?? 0,
+      isAuthor: p.username === op,
+      userTitle: p.user_title || null,
+      flair: p.flair_url
+        ? {url: p.flair_url.startsWith('/') ? `${DISCOURSE_ORIGIN}${p.flair_url}` : p.flair_url, name: p.flair_name || ''}
+        : null,
+    }));
 }
 
 /** Ids of the posts in a topic that the logged-in reader liked. */
@@ -284,7 +364,7 @@ export async function createReply(topicId: number, raw: string, replyTo?: number
     name: p.name || p.username,
     avatar: avatarUrl(p.avatar_template),
     createdAt: p.created_at,
-    cooked: p.cooked,
+    cooked: absoluteHtml(p.cooked),
   };
 }
 

@@ -44,6 +44,14 @@ const SIGN_IN_PROVIDER = 'oidc';
 const NONCE_TTL_SECONDS = 10 * 60;
 /** Ties a login to the browser that started it. */
 const STATE_COOKIE = 'discourse_sso_state';
+/**
+ * The page of the newest login in this browser. Discourse can replay an older
+ * login: after sign-in it leaves an `authentication_data` cookie that points
+ * at the sign-in request, and only a forum page clears it. The next time the
+ * reader sees a forum page (its log in page, after a log out), the forum sends
+ * that old request again, so its answer carries the old page.
+ */
+const RETURN_COOKIE = 'discourse_sso_return';
 
 // ---------------------------------------------------------------------------
 // Configuration
@@ -97,7 +105,7 @@ export function safeReturnTo(raw, siteOrigins, localTestHost = '') {
 /**
  * A nonce that carries the return page. It is signed, so the callback can
  * trust the return page without storing anything. `state` is also set as a
- * cookie, and the callback requires both to match.
+ * cookie, so the callback can tell when the login finished in another browser.
  */
 export function makeNonce(secret, returnTo, now = Date.now()) {
   const state = randomBytes(16).toString('base64url');
@@ -106,7 +114,10 @@ export function makeNonce(secret, returnTo, now = Date.now()) {
   return {nonce: `${body}.${mac}`, state};
 }
 
-/** The return page and state of a nonce, or null when it is not valid. */
+/**
+ * The return page and state of a nonce, or null when its signature is wrong.
+ * `expired` is true when the reader took longer than NONCE_TTL_SECONDS.
+ */
 export function readNonce(secret, nonce, now = Date.now()) {
   const [body, mac, extra] = String(nonce || '').split('.');
   if (!body || !mac || extra !== undefined) return null;
@@ -115,8 +126,7 @@ export function readNonce(secret, nonce, now = Date.now()) {
   try {
     const {r, e, s} = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
     if (typeof r !== 'string' || typeof s !== 'string' || typeof e !== 'number') return null;
-    if (e < Math.floor(now / 1000)) return null;
-    return {returnTo: r, state: s};
+    return {returnTo: r, state: s, expired: e < Math.floor(now / 1000)};
   } catch {
     return null;
   }
@@ -156,8 +166,10 @@ const redirect = (location, cookies = []) => ({
   cookies,
 });
 
-const stateCookie = (value, maxAge) =>
-  `${STATE_COOKIE}=${value}; Max-Age=${maxAge}; Path=/; Secure; HttpOnly; SameSite=Lax`;
+const apiCookie = (name, value, maxAge) =>
+  `${name}=${value}; Max-Age=${maxAge}; Path=/; Secure; HttpOnly; SameSite=Lax`;
+const stateCookie = (value, maxAge) => apiCookie(STATE_COOKIE, value, maxAge);
+const returnCookie = (page, maxAge) => apiCookie(RETURN_COOKIE, page ? b64url(page) : '', maxAge);
 
 // ---------------------------------------------------------------------------
 // Routes
@@ -175,12 +187,13 @@ export function login(event, config) {
   const query = new URLSearchParams({sso, sig}).toString();
   return redirect(`${config.discourseUrl}/session/sso_provider?${query}`, [
     stateCookie(state, NONCE_TTL_SECONDS),
+    returnCookie(returnTo, NONCE_TTL_SECONDS),
   ]);
 }
 
 export function callback(event, config) {
   const home = `${config.siteOrigins[0]}/`;
-  const clear = [stateCookie('', 0)];
+  const clear = [stateCookie('', 0), returnCookie('', 0)];
   if (!config.secret) return redirect(home, clear);
 
   const {sso, sig} = event.queryStringParameters ?? {};
@@ -191,17 +204,24 @@ export function callback(event, config) {
   }
   const nonce = readNonce(config.secret, answer.nonce);
   if (!nonce) {
-    console.warn('discourse-sso: the nonce is not valid or is too old');
+    console.warn('discourse-sso: the nonce has a wrong signature');
     return redirect(home, clear);
   }
+  // A slow sign-in, a replayed older login (see RETURN_COOKIE) or a login from
+  // another browser still goes back to a page. The callback creates no session
+  // (the forum already set its cookie), and every return page passes
+  // safeReturnTo, so the worst case is a redirect to one of our own pages.
+  if (nonce.expired) console.warn('discourse-sso: the sign-in took longer than the nonce allows');
+  let returnTo = nonce.returnTo;
   const state = cookieValue(event, STATE_COOKIE);
   if (!state || !safeEqual(state, nonce.state)) {
-    console.warn('discourse-sso: the login started in another browser');
-    return redirect(home, clear);
+    const newest = cookieValue(event, RETURN_COOKIE);
+    console.warn(`discourse-sso: the answer is for another login; returning to the ${newest ? 'newest' : 'answer'} page`);
+    if (newest) returnTo = Buffer.from(newest, 'base64url').toString('utf8');
   }
-  // The forum set its session cookie during sign-in. The page asks the forum
-  // who the reader is (/session/current.json), so nothing else is passed on.
-  return redirect(safeReturnTo(nonce.returnTo, config.siteOrigins, config.localTestHost), clear);
+  // The page asks the forum who the reader is (/session/current.json), so
+  // nothing else is passed on.
+  return redirect(safeReturnTo(returnTo, config.siteOrigins, config.localTestHost), clear);
 }
 
 export const handler = async (event) => {

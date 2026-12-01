@@ -61,7 +61,7 @@ Links in forum content point at forum URLs. A page section can change them with 
 
 ## Forum API
 
-`forum.ts` calls the Discourse API: the reader, likes, replies and notification levels. If the page and the forum are not on the same origin, the forum blocks the calls (CORS). On localhost, the calls fail, and the components show the logged-out state.
+`forum.ts` calls the Discourse API: the reader, likes, replies and notification levels. `Comments` shows the comments from the build at once. Then it loads the topic from the forum (`liveComments`). It adds new comments, removes deleted ones and updates the like counts. If the page and the forum are not on the same origin, the forum blocks the calls (CORS). On localhost, the calls fail, and the components show the logged-out state.
 
 ## Log in and the site session
 

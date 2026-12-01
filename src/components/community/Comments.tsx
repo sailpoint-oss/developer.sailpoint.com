@@ -6,8 +6,8 @@ import RichText from './RichText';
 import NotificationButton from './NotificationButton';
 import type {ForumPost} from './types';
 import {formatShortDate} from './types';
-import type {ForumUser, NewReply} from './forum';
-import {createReply, likedPostIds, likePost, logIn, unlikePost, useForumUser} from './forum';
+import type {ForumUser, LiveComment, NewReply} from './forum';
+import {createReply, likedPostIds, likePost, liveComments, logIn, unlikePost, useForumUser} from './forum';
 import {CommunityLinksContext} from './links';
 import type {ToastMessage} from './useToast';
 import {useToast} from './useToast';
@@ -231,6 +231,20 @@ export default function Comments({
   const [likedAtLoad, setLikedAtLoad] = useState<Set<number>>(new Set());
   const [liked, setLiked] = useState<Set<number>>(new Set());
   const [newReplies, setNewReplies] = useState<NewReply[]>([]);
+  const [live, setLive] = useState<LiveComment[] | null>(null);
+
+  // The comments come from the build. Ask the forum for the comments from
+  // after the build, the deleted ones and the current like counts. Without an
+  // answer (offline, or CORS on localhost), keep the build comments.
+  useEffect(() => {
+    let current = true;
+    liveComments(topicId)
+      .then((posts) => current && setLive(posts))
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, [topicId]);
 
   // The snapshot does not know who the reader is. Ask the forum which
   // comments the reader liked.
@@ -244,31 +258,64 @@ export default function Comments({
       .catch(() => undefined);
   }, [user, topicId]);
 
-  const toggleLike = async (post: ForumPost) => {
+  const toggleLike = async (postId: number) => {
     if (!user) {
       showFlash({text: 'Log in to like comments.', logIn: true});
       return;
     }
-    const wasLiked = liked.has(post.id);
+    const wasLiked = liked.has(postId);
     const update = (on: boolean) =>
       setLiked((current) => {
         const next = new Set(current);
-        if (on) next.add(post.id);
-        else next.delete(post.id);
+        if (on) next.add(postId);
+        else next.delete(postId);
         return next;
       });
     update(!wasLiked);
     try {
-      await (wasLiked ? unlikePost(post.id) : likePost(post.id));
+      await (wasLiked ? unlikePost(postId) : likePost(postId));
     } catch {
       update(wasLiked);
       showFlash({text: 'The like was not saved. Try again.'});
     }
   };
 
-  // The snapshot count includes the reader's own like from before this visit.
-  const likeCount = (post: ForumPost) =>
-    post.likes + (liked.has(post.id) ? 1 : 0) - (likedAtLoad.has(post.id) ? 1 : 0);
+  // The loaded count includes the reader's own like from before this visit.
+  const liveLikes = new Map(live?.map((post) => [post.id, post.likes]));
+  const likeCount = (postId: number, snapshotLikes: number) =>
+    (liveLikes.get(postId) ?? snapshotLikes) + (liked.has(postId) ? 1 : 0) - (likedAtLoad.has(postId) ? 1 : 0);
+
+  // What to show: the build comments that still exist, then the comments from
+  // after the build, then the reader's own new comments.
+  const liveIds = live && new Set(live.map((post) => post.id));
+  const shown = liveIds ? comments.filter((post) => liveIds.has(post.id)) : comments;
+  const known = new Set([...comments.map((post) => post.id), ...(live ?? []).map((post) => post.id)]);
+  const added = (live ?? []).filter((post) => !comments.some((c) => c.id === post.id));
+  const ownNew = newReplies.filter((reply) => !known.has(reply.id));
+
+  const actions = (postId: number, username: string, number: number, snapshotLikes: number) => {
+    const isLiked = liked.has(postId);
+    const count = likeCount(postId, snapshotLikes);
+    return (
+      <>
+        <button
+          type="button"
+          className={clsx(styles.action, isLiked && styles.actionLiked)}
+          aria-pressed={isLiked}
+          aria-label={isLiked ? 'Unlike this comment' : 'Like this comment'}
+          onClick={() => toggleLike(postId)}>
+          <i className={isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
+          {count > 0 && <span>{count}</span>}
+        </button>
+        <button
+          type="button"
+          className={clsx(styles.action, styles.actionReply)}
+          onClick={() => composer.current?.replyTo(username, number)}>
+          <i className="fa-solid fa-reply" /> Reply
+        </button>
+      </>
+    );
+  };
 
   return (
     <section className={clsx(styles.discussion, className)} aria-labelledby={id}>
@@ -288,49 +335,44 @@ export default function Comments({
         )}
       </div>
 
-      {comments.length + newReplies.length === 0 && (
+      {shown.length + added.length + ownNew.length === 0 && (
         <p className={theme.muted}>No comments yet. Start the discussion.</p>
       )}
 
-      {comments.map((post) => {
-        const isLiked = liked.has(post.id);
-        const count = likeCount(post);
-        return (
-          <Comment
-            key={post.id}
-            number={post.number}
-            username={post.username}
-            name={post.name}
-            avatar={post.avatar}
-            createdAt={post.createdAt}
-            isAuthor={post.isAuthor}
-            userTitle={post.userTitle}
-            flair={post.flair}
-            actions={
-              <>
-                <button
-                  type="button"
-                  className={clsx(styles.action, isLiked && styles.actionLiked)}
-                  aria-pressed={isLiked}
-                  aria-label={isLiked ? 'Unlike this comment' : 'Like this comment'}
-                  onClick={() => toggleLike(post)}>
-                  <i className={isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
-                  {count > 0 && <span>{count}</span>}
-                </button>
-                <button
-                  type="button"
-                  className={clsx(styles.action, styles.actionReply)}
-                  onClick={() => composer.current?.replyTo(post.username, post.number)}>
-                  <i className="fa-solid fa-reply" /> Reply
-                </button>
-              </>
-            }>
-            <RichText body={post.body} variant="comment" />
-          </Comment>
-        );
-      })}
+      {shown.map((post) => (
+        <Comment
+          key={post.id}
+          number={post.number}
+          username={post.username}
+          name={post.name}
+          avatar={post.avatar}
+          createdAt={post.createdAt}
+          isAuthor={post.isAuthor}
+          userTitle={post.userTitle}
+          flair={post.flair}
+          actions={actions(post.id, post.username, post.number, post.likes)}>
+          <RichText body={post.body} variant="comment" />
+        </Comment>
+      ))}
 
-      {newReplies.map((reply) => (
+      {added.map((post) => (
+        <Comment
+          key={post.id}
+          number={post.number}
+          username={post.username}
+          name={post.name}
+          avatar={post.avatar}
+          createdAt={post.createdAt}
+          isAuthor={post.isAuthor}
+          userTitle={post.userTitle}
+          flair={post.flair}
+          actions={actions(post.id, post.username, post.number, post.likes)}>
+          {/* Discourse sanitizes the HTML it returns for a post. */}
+          <div className={clsx(rich.prose, rich.proseComment)} dangerouslySetInnerHTML={{__html: post.cooked}} />
+        </Comment>
+      ))}
+
+      {ownNew.map((reply) => (
         <Comment
           key={reply.id}
           number={reply.number}

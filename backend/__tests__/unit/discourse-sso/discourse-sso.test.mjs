@@ -68,13 +68,13 @@ test('safeReturnTo allows the local test host on any https port, and only when s
   );
 });
 
-test('a nonce round-trips, and rejects tampering and age', () => {
+test('a nonce round-trips, rejects tampering and reports age', () => {
   const now = Date.now();
   const {nonce, state} = makeNonce(SECRET, PAGE, now);
-  assert.deepEqual(readNonce(SECRET, nonce, now), {returnTo: PAGE, state});
+  assert.deepEqual(readNonce(SECRET, nonce, now), {returnTo: PAGE, state, expired: false});
   assert.equal(readNonce('other-secret-0123456789', nonce, now), null);
   assert.equal(readNonce(SECRET, nonce.replace(/^./, (c) => (c === 'a' ? 'b' : 'a')), now), null);
-  assert.equal(readNonce(SECRET, nonce, now + 11 * 60 * 1000), null);
+  assert.equal(readNonce(SECRET, nonce, now + 11 * 60 * 1000).expired, true);
   assert.equal(readNonce(SECRET, 'garbage', now), null);
 });
 
@@ -113,7 +113,7 @@ test('a PR stack returns the reader to the local test page', () => {
   assert.equal(callback(event('GET /sso/callback', answer, [state]), config).headers.Location, page);
 });
 
-test('the callback refuses a forged answer, a missing state cookie and a foreign state', () => {
+test('the callback refuses a forged answer, and returns to the page for a slow or cross-tab login', () => {
   const config = configFor('https://community.sailpoint.com');
   const start = login(event('GET /sso/login', {return_to: PAGE}), config);
   const {answer, state} = forumAnswers(start);
@@ -121,11 +121,40 @@ test('the callback refuses a forged answer, a missing state cookie and a foreign
 
   const forged = signPayload('wrong-secret-0123456789', {nonce: 'x'});
   assert.equal(callback(event('GET /sso/callback', forged, [state]), config).headers.Location, home);
-  assert.equal(callback(event('GET /sso/callback', answer, []), config).headers.Location, home);
+  const badNonce = signPayload(SECRET, {nonce: 'not-our-nonce'});
+  assert.equal(callback(event('GET /sso/callback', badNonce, [state]), config).headers.Location, home);
+  assert.equal(callback(event('GET /sso/callback', answer, []), config).headers.Location, PAGE);
   assert.equal(
     callback(event('GET /sso/callback', answer, ['discourse_sso_state=someone-else']), config).headers.Location,
-    home,
+    PAGE,
   );
+});
+
+test('a replayed older login returns to the page of the newest login', () => {
+  const config = configFor('https://developer.sailpoint.com/discuss', SECRET, 'local.developer.sailpoint.com');
+  const first = login(event('GET /sso/login', {return_to: 'https://local.developer.sailpoint.com:4202/blog/old'}), config);
+  const {answer: oldAnswer} = forumAnswers(first);
+  const second = login(event('GET /sso/login', {return_to: 'https://local.developer.sailpoint.com:4202/blog/new'}), config);
+  const cookies = second.cookies.map((c) => c.split(';')[0]);
+  const done = callback(event('GET /sso/callback', oldAnswer, cookies), config);
+  assert.equal(done.headers.Location, 'https://local.developer.sailpoint.com:4202/blog/new');
+  assert.ok(done.cookies.every((c) => /Max-Age=0/.test(c)));
+});
+
+test('a forged return cookie cannot send the reader off the site', () => {
+  const config = configFor('https://developer.sailpoint.com/discuss');
+  const {answer} = forumAnswers(login(event('GET /sso/login', {return_to: PAGE}), config));
+  const evil = `discourse_sso_return=${Buffer.from('https://evil.example/').toString('base64url')}`;
+  const done = callback(event('GET /sso/callback', answer, ['discourse_sso_state=other', evil]), config);
+  assert.equal(done.headers.Location, 'https://developer.sailpoint.com/');
+});
+
+test('a sign-in that takes longer than the nonce allows still returns to the page', () => {
+  const config = configFor('https://developer.sailpoint.com/discuss');
+  const {nonce, state} = makeNonce(SECRET, PAGE, Date.now() - 30 * 60 * 1000);
+  const answer = signPayload(SECRET, {nonce, external_id: '42', username: 'pat'});
+  const done = callback(event('GET /sso/callback', answer, [`discourse_sso_state=${state}`]), config);
+  assert.equal(done.headers.Location, PAGE);
 });
 
 test('direct mode (no secret) sends the reader to the forum sign-in with the page as origin', () => {

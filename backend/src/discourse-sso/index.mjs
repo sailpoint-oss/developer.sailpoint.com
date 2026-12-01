@@ -1,5 +1,6 @@
 /**
- * Log in for developer.sailpoint.com, through the forum (Discourse).
+ * Log in for developer.sailpoint.com, through the forum (Discourse) as a
+ * DiscourseConnect provider.
  *
  * The forum session is the site session: the site calls the forum API with
  * the forum session cookie (src/components/community/forum.ts). This function
@@ -13,8 +14,7 @@
  *   DISCOURSE_URL             The forum, for example
  *                             https://developer.sailpoint.com/discuss or
  *                             https://community.sailpoint.com. No trailing slash.
- *   DISCOURSE_CONNECT_SECRET  The DiscourseConnect provider secret. Empty means
- *                             direct mode (see below).
+ *   DISCOURSE_CONNECT_SECRET  The DiscourseConnect provider secret. Required.
  *   SITE_ORIGINS              Comma-separated origins that a reader can return
  *                             to. The first one is the default.
  *   LOCAL_TEST_HOST           Optional. A host name for local testing
@@ -22,24 +22,14 @@
  *                             return to https://<this host> on any port. Set
  *                             only on PR stacks.
  *
- * Two modes:
- *
- * - DiscourseConnect (secret set). The function sends the reader to the forum's
- *   /session/sso_provider with a signed request. The forum signs the reader in
- *   (SailPoint sign-in), sets its session cookie and sends the reader to
- *   /sso/callback with a signed answer. The function checks the answer and
- *   sends the reader back to the page. This works for a forum on any
- *   sailpoint.com host.
- *
- * - Direct (no secret). The function sends the reader to the forum's sign-in
- *   start (/auth/oidc) with the page as `origin`. The forum honors `origin`
- *   only on its own host, so this mode works only while the forum is at
- *   developer.sailpoint.com/discuss.
+ * The function sends the reader to the forum's /session/sso_provider with a
+ * signed request. The forum signs the reader in (SailPoint sign-in), sets its
+ * session cookie and sends the reader to /sso/callback with a signed answer.
+ * The function checks the answer and sends the reader back to the page. This
+ * works for a forum on any sailpoint.com host.
  */
 import {createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
 
-/** The OmniAuth provider that the forum uses to sign readers in. */
-const SIGN_IN_PROVIDER = 'oidc';
 /** How long a reader has to finish signing in. */
 const NONCE_TTL_SECONDS = 10 * 60;
 /** Ties a login to the browser that started it. */
@@ -67,7 +57,10 @@ export function readConfig(env = process.env) {
     .filter(Boolean);
   if (siteOrigins.length === 0) throw new Error('SITE_ORIGINS is empty');
   const localTestHost = (env.LOCAL_TEST_HOST || '').trim().toLowerCase();
-  return {discourseUrl, secret: env.DISCOURSE_CONNECT_SECRET || '', siteOrigins, localTestHost};
+  // Discourse requires a provider secret of 10 characters or more.
+  const secret = env.DISCOURSE_CONNECT_SECRET || '';
+  if (secret.length < 10) throw new Error('DISCOURSE_CONNECT_SECRET is not set');
+  return {discourseUrl, secret, siteOrigins, localTestHost};
 }
 
 // ---------------------------------------------------------------------------
@@ -178,10 +171,6 @@ const returnCookie = (page, maxAge) => apiCookie(RETURN_COOKIE, page ? b64url(pa
 export function login(event, config) {
   const returnTo = safeReturnTo(event.queryStringParameters?.return_to, config.siteOrigins, config.localTestHost);
 
-  if (!config.secret) {
-    return redirect(`${config.discourseUrl}/auth/${SIGN_IN_PROVIDER}?origin=${encodeURIComponent(returnTo)}`);
-  }
-
   const {nonce, state} = makeNonce(config.secret, returnTo);
   const {sso, sig} = signPayload(config.secret, {nonce, return_sso_url: callbackUrl(event)});
   const query = new URLSearchParams({sso, sig}).toString();
@@ -194,7 +183,6 @@ export function login(event, config) {
 export function callback(event, config) {
   const home = `${config.siteOrigins[0]}/`;
   const clear = [stateCookie('', 0), returnCookie('', 0)];
-  if (!config.secret) return redirect(home, clear);
 
   const {sso, sig} = event.queryStringParameters ?? {};
   const answer = verifyPayload(config.secret, sso, sig);

@@ -67,7 +67,7 @@ Links in forum content point at forum URLs. A page section can change them with 
 
 The forum session is the site session. There is no separate login for developer.sailpoint.com.
 
-- `logIn()` sends the reader to the SailPoint sign-in page and back to the same page. The reader does not see the forum. The site API runs this round trip (`/sso/login`, `backend/src/discourse-sso`). A build without the site API goes to the forum sign-in directly.
+- `logIn()` sends the reader to the SailPoint sign-in page and back to the same page. The reader does not see the forum. The site API runs this round trip with DiscourseConnect (`/sso/login`, `backend/src/discourse-sso`).
 - `logOut()` ends the forum session. The SailPoint sign-in session stays, so the next log in is quick.
 - `useForumUser()` gives the reader. The value is `undefined` during loading and `null` for a logged-out reader. All components share one store, so they always show the same reader.
 - The reader can log in or out in another tab. After the tab is hidden for more than a minute, the store checks the session again on return.

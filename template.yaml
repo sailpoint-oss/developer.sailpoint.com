@@ -326,11 +326,12 @@ Parameters:
   DiscourseConnectSecret:
     Type: String
     NoEcho: true
-    Default: ''
+    MinLength: 10
+    ConstraintDescription: Set the DISCOURSE_CONNECT_SECRET GitHub secret (10 characters or more).
     Description: >-
-      The DiscourseConnect provider secret (Discourse setting "discourse connect
-      provider secrets"). Empty means direct log in, which works only while the
-      forum is at developer.sailpoint.com/discuss.
+      The DiscourseConnect provider secret. It must match the entry for this
+      stack's API host in the Discourse setting "discourse connect provider
+      secrets".
   SiteOrigins:
     Type: String
     Default: https://developer.sailpoint.com

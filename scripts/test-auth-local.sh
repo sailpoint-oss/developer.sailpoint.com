@@ -140,52 +140,38 @@ if [[ -n "$API" ]]; then
   status_and_location=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "${API}sso/login?return_to=$encoded_page")
   status=${status_and_location%% *}
   location=${status_and_location#* }
+  [[ "$status" == "500" ]] && fail "GET ${API}sso/login answered HTTP 500. The stack has no DISCOURSE_CONNECT_SECRET: set the GitHub secret and redeploy."
   [[ "$status" == "302" ]] || fail "GET ${API}sso/login answered HTTP $status. Is the PR stack deployed with the log in Lambda?"
 
-  # Read what the Lambda sent to the forum: the mode, the return page and the callback host.
-  read -r mode return_to callback_host < <(node -e '
+  # Read what the Lambda sent to the forum: the return page and the callback host.
+  read -r return_to callback_host < <(node -e '
     const url = new URL(process.argv[1]);
-    if (url.pathname.endsWith("/session/sso_provider")) {
-      const request = new URLSearchParams(Buffer.from(url.searchParams.get("sso"), "base64").toString());
-      const nonce = JSON.parse(Buffer.from(request.get("nonce").split(".")[0], "base64url").toString());
-      console.log("provider", nonce.r, new URL(request.get("return_sso_url")).host);
-    } else if (url.pathname.includes("/auth/")) {
-      console.log("direct", url.searchParams.get("origin") || "-", "-");
-    } else {
-      console.log("unknown", "-", "-");
-    }' "$location")
+    if (!url.pathname.endsWith("/session/sso_provider")) process.exit(1);
+    const request = new URLSearchParams(Buffer.from(url.searchParams.get("sso"), "base64").toString());
+    const nonce = JSON.parse(Buffer.from(request.get("nonce").split(".")[0], "base64url").toString());
+    console.log(nonce.r, new URL(request.get("return_sso_url")).host);' "$location") ||
+    fail "The Lambda sent an unexpected redirect: $location"
+  ok "The Lambda sends a signed DiscourseConnect request"
 
-  case "$mode" in
-    provider)
-      ok "DiscourseConnect mode (the stack has DISCOURSE_CONNECT_SECRET)"
-      forum_status=$(curl -s -o /dev/null -w '%{http_code}' "$location")
-      if [[ "$forum_status" =~ ^30[0-9]$ ]]; then
-        ok "The forum accepted the signed request"
-      elif [[ "$forum_status" == "404" ]]; then
-        warn "The forum has no DiscourseConnect provider (HTTP 404)."
-        echo "        In Discourse, turn on 'enable discourse connect provider', and add this entry to"
-        echo "        'discourse connect provider secrets':"
-        echo "          $callback_host|<the DISCOURSE_CONNECT_SECRET value>"
-      else
-        warn "The forum rejected the signed request (HTTP $forum_status)."
-        echo "        In Discourse, 'discourse connect provider secrets' needs this entry:"
-        echo "          $callback_host|<the DISCOURSE_CONNECT_SECRET value>"
-      fi
-      ;;
-    direct)
-      warn "Direct mode (the stack has no DISCOURSE_CONNECT_SECRET). After sign-in, the forum keeps you on the forum."
-      echo "        Log in still works. Go back to the local tab, and reload it."
-      ;;
-    *) fail "The Lambda sent an unexpected redirect: $location" ;;
-  esac
+  forum_status=$(curl -s -o /dev/null -w '%{http_code}' "$location")
+  if [[ "$forum_status" =~ ^30[0-9]$ ]]; then
+    ok "The forum accepted the signed request"
+  elif [[ "$forum_status" == "404" ]]; then
+    warn "The forum has no DiscourseConnect provider (HTTP 404)."
+    echo "        In Discourse, turn on 'enable discourse connect provider', and add this entry to"
+    echo "        'discourse connect provider secrets':"
+    echo "          $callback_host|<the DISCOURSE_CONNECT_SECRET value>"
+  else
+    warn "The forum rejected the signed request (HTTP $forum_status)."
+    echo "        In Discourse, 'discourse connect provider secrets' needs this entry:"
+    echo "          $callback_host|<the DISCOURSE_CONNECT_SECRET value>"
+  fi
 
-  if [[ "$mode" == "provider" ]]; then
-    if [[ "$return_to" == "$LOCAL_PAGE" ]]; then
-      ok "After sign-in, the Lambda returns you to $LOCAL_PAGE"
-    else
-      warn "After sign-in, the Lambda returns you to $return_to, not the local site."
-      echo "        The stack needs LocalTestHost=$HOST. The deploy workflow sets it on PR stacks. Redeploy the PR."
-    fi
+  if [[ "$return_to" == "$LOCAL_PAGE" ]]; then
+    ok "After sign-in, the Lambda returns you to $LOCAL_PAGE"
+  else
+    warn "After sign-in, the Lambda returns you to $return_to, not the local site."
+    echo "        The stack needs LocalTestHost=$HOST. The deploy workflow sets it on PR stacks. Redeploy the PR."
   fi
 fi
 
@@ -258,7 +244,7 @@ cat <<EOF
 
 ${BOLD}Test in the test Chrome window only:${RESET}
   1. Click Log in. After the SailPoint sign-in, you come back to $LOCAL_PAGE.
-     (No site API, or direct mode: log in at $FORUM, then reload the local tab.)
+     (No site API: log in at $FORUM, then reload the local tab.)
   2. Your avatar is in the header. Open the menu. Your name and username show.
   3. Open a blog post. Like a comment, post a comment, and turn notifications on.
      ${YELLOW}This is the real forum. Use a test topic, or delete what you post.${RESET}

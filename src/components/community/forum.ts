@@ -203,29 +203,15 @@ export function isInGroup(user: ForumUser | null | undefined, ...groupNames: str
   return Boolean(user?.groups.some((group) => groupNames.includes(group.name)));
 }
 
-/** The OmniAuth provider that the forum uses to sign readers in. */
-const SIGN_IN_PROVIDER = 'oidc';
-
 /**
  * Sends the reader to the SailPoint sign-in page and back to this page. The
- * reader does not see the forum.
- *
- * The site API (backend/src/discourse-sso) runs the round trip, so it works
- * when the forum is on this origin and when it has its own domain. Builds
- * without the site API go to the forum directly. That works only when the
- * page and the forum share an origin.
+ * reader does not see the forum. The site API (backend/src/discourse-sso) runs
+ * the round trip with DiscourseConnect.
  *
  * Takes no arguments, so it can be an event handler (`onClick={logIn}`).
  */
 export function logIn(): void {
-  const here = window.location.href;
-  // The forum reads this cookie after sign-in when it shares the origin.
-  document.cookie = `destination_url=${encodeURIComponent(here)}; path=/; SameSite=Lax`;
-  window.location.assign(
-    SITE_API
-      ? `${SITE_API}sso/login?return_to=${encodeURIComponent(here)}`
-      : `${DISCOURSE_BASE}/auth/${SIGN_IN_PROVIDER}?origin=${encodeURIComponent(here)}`,
-  );
+  window.location.assign(`${SITE_API}sso/login?return_to=${encodeURIComponent(window.location.href)}`);
 }
 
 /**

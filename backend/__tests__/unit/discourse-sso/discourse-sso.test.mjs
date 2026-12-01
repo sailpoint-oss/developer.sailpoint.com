@@ -38,12 +38,14 @@ function forumAnswers(loginResponse, user = {external_id: '42', username: 'pat'}
   return {request, answer, state};
 }
 
-test('readConfig strips the trailing slash and defaults the site origin', () => {
-  const config = readConfig({DISCOURSE_URL: 'https://community.sailpoint.com/'});
+test('readConfig strips the trailing slash, defaults the site origin and requires the secret', () => {
+  const config = readConfig({DISCOURSE_URL: 'https://community.sailpoint.com/', DISCOURSE_CONNECT_SECRET: SECRET});
   assert.equal(config.discourseUrl, 'https://community.sailpoint.com');
   assert.deepEqual(config.siteOrigins, ['https://developer.sailpoint.com']);
-  assert.equal(config.secret, '');
-  assert.throws(() => readConfig({}), /DISCOURSE_URL/);
+  assert.equal(config.secret, SECRET);
+  assert.throws(() => readConfig({DISCOURSE_CONNECT_SECRET: SECRET}), /DISCOURSE_URL/);
+  assert.throws(() => readConfig({DISCOURSE_URL: 'https://community.sailpoint.com'}), /DISCOURSE_CONNECT_SECRET/);
+  assert.throws(() => readConfig({DISCOURSE_URL: 'https://community.sailpoint.com', DISCOURSE_CONNECT_SECRET: 'short'}), /DISCOURSE_CONNECT_SECRET/);
 });
 
 test('safeReturnTo allows only site origins', () => {
@@ -157,21 +159,12 @@ test('a sign-in that takes longer than the nonce allows still returns to the pag
   assert.equal(done.headers.Location, PAGE);
 });
 
-test('direct mode (no secret) sends the reader to the forum sign-in with the page as origin', () => {
-  const start = login(event('GET /sso/login', {return_to: PAGE}), configFor('https://developer.sailpoint.com/discuss', ''));
-  assert.equal(
-    start.headers.Location,
-    `https://developer.sailpoint.com/discuss/auth/oidc?origin=${encodeURIComponent(PAGE)}`,
-  );
-  assert.deepEqual(start.cookies, []);
-});
-
 test('the handler routes by route key and reports missing configuration', async () => {
   process.env.DISCOURSE_URL = 'https://community.sailpoint.com';
   process.env.DISCOURSE_CONNECT_SECRET = SECRET;
   assert.equal((await handler(event('GET /sso/login', {return_to: PAGE}))).statusCode, 302);
   assert.equal((await handler(event('GET /other'))).statusCode, 404);
-  delete process.env.DISCOURSE_URL;
-  assert.equal((await handler(event('GET /sso/login'))).statusCode, 500);
   delete process.env.DISCOURSE_CONNECT_SECRET;
+  assert.equal((await handler(event('GET /sso/login'))).statusCode, 500);
+  delete process.env.DISCOURSE_URL;
 });

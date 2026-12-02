@@ -2,6 +2,7 @@ import React, {forwardRef, useContext, useEffect, useImperativeHandle, useRef, u
 import Link from '@docusaurus/Link';
 import clsx from 'clsx';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import RichText from './RichText';
 import NotificationButton from './NotificationButton';
 import type {ForumPost} from './types';
@@ -72,6 +73,36 @@ function Comment({number, username, name, avatar, createdAt, isAuthor, userTitle
 // ---------------------------------------------------------------------------
 // Composer
 // ---------------------------------------------------------------------------
+
+/** A Markdown syntax tree node (mdast), as far as the plugin below needs it. */
+interface MdNode {
+  type: string;
+  value?: string;
+  children?: MdNode[];
+}
+
+/**
+ * Discourse turns each line break in a comment into a new line, unlike plain
+ * Markdown. This remark plugin does the same, so the preview matches the post.
+ */
+function remarkLineBreaks() {
+  const walk = (node: MdNode) => {
+    if (!node.children) return;
+    node.children = node.children.flatMap((child): MdNode[] => {
+      if (child.type !== 'text' || !child.value?.includes('\n')) {
+        walk(child);
+        return [child];
+      }
+      return child.value
+        .split('\n')
+        .flatMap((line, i): MdNode[] => [...(i > 0 ? [{type: 'break'}] : []), ...(line ? [{type: 'text', value: line}] : [])]);
+    });
+  };
+  return (tree: MdNode) => walk(tree);
+}
+
+/** The Markdown that Discourse supports: GitHub Flavored Markdown and its line breaks. */
+const PREVIEW_PLUGINS = [remarkGfm, remarkLineBreaks];
 
 export interface ComposerHandle {
   replyTo: (username: string, postNumber: number) => void;
@@ -168,7 +199,7 @@ const Composer = forwardRef<ComposerHandle, ComposerProps>(function Composer(
         />
       ) : (
         <div className={clsx(styles.composerPreview, rich.prose, rich.proseComment)}>
-          {text.trim() ? <ReactMarkdown>{text}</ReactMarkdown> : <p className={theme.muted}>Nothing to preview.</p>}
+          {text.trim() ? <ReactMarkdown remarkPlugins={PREVIEW_PLUGINS}>{text}</ReactMarkdown> : <p className={theme.muted}>Nothing to preview.</p>}
         </div>
       )}
       <div className={styles.composerFooter}>

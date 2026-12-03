@@ -1,0 +1,93 @@
+# Community components
+
+These components show forum content on developer.sailpoint.com pages. Discourse stores the content, but readers stay on our pages. The blog at `/blog` and the video library at `/videos` use them.
+
+## Components
+
+| Component | What it does |
+| --- | --- |
+| `CommunityTheme` | Applies the colors (light and dark mode) and the font. Put it around the page, because every other component needs it. |
+| `Comments` | Shows the comments on a forum topic, with likes, replies, the comment box and a notification button. |
+| `NotificationButton` | A bell button. Readers use it to get notifications for a category, a tag or one topic. |
+| `RichText` | Shows the body of a forum post from a snapshot (`BodyNode[]`). |
+| `useToast` | Shows a short status message. |
+
+## Example
+
+```tsx
+import CommunityTheme from '@site/src/components/community/CommunityTheme';
+import Comments from '@site/src/components/community/Comments';
+import NotificationButton from '@site/src/components/community/NotificationButton';
+import RichText from '@site/src/components/community/RichText';
+
+export default function VideoPage({topic}) {
+  return (
+    <CommunityTheme>
+      <NotificationButton
+        target={{type: 'category', id: 127}} // Video Library
+        label="Subscribe"
+        description="New videos"
+      />
+      <RichText body={topic.posts[0].body} />
+      <Comments topicId={topic.id} comments={topic.posts.slice(1)} />
+    </CommunityTheme>
+  );
+}
+```
+
+## Notifications
+
+`NotificationButton` takes a `target`:
+
+- `{type: 'category', id}`: new posts in a category, for example the Community Blog (`125`) or the Video Library (`127`).
+- `{type: 'tag', name}`: new posts with a tag.
+- `{type: 'topic', id}`: new comments on one post or video. `Comments` shows this button for you. To hide it, pass `notifications={false}`.
+
+Discourse stores the reader's choice and sends the notifications by email and on the forum. Discourse cannot notify readers about one author. For that, the blog gives an RSS feed for each author.
+
+The default menu options are in `FEED_OPTIONS` (categories and tags) and `TOPIC_OPTIONS` (topics). To use other options, pass `options`.
+
+For a category or a tag, pass `noun` (for example `{one: 'video', many: 'videos'}`) to get words for that kind of item. The button then says "Subscribe to new videos", or "Subscribe to videos tagged “x”" for a tag, and the menu options say "New videos" and "New videos and comments". `feedWords` builds these words. A `label`, `description` or `options` prop replaces its part of them.
+
+## Links
+
+Links in forum content point at forum URLs. A page section can change them with `CommunityLinksContext`. For example, the blog links a forum post to its blog page and a member to their author page:
+
+```tsx
+<CommunityLinksContext.Provider value={{resolveHref, profileHref}}>…</CommunityLinksContext.Provider>
+```
+
+`src/components/shared/links.ts` (`blogLinks`) contains the rules for the blog.
+
+## Forum API
+
+`forum.ts` calls the Discourse API: the reader, likes, replies and notification levels. `Comments` shows the comments from the build at once. Then it loads the topic from the forum (`liveComments`). It adds new comments, removes deleted ones and updates the like counts. If the page and the forum are not on the same origin, the forum blocks the calls (CORS). On localhost, the calls fail, and the components show the logged-out state.
+
+## Log in and the site session
+
+The forum session is the site session. There is no separate login for developer.sailpoint.com.
+
+- `logIn()` sends the reader to the SailPoint sign-in page and back to the same page. The reader does not see the forum. The site API runs this round trip with DiscourseConnect (`/sso/login`, `backend/src/discourse-sso`).
+- `logOut()` ends the forum session. The SailPoint sign-in session stays, so the next log in is quick.
+- `useForumUser()` gives the reader. The value is `undefined` during loading and `null` for a logged-out reader. All components share one store, so they always show the same reader.
+- The reader can log in or out in another tab. After the tab is hidden for more than a minute, the store checks the session again on return.
+- `refreshForumUser()` checks the session now.
+
+`UserMenu` is the account menu at the far right of the site header (`src/theme/Navbar/Content/index.js`). It shows "Log in", or the reader's avatar with a menu.
+
+## Forum address
+
+One value sets the forum address for the whole site: `DISCOURSE_URL` in `.github/workflows/infra-deploy.yml`. The workflow gives it to the log in Lambda (`DiscourseUrl` in `template.yaml`) and to the site build. The code reads it as `DISCOURSE_BASE` (`types.ts`). Old post links to `developer.sailpoint.com/discuss` still go to blog pages.
+
+## Groups
+
+`useForumUser()` includes `groups`, `admin` and `moderator`. `groups` holds the forum groups of the reader. To show or hide part of a page, use this pattern:
+
+```tsx
+import {isInGroup, useForumUser} from '@site/src/components/community/forum';
+
+const user = useForumUser();
+{isInGroup(user, 'ambassadors', 'sailpoint-employees') && <AmbassadorTools />}
+```
+
+`useForumGroups()` gives only the group names. Hiding content this way does not protect it. The site is static, so the browser loads everything on the page. To protect content, a server must check the session.

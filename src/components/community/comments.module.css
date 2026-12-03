@@ -160,7 +160,7 @@
 .composerInput {
   display: block;
   width: 100%;
-  min-height: 80px;
+  min-height: 160px;
   padding: 20px 16px;
   border: 0;
   background: transparent;
@@ -182,8 +182,13 @@
 }
 
 .composerPreview {
-  min-height: 80px;
+  box-sizing: border-box;
+  /* Same height as the writing box (rows={6} plus padding) until a tab switch sets it. */
+  height: 176px;
+  min-height: 160px;
   padding: 16px;
+  overflow: auto;
+  resize: vertical;
 }
 
 .composerFooter {

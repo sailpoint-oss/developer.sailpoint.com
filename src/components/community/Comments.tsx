@@ -125,6 +125,10 @@ const Composer = forwardRef<ComposerHandle, ComposerProps>(function Composer(
   const [replyTo, setReplyTo] = useState<number | undefined>();
   const [sending, setSending] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
+  // The writing box and the preview share one height, so switching tabs does
+  // not move the page. A reader can resize either one.
+  const [boxHeight, setBoxHeight] = useState<number | undefined>();
   const root = useRef<HTMLDivElement>(null);
 
   // A reader who logs in to comment comes back to this page. Restore the draft.
@@ -182,7 +186,11 @@ const Composer = forwardRef<ComposerHandle, ComposerProps>(function Composer(
             role="tab"
             aria-selected={tab === name}
             className={clsx(styles.composerTab, tab === name && styles.composerTabActive)}
-            onClick={() => setTab(name)}>
+            onClick={() => {
+              const shown = tab === 'write' ? input.current : preview.current;
+              if (shown) setBoxHeight(shown.offsetHeight);
+              setTab(name);
+            }}>
             {name === 'write' ? 'Write' : 'Preview'}
           </button>
         ))}
@@ -195,10 +203,14 @@ const Composer = forwardRef<ComposerHandle, ComposerProps>(function Composer(
           value={text}
           onChange={(e) => setText(e.target.value)}
           aria-label="Comment"
-          rows={3}
+          rows={6}
+          style={boxHeight ? {height: boxHeight} : undefined}
         />
       ) : (
-        <div className={clsx(styles.composerPreview, rich.prose, rich.proseComment)}>
+        <div
+          ref={preview}
+          className={clsx(styles.composerPreview, rich.prose, rich.proseComment)}
+          style={boxHeight ? {height: boxHeight} : undefined}>
           {text.trim() ? <ReactMarkdown remarkPlugins={PREVIEW_PLUGINS}>{text}</ReactMarkdown> : <p className={theme.muted}>Nothing to preview.</p>}
         </div>
       )}

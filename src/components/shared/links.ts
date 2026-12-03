@@ -4,6 +4,7 @@
  * has a page for the target.
  */
 import type {CommunityLinks, ResolvedLink} from '../community/links';
+import {DISCOURSE_BASE, DISCOURSE_ORIGIN, LEGACY_DISCOURSE_BASE} from '../community/types';
 
 export const BLOG_PATH = '/blog';
 export const VIDEOS_PATH = '/videos';
@@ -13,37 +14,69 @@ export const videoTagPath = (tag: string) => `${VIDEOS_PATH}?tag=${encodeURIComp
 export const authorPath = (username: string) => `${BLOG_PATH}/author/${encodeURIComponent(username)}`;
 /** The member's profile on the forum. */
 export const forumProfileUrl = (username: string) =>
-  `https://developer.sailpoint.com/discuss/u/${encodeURIComponent(username)}/summary`;
+  `${DISCOURSE_BASE}/u/${encodeURIComponent(username)}/summary`;
 
-const SITE = /^https?:\/\/developer\.sailpoint\.com(?=\/|$)/;
-const TOPIC = /^\/discuss\/t\/(?:[^/]+\/)?(\d+)(?:\/(\d+))?\/?(?:[?#].*)?$/;
-const BLOG_CATEGORY = /^\/discuss\/c\/(?:content\/)?community-blog(?:\/125)?\/?$/;
-const VIDEO_CATEGORY = /^\/discuss\/c\/(?:content\/)?video-library(?:\/127)?\/?$/;
-const TAG = /^\/discuss\/tag\/([^/?#]+)/;
+const SITE_HOST = 'developer.sailpoint.com';
+
+/**
+ * Forum addresses that links in post bodies can use: where the forum is now,
+ * and where it was before it had its own domain.
+ */
+const FORUM_BASES = [...new Set([DISCOURSE_BASE, LEGACY_DISCOURSE_BASE])];
+
+// Paths inside the forum, after the forum base.
+const TOPIC = /^\/t\/(?:[^/]+\/)?(\d+)(?:\/(\d+))?\/?(?:[?#].*)?$/;
+const BLOG_CATEGORY = /^\/c\/(?:content\/)?community-blog(?:\/125)?\/?$/;
+const VIDEO_CATEGORY = /^\/c\/(?:content\/)?video-library(?:\/127)?\/?$/;
+const TAG = /^\/tag\/([^/?#]+)/;
+
+/** The path inside the forum ("/t/slug/123"), or null for a URL outside it. */
+function forumPath(url: string): string | null {
+  for (const base of FORUM_BASES) {
+    if (url === base) return '/';
+    if (url.startsWith(base) && '/?#'.includes(url.charAt(base.length))) return url.slice(base.length) || '/';
+  }
+  return null;
+}
 
 /**
  * Returns the URL to use for a link in a post body, and whether it leaves
  * the site (and opens in a new tab).
  */
 function resolveLink(href: string, postPaths: Record<number, string>): ResolvedLink {
-  const path = href.replace(SITE, '');
-  if (path === href && /^https?:/.test(href)) return {href, external: true};
-
-  const topic = path.match(TOPIC);
-  if (topic && postPaths[Number(topic[1])]) {
-    const postNumber = Number(topic[2] ?? 1);
-    return {href: postPaths[Number(topic[1])] + (postNumber > 1 ? `#post-${postNumber}` : ''), external: false};
+  if (/^[#?]/.test(href)) return {href, external: false};
+  // Discourse writes links to its own pages as paths. They are paths on the
+  // forum host, except old "/discuss/..." paths from before the move.
+  const legacy = new URL(LEGACY_DISCOURSE_BASE);
+  const isLegacyPath = href === legacy.pathname || href.startsWith(`${legacy.pathname}/`);
+  let url: URL;
+  try {
+    url = new URL(href, isLegacyPath ? legacy.origin : DISCOURSE_ORIGIN);
+  } catch {
+    return {href, external: false};
   }
-  if (BLOG_CATEGORY.test(path)) return {href: BLOG_PATH, external: false};
-  if (VIDEO_CATEGORY.test(path)) return {href: VIDEOS_PATH, external: false};
-  const tag = path.match(TAG);
-  if (tag) return {href: tagPath(decodeURIComponent(tag[1])), external: false};
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return {href, external: false};
 
-  // Other forum pages (other topics, file downloads) keep their full URL, so
-  // they also work from localhost. Like the rest of the site, they stay on
-  // developer.sailpoint.com and open in the same tab.
-  if (path.startsWith('/discuss')) return {href: `https://developer.sailpoint.com${path}`, external: false};
-  return {href: path || '/', external: false};
+  const path = forumPath(url.href.replace(/^http:/, 'https:'));
+  if (path !== null) {
+    const topic = path.match(TOPIC);
+    if (topic && postPaths[Number(topic[1])]) {
+      const postNumber = Number(topic[2] ?? 1);
+      return {href: postPaths[Number(topic[1])] + (postNumber > 1 ? `#post-${postNumber}` : ''), external: false};
+    }
+    if (BLOG_CATEGORY.test(path)) return {href: BLOG_PATH, external: false};
+    if (VIDEO_CATEGORY.test(path)) return {href: VIDEOS_PATH, external: false};
+    const tag = path.match(TAG);
+    if (tag) return {href: tagPath(decodeURIComponent(tag[1])), external: false};
+
+    // Other forum pages (other topics, file downloads) keep a full URL on the
+    // forum as it is now, so they also work from localhost. They open in the
+    // same tab, like the rest of the site.
+    return {href: `${DISCOURSE_BASE}${path === '/' ? '' : path}`, external: false};
+  }
+
+  if (url.hostname === SITE_HOST) return {href: `${url.pathname}${url.search}${url.hash}` || '/', external: false};
+  return {href, external: true};
 }
 
 type Linkable = {id: number; path: string; author: {username: string}};

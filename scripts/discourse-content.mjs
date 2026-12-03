@@ -10,8 +10,10 @@
  */
 import {parseFragment} from 'parse5';
 
-export const ORIGIN = 'https://developer.sailpoint.com';
-export const BASE = `${ORIGIN}/discuss`;
+// The forum address comes from the `DiscourseUrl` parameter in template.yaml.
+// The deploy workflow passes it to the build as DISCOURSE_URL.
+export const BASE = (process.env.DISCOURSE_URL || 'https://developer.sailpoint.com/discuss').replace(/\/+$/, '');
+export const ORIGIN = new URL(BASE).origin;
 export const BLOG_CATEGORY = 'content/community-blog/125';
 export const VIDEO_CATEGORY = 'content/video-library/127';
 const WORDS_PER_MINUTE = 230;

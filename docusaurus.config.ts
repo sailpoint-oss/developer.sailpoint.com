@@ -174,16 +174,19 @@ const config: Config = {
   ],
 
   customFields: {
+    // The forum address. See DISCOURSE_BASE in src/components/community/types.ts.
+    DISCOURSE_URL: process.env.DISCOURSE_URL || 'https://developer.sailpoint.com/discuss',
     PENDO_API_KEY: process.env.PENDO_API_KEY || '',
     AUTH_USERNAME: process.env.AUTH_USERNAME || '',
     AUTH_PASSWORD: process.env.AUTH_PASSWORD || '',
     ENDPOINT_OVERRIDE: process.env.ENDPOINT_OVERRIDE || '',
     SAMPLE_TABLE: process.env.SAMPLE_TABLE || '',
     SECRET_MESSAGE: process.env.SECRET_MESSAGE || '',
+    // A set CMS_APP_API_ENDPOINT wins in development too, so a local site can
+    // use a deployed API (scripts/test-auth-local.sh).
     CMS_APP_API_ENDPOINT:
-      process.env.NODE_ENV === 'development'
-        ? 'http://localhost:3000/'
-        : process.env.CMS_APP_API_ENDPOINT || '',
+      process.env.CMS_APP_API_ENDPOINT ||
+      (process.env.NODE_ENV === 'development' ? 'http://localhost:3000/' : ''),
   },
 };
 

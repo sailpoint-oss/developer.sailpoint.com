@@ -285,3 +285,14 @@
 :global(html[data-theme='dark']) .codeBlock pre {
   background-color: var(--br-code-bg) !important;
 }
+
+/* Task lists in the comment preview (GitHub Flavored Markdown). */
+.prose :global(.contains-task-list) {
+  list-style: none;
+  padding-left: 0.25em;
+}
+
+.prose :global(.task-list-item) input {
+  margin: 0 0.5em 0 0;
+  vertical-align: middle;
+}

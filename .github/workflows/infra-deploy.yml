@@ -24,6 +24,12 @@ concurrency:
 
 env:
   BASE_URL: '/'
+  # The forum (Discourse), without a trailing slash. This one value moves the
+  # forum for the whole site: the log in Lambda (DiscourseUrl parameter in
+  # template.yaml), the site build (DISCOURSE_URL in docusaurus.config.ts),
+  # the build-time blog fetch and the CSP. For example:
+  #   https://community.sailpoint.com
+  DISCOURSE_URL: 'https://developer.sailpoint.com/discuss'
 
 permissions:
   id-token: write # This is required for requesting the JWT
@@ -171,13 +177,15 @@ jobs:
           elif [[ ${{ github.ref }} == refs/pull/* ]]; then
             PR_NUMBER=$(echo ${{ github.ref }} | awk -F '/' '{print $3}')
             echo "STACK=developer-sailpoint-site-$PR_NUMBER" >> $GITHUB_ENV
+            # PR stacks let log in return to a local test site (scripts/test-auth-local.sh).
+            echo "PR_STACK_OVERRIDES=ParameterKey=LocalTestHost,ParameterValue=local.developer.sailpoint.com" >> $GITHUB_ENV
           fi
 
       # push these files to AWS
       - name: run SAM build
         run: |
           sam build
-          sam deploy --no-confirm-changeset --no-fail-on-empty-changeset --stack-name $STACK --s3-prefix $STACK --parameter-overrides ParameterKey=AuthUsername,ParameterValue='${{ secrets.AUTH_USERNAME }}' ParameterKey=AuthPassword,ParameterValue='${{ secrets.AUTH_PASSWORD }}'
+          sam deploy --no-confirm-changeset --no-fail-on-empty-changeset --stack-name $STACK --s3-prefix $STACK --parameter-overrides ParameterKey=AuthUsername,ParameterValue='${{ secrets.AUTH_USERNAME }}' ParameterKey=AuthPassword,ParameterValue='${{ secrets.AUTH_PASSWORD }}' ParameterKey=DiscourseUrl,ParameterValue="$DISCOURSE_URL" ParameterKey=DiscourseConnectSecret,ParameterValue='${{ secrets.DISCOURSE_CONNECT_SECRET }}' $PR_STACK_OVERRIDES
       - name: Get S3 bucket location, cloudfront url, and api gateway url
         run: |
           export S3_BUCKET=$(aws cloudformation describe-stacks --stack-name $STACK --query "Stacks[0].Outputs[?OutputKey=='DeveloperSailpointWebS3BucketName'].OutputValue" --output text)

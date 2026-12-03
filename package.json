@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
+    "lockfile:normalize": "node scripts/lockfile.mjs",
+    "lockfile:verify": "node scripts/lockfile.mjs --verify",
     "start": "docusaurus start --port=4200",
     "start-minified": "docusaurus start --config docusaurus.config.minified.ts --port=4202",
     "start-extensibility": "docusaurus start --config docusaurus.config.extensibility.ts --port=4203",
@@ -84,6 +86,7 @@
     "react-markdown": "^8.0.7",
     "react-spinners": "^0.13.8",
     "react-tabs": "^4.3.0",
+    "remark-gfm": "^3.0.1",
     "velocityjs": "^2.1.5",
     "xpath": "^0.0.34"
   },

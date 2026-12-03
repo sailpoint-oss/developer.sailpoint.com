@@ -1,3 +1,5 @@
+import {DISCOURSE_BASE} from '../components/community/types';
+
 export function addDarkToFileName(filename: string): string {
     const parts = filename.split('.');
     return parts[0] + '-dark.' + parts[1];
@@ -11,8 +13,9 @@ export function addDarkToFileName(filename: string): string {
     return '/videos/';
   }
   
+  /** The forum address with a trailing slash. See DISCOURSE_BASE. */
   export function discourseBaseURL(): string {
-    return 'https://developer.sailpoint.com/discuss/';
+    return `${DISCOURSE_BASE}/`;
   }
   
   export function developerWebsiteDomain(): string {

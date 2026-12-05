@@ -1,0 +1,66 @@
+type: object
+title: JIT Ticket Config Create Request
+description: |
+  Body for creating a ticket configuration. A row that already uses the same ticketType for the tenant
+  is updated and returned instead of inserting a second row.
+required:
+  - name
+  - authenticationType
+  - integrationType
+  - ticketType
+  - connectionType
+  - serviceNowUrl
+  - spsParameterId
+properties:
+  name:
+    type: string
+    maxLength: 128
+    description: Display name of the ticket integration.
+    example: ServiceNow
+  authenticationType:
+    type: string
+    description: ServiceNow authentication type.
+    enum:
+      - BASIC
+      - OAUTH
+    example: OAUTH
+  integrationType:
+    type: string
+    description: Integration kind.
+    enum:
+      - SERVICE_NOW_TICKET_LOOKUP
+    example: SERVICE_NOW_TICKET_LOOKUP
+  ticketType:
+    type: string
+    description: ServiceNow ticket type key. The tenant keeps one config per ticket type.
+    example: incident
+  connectionType:
+    type: string
+    description: Where the ServiceNow connection runs.
+    enum:
+      - SAAS
+      - ON_PREM
+    example: SAAS
+  serviceNowUrl:
+    type: string
+    format: uri
+    description: Absolute http or https ServiceNow instance URL, including a host.
+    example: https://acme.service-now.com
+  spsParameterId:
+    type: string
+    description: Parameter Storage parameter id that holds the ServiceNow credentials.
+    example: param-1
+  spsParameterType:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: The service stores this only when the client sends it. There is no default parameter type.
+    type: string
+    nullable: true
+    description: Parameter Storage parameter type. Stored on create and preserved by later patches.
+    example: BASIC
+  enabled:
+    type: boolean
+    default: true
+    description: |
+      Integration toggle. Explicit false disables remote ticket lookup. Omit the field to leave
+      the integration active. The service stores true when the field is omitted.
+    example: true

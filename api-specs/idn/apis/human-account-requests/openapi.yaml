@@ -1,0 +1,44 @@
+openapi: 3.0.1
+x-sailpoint-lint-ignore:
+  path-resource-names-must-be-plural: The published status path is /accounts/v1/account-requests/human-account-create/{accountRequestId}. The segment before the id is the existing resource name.
+info:
+  title: SailPoint Identity Security API - Human Account Requests
+  description: >-
+    Use these APIs to interact with the SailPoint Identity Security platform to achieve repeatable, automated processes with
+    greater scalability. We encourage you to join the SailPoint Developer Community forum at
+    https://developer.sailpoint.com/discuss to connect with other developers using our APIs.
+  termsOfService: https://developer.sailpoint.com/discuss/tos
+  contact:
+    name: Developer Relations
+    url: https://developer.sailpoint.com/discuss/api-help
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  version: v1
+  x-audience: external-public
+servers:
+  - url: https://{tenant}.api.identitynow.com
+    description: This is the production API server.
+    variables:
+      tenant:
+        default: sailpoint
+        description: This is the name of your tenant, typically your company's name.
+  - url: https://{apiUrl}
+    description: This is the versioned API server.
+    variables:
+      apiUrl:
+        default: sailpoint.api.identitynow.com
+        description: This is the api url of your tenant
+tags:
+  - name: Human Account Requests
+    description: |
+      Use these APIs to submit a standalone human account request and to read its status. These APIs are experimental
+      and require the `X-SailPoint-Experimental` header.
+paths:
+  /accounts/v1/account-requests/human-account-create:
+    $ref: ./paths/accounts-v1-account-requests-human-account-create.yaml
+  /accounts/v1/account-requests/human-account-create/{accountRequestId}:
+    $ref: ./paths/accounts-v1-account-requests-human-account-create-by-accountrequestid.yaml
+security:
+  - userAuth:
+      - sp:scopes:all

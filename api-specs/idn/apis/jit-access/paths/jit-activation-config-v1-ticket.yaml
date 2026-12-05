@@ -1,0 +1,99 @@
+get:
+  operationId: getJitTicketActivationConfigV1
+  tags:
+  - JIT Access
+  summary: List JIT ticket configurations
+  description: |
+    Returns every ticket configuration for the tenant.
+
+    Requires **idn:jit-config:read**. 
+
+    HTTP 200 includes **type** **ticket** and a **config** array. The array is empty when the tenant
+    has no ticket configuration. This operation does not return 404 for an empty list.
+
+    **User level:** ORG_ADMIN.
+  security:
+  - userAuth:
+    - idn:jit-config:read
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  responses:
+    '200':
+      description: Ticket configurations for the tenant. The config array may be empty.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitactivationconfigticketitem.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+post:
+  x-sailpoint-lint-ignore:
+    path-create-operations-must-return-201: The service returns 200 with the saved row. When the tenant already has that ticket type, this call updates the row.
+  operationId: createJitTicketActivationConfigV1
+  tags:
+  - JIT Access
+  summary: Create JIT ticket configuration
+  description: |
+    Creates a ticket configuration for the tenant.
+
+    Requires **idn:jit-config:create**. 
+
+    The response is HTTP 200, not 201. **config** contains the saved row. When the tenant already
+    has a row for the same **ticketType**, that row is updated and returned. A Parameter Storage
+    failure returns **500**.
+
+    **User level:** ORG_ADMIN.
+  security:
+  - userAuth:
+    - idn:jit-config:create
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../schemas/jitticketconfigcreaterequest.yaml
+  responses:
+    '200':
+      description: The created or updated ticket configuration, wrapped with type ticket.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitactivationconfigticketitem.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml

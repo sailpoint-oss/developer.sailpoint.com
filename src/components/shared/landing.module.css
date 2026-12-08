@@ -672,3 +672,47 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Product filters: a row of buttons above the search. One product at a time. */
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.productOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product {
+  padding: 8px 18px;
+  border: 1px solid var(--br-border);
+  border-radius: 999px;
+  background: var(--br-bg);
+  color: var(--br-text-strong);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.product:hover {
+  border-color: var(--br-accent);
+}
+
+.product:focus-visible {
+  outline: 2px solid var(--br-accent);
+  outline-offset: 2px;
+}
+
+.productActive,
+.productActive:hover {
+  border-color: var(--br-accent);
+  background: var(--br-accent);
+  color: var(--br-bg);
+}

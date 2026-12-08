@@ -10,6 +10,7 @@ import type {AuthorProfile, PostSummary, VideoSummary} from './types';
 import {formatLongDate, formatMonthYear} from './types';
 import {BLOG_PATH, VIDEOS_PATH, blogLinks, forumProfileUrl, tagPath, videoTagPath} from './links';
 import PlainCover from './PlainCover';
+import {isProductTag, productsFirst, tagLabel} from './productTags';
 import styles from './styles.module.css';
 import author from './author.module.css';
 
@@ -83,9 +84,9 @@ function PostRow({post}: {post: PostSummary}) {
         </h3>
         <p className={author.rowExcerpt}>{post.excerpt}</p>
         <div className={author.rowTags}>
-          {post.tags.map((tag) => (
-            <Link key={tag} to={tagPath(tag)} className={styles.tag}>
-              {tag}
+          {productsFirst(post.tags).map((tag) => (
+            <Link key={tag} to={tagPath(tag)} className={clsx(styles.tag, isProductTag(tag) && styles.productTag)}>
+              {tagLabel(tag)}
             </Link>
           ))}
         </div>
@@ -130,9 +131,9 @@ function VideoRow({video}: {video: VideoSummary}) {
         </h3>
         <p className={author.rowExcerpt}>{video.excerpt}</p>
         <div className={author.rowTags}>
-          {video.tags.map((tag) => (
-            <Link key={tag} to={videoTagPath(tag)} className={styles.tag}>
-              {tag}
+          {productsFirst(video.tags).map((tag) => (
+            <Link key={tag} to={videoTagPath(tag)} className={clsx(styles.tag, isProductTag(tag) && styles.productTag)}>
+              {tagLabel(tag)}
             </Link>
           ))}
         </div>
@@ -323,7 +324,7 @@ export default function AuthorPage({
                   <div className={author.topics}>
                     {authorTopics.map(({tag, count}) => (
                       <Link key={tag} to={topicHref(tag)} className={author.topic}>
-                        {tag}
+                        {tagLabel(tag)}
                         <span className={author.topicCount}>{count}</span>
                       </Link>
                     ))}

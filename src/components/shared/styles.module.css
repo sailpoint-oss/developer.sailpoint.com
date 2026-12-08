@@ -386,3 +386,17 @@
   }
 
 }
+
+/* A product tag (shared/productTags.ts) stands out from the other tags. */
+.root .productTag,
+.productTag.tagSmall {
+  background: var(--br-accent, #0033a1);
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+:global(html[data-theme='dark']) .root .productTag,
+:global(html[data-theme='dark']) .productTag.tagSmall {
+  background: var(--br-accent, #54c0e8);
+  color: #0b1a2b !important;
+}

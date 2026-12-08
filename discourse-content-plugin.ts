@@ -118,7 +118,11 @@ async function fromDiscourse(cacheDir: string): Promise<Source> {
   let fetched = 0;
   const load = async <T extends Topic>(listed: (typeof blogList)[number], video: boolean): Promise<T | null> => {
     const name = `topic-${listed.id}.json`;
-    const key = `${CACHE_VERSION}|${listed.bumped_at}|${listed.posts_count}|${listed.like_count}`;
+    // A tag change does not bump a topic, so the key also holds the tags.
+    const tags = ((listed.tags ?? []) as (string | {name: string})[])
+      .map((t) => (typeof t === 'string' ? t : t.name))
+      .join(',');
+    const key = `${CACHE_VERSION}|${listed.bumped_at}|${listed.posts_count}|${listed.like_count}|${tags}`;
     const hit = cached<{key: string; topic: T}>(name);
     if (hit?.key === key) return hit.topic;
     try {

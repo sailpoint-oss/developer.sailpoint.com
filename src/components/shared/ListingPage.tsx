@@ -9,6 +9,7 @@ import {formatLongDate} from './types';
 import PlainCover from './PlainCover';
 import {useLiveTopics} from './liveTopics';
 import TagSearch from './TagSearch';
+import {isProductTag, productsFirst, tagLabel} from './productTags';
 import styles from './styles.module.css';
 import landing from './landing.module.css';
 
@@ -18,6 +19,10 @@ import landing from './landing.module.css';
  *
  * The tag filters and the search live in the URL (?tag=forms&tag=apis&q=api),
  * so item pages can link to a filtered list and readers can share it.
+ *
+ * Product tags (shared/productTags.ts) get their own row of filters above the
+ * search, with a Subscribe button for the chosen product. Readers can filter
+ * by the other tags, but not subscribe to them.
  */
 
 /** One card. The landing pages turn posts and videos into these. */
@@ -65,28 +70,32 @@ const MAX_TAG_FILTERS = 10;
 const PAGE_SIZE = 12;
 
 /**
- * Splits the tags into the ones on every post and the rest, most used first.
- * A tag on every post does not help to filter or to tell posts apart, so the
- * page does not show it.
+ * Splits the tags into three groups:
+ *   - common: the tags on every post. They do not help to filter or to tell
+ *     posts apart, so the page does not show them.
+ *   - products: the product tags, most used first.
+ *   - popular: the most used other tags.
  */
 function groupTags(posts: ListingItem[]): {
   common: Set<string>;
+  products: string[];
   popular: string[];
 } {
   const counts = new Map<string, number>();
   for (const post of posts)
     for (const tag of post.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  const byUse = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const common = new Set(
-    [...counts]
-      .filter(([, count]) => count === posts.length)
+    byUse
+      .filter(([tag, count]) => count === posts.length && !isProductTag(tag))
       .map(([tag]) => tag),
   );
-  const popular = [...counts]
-    .filter(([tag]) => !common.has(tag))
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  const products = byUse.filter(([tag]) => isProductTag(tag)).map(([tag]) => tag);
+  const popular = byUse
+    .filter(([tag]) => !common.has(tag) && !isProductTag(tag))
     .slice(0, MAX_TAG_FILTERS)
     .map(([tag]) => tag);
-  return {common, popular};
+  return {common, products, popular};
 }
 
 /** The words of a search, lowercase. */
@@ -119,7 +128,7 @@ function matches(post: ListingItem, query: string, tags: string[]): boolean {
   if (!tags.every((tag) => post.tags.includes(tag))) return false;
   const words = searchWords(query);
   if (words.length === 0) return true;
-  const haystack = [post.title, post.excerpt, post.author.name, ...post.tags]
+  const haystack = [post.title, post.excerpt, post.author.name, ...post.tags, ...post.tags.map(tagLabel)]
     .join(' ')
     .toLowerCase();
   return words.every((word) => haystack.includes(word));
@@ -196,7 +205,7 @@ function PostCard({
   hiddenTags: Set<string>;
   words: string[];
 }) {
-  const tags = post.tags.filter((tag) => !hiddenTags.has(tag)).slice(0, 2);
+  const tags = productsFirst(post.tags.filter((tag) => !hiddenTags.has(tag))).slice(0, 2);
   return (
     <Link to={post.path} className={landing.card}>
       <Cover post={post} className={landing.cardCover} />
@@ -204,8 +213,8 @@ function PostCard({
         {tags.length > 0 && (
           <div className={landing.cardTags}>
             {tags.map((tag) => (
-              <span key={tag} className={styles.tag}>
-                {tag}
+              <span key={tag} className={clsx(styles.tag, isProductTag(tag) && styles.productTag)}>
+                {tagLabel(tag)}
               </span>
             ))}
           </div>
@@ -222,6 +231,52 @@ function PostCard({
   );
 }
 
+/**
+ * The product filters: "All" and one button for each product tag. One
+ * product at a time is chosen, and a Subscribe button follows it.
+ */
+function ProductFilters({
+  products,
+  selected,
+  onSelect,
+  copy,
+}: {
+  products: string[];
+  selected: string | undefined;
+  onSelect: (tag: string | undefined) => void;
+  copy: ListingCopy;
+}) {
+  const option = (tag: string | undefined, label: string) => (
+    <button
+      key={tag ?? ''}
+      type="button"
+      role="radio"
+      aria-checked={selected === tag}
+      className={clsx(landing.product, selected === tag && landing.productActive)}
+      onClick={() => onSelect(tag)}>
+      {label}
+    </button>
+  );
+  return (
+    <div className={landing.products}>
+      <div className={landing.productOptions} role="radiogroup" aria-label="Product">
+        {option(undefined, 'All products')}
+        {products.map((tag) => option(tag, tagLabel(tag)))}
+      </div>
+      {/* For "All", the Subscribe button in the hero follows the category. */}
+      {selected && (
+        <NotificationButton
+          key={selected}
+          target={{type: 'tag', name: selected}}
+          noun={copy.subscribeNoun}
+          size="small"
+          align="end"
+        />
+      )}
+    </div>
+  );
+}
+
 export default function ListingPage({
   items,
   copy,
@@ -234,7 +289,9 @@ export default function ListingPage({
   const posts = useLiveTopics(items, copy.categoryPath, Boolean(copy.video));
   const noun = (count: number) => (count === 1 ? copy.noun.one : copy.noun.many);
   const [query, setQuery] = useState('');
-  const {common, popular} = useMemo(() => groupTags(posts), [posts]);
+  const {common, products, popular} = useMemo(() => groupTags(posts), [posts]);
+  // The search does not offer the product tags. The product row has them.
+  const searchHidden = useMemo(() => new Set([...common, ...products]), [common, products]);
 
   // The static HTML has no query string. Read it after the first render, so
   // the first client render matches the server HTML.
@@ -246,6 +303,9 @@ export default function ListingPage({
   const selected = [...new Set(params.getAll('tag'))];
   // The effects below compare the tags as one string.
   const tagKey = selected.join(',');
+  // At most one product. The search field shows the other tags.
+  const product = selected.find(isProductTag);
+  const otherTags = selected.filter((tag) => !isProductTag(tag));
 
   // Read the search from the URL once, when the page opens. After that the
   // input is the source, and the effect below copies it to the URL. Reading
@@ -275,6 +335,8 @@ export default function ListingPage({
     const text = next.toString();
     history.replace({search: text ? `?${text}` : ''});
   };
+  const setProduct = (tag: string | undefined) => setSelected([...(tag ? [tag] : []), ...otherTags]);
+  const setOtherTags = (tags: string[]) => setSelected([...(product ? [product] : []), ...tags]);
   const clearFilters = () => {
     setQuery('');
     history.replace({search: ''});
@@ -316,16 +378,20 @@ export default function ListingPage({
             {filtering ? 'Results' : `Recent ${copy.noun.many}`}
           </h2>
 
+          {products.length > 0 && (
+            <ProductFilters products={products} selected={product} onSelect={setProduct} copy={copy} />
+          )}
+
           {/* Sticks under the navbar, so the filters stay next to the cards
               they change. */}
           <TagSearch
-            items={posts}
-            hiddenTags={common}
+            items={product ? posts.filter((post) => post.tags.includes(product)) : posts}
+            hiddenTags={searchHidden}
             popular={popular}
             query={query}
             onQueryChange={setQuery}
-            selected={selected}
-            onSelectedChange={setSelected}
+            selected={otherTags}
+            onSelectedChange={setOtherTags}
             noun={copy.noun.many}
           />
 
@@ -347,7 +413,7 @@ export default function ListingPage({
                     {selected.map((name, i) => (
                       <React.Fragment key={name}>
                         {i > 0 && (i === selected.length - 1 ? ' and ' : ', ')}
-                        <strong>{name}</strong>
+                        <strong>{tagLabel(name)}</strong>
                       </React.Fragment>
                     ))}
                   </>
@@ -359,15 +425,6 @@ export default function ListingPage({
                   Clear
                 </button>
               </p>
-              {/* Discourse follows one tag at a time. */}
-              {selected.length === 1 && (
-                <NotificationButton
-                  target={{type: 'tag', name: selected[0]}}
-                  noun={copy.subscribeNoun}
-                  size="small"
-                  align="end"
-                />
-              )}
             </div>
           )}
 

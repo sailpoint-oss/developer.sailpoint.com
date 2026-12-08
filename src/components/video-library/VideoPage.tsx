@@ -1,4 +1,5 @@
 import React, {useMemo, useRef} from 'react';
+import {isProductTag, productsFirst, tagLabel} from '../shared/productTags';
 import Link from '@docusaurus/Link';
 import clsx from 'clsx';
 import Layout from '@theme/Layout';
@@ -78,9 +79,9 @@ export default function VideoPage({
 
   const tagLinks = (
     <span className={styles.tags}>
-      {topic.tags.map((tag) => (
-        <Link key={tag} className={styles.tag} to={videoTagPath(tag)}>
-          {tag}
+      {productsFirst(topic.tags).map((tag) => (
+        <Link key={tag} className={clsx(styles.tag, isProductTag(tag) && styles.productTag)} to={videoTagPath(tag)}>
+          {tagLabel(tag)}
         </Link>
       ))}
     </span>

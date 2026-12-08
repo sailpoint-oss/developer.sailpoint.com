@@ -1,15 +1,20 @@
 import React, {useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import type {NotificationLevelValue, NotificationTarget} from './forum';
-import {getNotificationLevel, NotificationLevel, setNotificationLevel, useForumUser} from './forum';
+import {getNotificationLevel, logIn, NotificationLevel, setNotificationLevel, useForumUser} from './forum';
 import {useToast} from './useToast';
+import {tagLabel} from '../shared/productTags';
 import styles from './notifications.module.css';
 
 /**
  * A bell button that subscribes the reader to forum notifications for a
- * category (for example the Community Blog), a tag, or one topic. The reader
+ * category (for example the Community Blog), a product tag (see
+ * shared/productTags.ts), or one topic. The reader
  * picks a level from a menu. Discourse stores the choice and sends the
  * notifications, by email and on the forum.
+ *
+ * A logged-out reader sees "Log in to subscribe". The button starts the log
+ * in, which returns the reader to this page.
  */
 
 export interface NotificationOption {
@@ -43,34 +48,31 @@ export interface FeedNoun {
   many: string;
 }
 
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
 /**
- * The words of a button for a category or a tag, built from the item noun.
- * For example "Subscribe to new videos", or "Subscribe to videos tagged “x”"
- * for a tag.
+ * The words of a button for a category or a product tag, built from the item
+ * noun. For example "Subscribe to new videos", or "Subscribe to IdentityIQ
+ * videos" for the tag "identityiq-video".
  */
 export function feedWords(
   target: NotificationTarget,
   noun: FeedNoun,
 ): {label: string; subscribedLabel: string; description: string; options: NotificationOption[]} {
-  const tag = target.type === 'tag' ? target.name : null;
-  const what = tag ? `${noun.many} tagged “${tag}”` : `new ${noun.many}`;
-  const withTag = tag ? ` with the tag “${tag}”` : '';
+  const product = target.type === 'tag' ? `${tagLabel(target.name)} ` : '';
+  const what = product ? `${product}${noun.many}` : `new ${noun.many}`;
   return {
     label: `Subscribe to ${what}`,
     subscribedLabel: `Subscribed to ${what}`,
-    description: tag ? `${capitalize(noun.many)} with the tag “${tag}”` : `New ${noun.many}`,
+    description: `New ${product}${noun.many}`,
     options: [
       {
         level: NotificationLevel.watchingFirstPost,
-        label: `New ${noun.many}`,
-        description: `Get notified when a new ${noun.one}${withTag} is published.`,
+        label: `New ${product}${noun.many}`,
+        description: `Get notified when a new ${product}${noun.one} is published.`,
       },
       {
         level: NotificationLevel.watching,
-        label: `New ${noun.many} and comments`,
-        description: `Get notified about new ${noun.many}${withTag} and every new comment on them.`,
+        label: `New ${product}${noun.many} and comments`,
+        description: `Get notified about new ${product}${noun.many} and every new comment on them.`,
       },
       FEED_OPTIONS[2],
     ],
@@ -111,13 +113,8 @@ function closestOption(options: NotificationOption[], level: NotificationLevelVa
 // The menu renders only in the browser, so a counter gives stable ids.
 let menuCount = 0;
 
-/**
- * TEMPORARY: lets a logged-out reader open the menu, so the design can be
- * checked on localhost (where the forum session check always fails). A choice
- * changes only the button on the page and is not sent to the forum.
- * Set to false before release.
- */
-const PREVIEW_WITHOUT_LOGIN = true;
+/** The button text for a logged-out reader. */
+const LOG_IN_LABEL = 'Log in to subscribe';
 
 /** Levels at which the button shows as "subscribed". */
 const SUBSCRIBED: NotificationLevelValue[] = [NotificationLevel.watching, NotificationLevel.watchingFirstPost];
@@ -168,8 +165,7 @@ export default function NotificationButton({target, noun, ...props}: Notificatio
 
   // Load the reader's level when the target changes (for example a new tag filter).
   useEffect(() => {
-    // In the preview, start at the level a new reader has.
-    setLevel(PREVIEW_WITHOUT_LOGIN && user === null ? NotificationLevel.regular : null);
+    setLevel(null);
     if (!user) return undefined;
     let cancelled = false;
     getNotificationLevel(target)
@@ -198,18 +194,12 @@ export default function NotificationButton({target, noun, ...props}: Notificatio
   const subscribed = level !== null && SUBSCRIBED.includes(level);
   const current = level === null ? null : closestOption(options, level);
 
-  const preview = PREVIEW_WITHOUT_LOGIN && user === null;
+  const loggedOut = user === null;
+  const buttonLabel = loggedOut ? LOG_IN_LABEL : subscribed ? subscribedLabel : label;
 
   const onButton = () => {
-    if (preview) {
-      setOpen(!open);
-      return;
-    }
-    if (user === null) {
-      showToast({text: 'Log in to get notifications.', logIn: true});
-      return;
-    }
-    if (user) setOpen(!open);
+    if (loggedOut) logIn();
+    else if (user) setOpen(!open);
   };
 
   const choose = async (option: NotificationOption) => {
@@ -217,14 +207,6 @@ export default function NotificationButton({target, noun, ...props}: Notificatio
     if (option.level === level) return;
     const previous = level;
     setLevel(option.level);
-    if (preview) {
-      showToast({
-        text: SUBSCRIBED.includes(option.level)
-          ? `Subscribed: ${option.label.toLowerCase()}. (Preview, not saved)`
-          : 'Notifications are off. (Preview, not saved)',
-      });
-      return;
-    }
     setSaving(true);
     try {
       await setNotificationLevel(target, option.level);
@@ -253,13 +235,13 @@ export default function NotificationButton({target, noun, ...props}: Notificatio
         )}
         onClick={onButton}
         disabled={user === undefined || saving}
-        aria-haspopup="menu"
-        aria-expanded={open}
+        aria-haspopup={loggedOut ? undefined : 'menu'}
+        aria-expanded={loggedOut ? undefined : open}
         aria-controls={open ? menuId : undefined}
-        aria-label={description ? `${subscribed ? subscribedLabel : label}: ${description}` : undefined}>
+        aria-label={description ? `${buttonLabel}: ${description}` : undefined}>
         <i className={subscribed ? 'fa-solid fa-bell' : 'fa-regular fa-bell'} aria-hidden="true" />
-        <span>{subscribed ? subscribedLabel : label}</span>
-        {(user || preview) && <i className={clsx('fa-solid fa-chevron-down', styles.chevron)} aria-hidden="true" />}
+        <span>{buttonLabel}</span>
+        {user && <i className={clsx('fa-solid fa-chevron-down', styles.chevron)} aria-hidden="true" />}
       </button>
 
       {open && (

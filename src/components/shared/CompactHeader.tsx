@@ -1,4 +1,6 @@
 import React, {useEffect, useState} from 'react';
+import clsx from 'clsx';
+import {isProductTag, productsFirst, tagLabel} from './productTags';
 // @ts-expect-error -- @types/react-dom is not installed in this repo.
 import {createPortal} from 'react-dom';
 import Link from '@docusaurus/Link';
@@ -81,9 +83,9 @@ export default function CompactHeader({watch, title, tags, section = BLOG_SECTIO
             <span className={styles.categorySwatch} />
             {section.label}
           </Link>
-          {tags.map((tag) => (
-            <Link key={tag} to={section.tagHref(tag)} className={styles.tagSmall} tabIndex={visible ? 0 : -1}>
-              {tag}
+          {productsFirst(tags).map((tag) => (
+            <Link key={tag} to={section.tagHref(tag)} className={clsx(styles.tagSmall, isProductTag(tag) && styles.productTag)} tabIndex={visible ? 0 : -1}>
+              {tagLabel(tag)}
             </Link>
           ))}
         </div>

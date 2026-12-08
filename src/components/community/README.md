@@ -40,14 +40,22 @@ export default function VideoPage({topic}) {
 `NotificationButton` takes a `target`:
 
 - `{type: 'category', id}`: new posts in a category, for example the Community Blog (`125`) or the Video Library (`127`).
-- `{type: 'tag', name}`: new posts with a tag.
+- `{type: 'tag', name}`: new posts with a product tag. Use only product tags (see below).
 - `{type: 'topic', id}`: new comments on one post or video. `Comments` shows this button for you. To hide it, pass `notifications={false}`.
 
 Discourse stores the reader's choice and sends the notifications by email and on the forum. Discourse cannot notify readers about one author. For that, the blog gives an RSS feed for each author.
 
 The default menu options are in `FEED_OPTIONS` (categories and tags) and `TOPIC_OPTIONS` (topics). To use other options, pass `options`.
 
-For a category or a tag, pass `noun` (for example `{one: 'video', many: 'videos'}`) to get words for that kind of item. The button then says "Subscribe to new videos", or "Subscribe to videos tagged “x”" for a tag, and the menu options say "New videos" and "New videos and comments". `feedWords` builds these words. A `label`, `description` or `options` prop replaces its part of them.
+For a category or a tag, pass `noun` (for example `{one: 'video', many: 'videos'}`) to get words for that kind of item. The button then says "Subscribe to new videos", or "Subscribe to IdentityIQ videos" for the tag `identityiq-video`. `feedWords` builds these words. A `label`, `description` or `options` prop replaces its part of them.
+
+### Product tags
+
+A product tag is a forum tag whose name ends in `-blog` or `-video`, for example `identityiq-blog`. Readers can subscribe only to the categories and to product tags. Other tags, such as `workflows`, are also on forum posts, so a reader who subscribes to one gets every forum post with that tag.
+
+The blog and video landing pages show the product tags as a row of filters above the search, with a Subscribe button for the chosen product. Cards and article pages show product tags in a stronger color. `src/components/shared/productTags.ts` finds them and makes their names: `sailpoint-identity-security-blog` shows as "SailPoint Identity Security".
+
+To add a product, create the forum tags. The site needs no code change. If a word in the name needs a special spelling, such as an acronym, add it to `SPELLING` in `productTags.ts`.
 
 ## Links
 

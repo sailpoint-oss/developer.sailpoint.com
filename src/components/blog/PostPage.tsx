@@ -1,4 +1,6 @@
 import React, {useMemo, useRef} from 'react';
+import clsx from 'clsx';
+import {isProductTag, productsFirst, tagLabel} from '../shared/productTags';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import CommunityTheme from '../community/CommunityTheme';
@@ -64,9 +66,9 @@ export default function PostPage({
                   </time>
                   <span>{topic.readMinutes} min read</span>
                   <span className={styles.tags}>
-                    {topic.tags.map((tag) => (
-                      <Link key={tag} className={styles.tag} to={tagPath(tag)}>
-                        {tag}
+                    {productsFirst(topic.tags).map((tag) => (
+                      <Link key={tag} className={clsx(styles.tag, isProductTag(tag) && styles.productTag)} to={tagPath(tag)}>
+                        {tagLabel(tag)}
                       </Link>
                     ))}
                   </span>
@@ -95,9 +97,9 @@ export default function PostPage({
                     the end of the article repeats the tags and the actions. */}
                 <footer className={styles.articleFooter}>
                   <span className={styles.tags}>
-                    {topic.tags.map((tag) => (
-                      <Link key={tag} className={styles.tag} to={tagPath(tag)}>
-                        {tag}
+                    {productsFirst(topic.tags).map((tag) => (
+                      <Link key={tag} className={clsx(styles.tag, isProductTag(tag) && styles.productTag)} to={tagPath(tag)}>
+                        {tagLabel(tag)}
                       </Link>
                     ))}
                   </span>

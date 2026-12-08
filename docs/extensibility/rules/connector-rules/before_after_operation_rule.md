@@ -20,12 +20,12 @@ The following operations can be performed on a source:
 
 | Rule Name | Rule Type | Source Type(s) | Purpose |
 | --- | --- | --- | --- |
-| Before Creation Rule | ConnectorBeforeCreate | Active Directory, Azure Active Directory | Executes PowerShell commands on the IQService component before a source account is created. |
-| Before Modify Rule | ConnectorBeforeModify | Active Directory, Azure Active Directory | Executes PowerShell commands on the IQService component before a source account is modified. |
-| Before Delete Rule | ConnectorBeforeDelete | Active Directory, Azure Active Directory | Executes PowerShell commands on the IQService component before a source account is deleted. |
-| After Creation Rule | ConnectorAfterCreate | Active Directory, Azure Active Directory | Executes PowerShell commands on the IQService component after a source account is created. |
-| After Modify Rule | ConnectorAfterModify | Active Directory, Azure Active Directory | Executes PowerShell commands on the IQService component after a source account is modified. |
-| After Delete Rule | ConnectorAfterDelete | Active Directory, Azure Active Directory | Executes PowerShell commands on the IQService component after a source account is deleted. |
+| Before Creation Rule | ConnectorBeforeCreate | Active Directory, Azure Active Directory, Microsoft Entra | Executes PowerShell commands on the IQService component before a source account is created. |
+| Before Modify Rule | ConnectorBeforeModify | Active Directory, Azure Active Directory, Microsoft Entra | Executes PowerShell commands on the IQService component before a source account is modified. |
+| Before Delete Rule | ConnectorBeforeDelete | Active Directory, Azure Active Directory, Microsoft Entra | Executes PowerShell commands on the IQService component before a source account is deleted. |
+| After Creation Rule | ConnectorAfterCreate | Active Directory, Azure Active Directory, Microsoft Entra | Executes PowerShell commands on the IQService component after a source account is created. |
+| After Modify Rule | ConnectorAfterModify | Active Directory, Azure Active Directory, Microsoft Entra | Executes PowerShell commands on the IQService component after a source account is modified. |
+| After Delete Rule | ConnectorAfterDelete | Active Directory, Azure Active Directory, Microsoft Entra | Executes PowerShell commands on the IQService component after a source account is deleted. |
 
 ## Execution
 

@@ -4,6 +4,7 @@ export const ORIGIN: string;
 export const BASE: string;
 export const BLOG_CATEGORY: string;
 export const VIDEO_CATEGORY: string;
+export const RELEASE_NOTES_CATEGORY: string;
 
 /** A Discourse topic-list item, with the username of the original poster. */
 export interface ListedTopic {

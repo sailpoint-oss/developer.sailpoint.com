@@ -1,6 +1,6 @@
 /**
- * Reads Community Blog and Video Library topics from Discourse and turns them
- * into the snapshots that the blog and video pages render.
+ * Reads Community Blog, Video Library and SaaS Release Notes topics from
+ * Discourse and turns them into the snapshots that the site pages render.
  * discourse-content-plugin.ts calls it on every build and start.
  *
  * A snapshot turns the "cooked" HTML of every post into a small JSON tree
@@ -16,6 +16,7 @@ export const BASE = (process.env.DISCOURSE_URL || 'https://developer.sailpoint.c
 export const ORIGIN = new URL(BASE).origin;
 export const BLOG_CATEGORY = 'content/community-blog/125';
 export const VIDEO_CATEGORY = 'content/video-library/127';
+export const RELEASE_NOTES_CATEGORY = 'announcements/saas-release-notes/182';
 const WORDS_PER_MINUTE = 230;
 /**
  * The video hosts that the site allows in frames: frame-src in the

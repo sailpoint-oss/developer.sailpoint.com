@@ -8,6 +8,7 @@ import {DISCOURSE_BASE, DISCOURSE_ORIGIN, LEGACY_DISCOURSE_BASE} from '../commun
 
 export const BLOG_PATH = '/blog';
 export const VIDEOS_PATH = '/videos';
+export const RELEASE_NOTES_PATH = '/release-notes/saas';
 
 export const tagPath = (tag: string) => `${BLOG_PATH}?tag=${encodeURIComponent(tag)}`;
 export const videoTagPath = (tag: string) => `${VIDEOS_PATH}?tag=${encodeURIComponent(tag)}`;
@@ -28,6 +29,7 @@ const FORUM_BASES = [...new Set([DISCOURSE_BASE, LEGACY_DISCOURSE_BASE])];
 const TOPIC = /^\/t\/(?:[^/]+\/)?(\d+)(?:\/(\d+))?\/?(?:[?#].*)?$/;
 const BLOG_CATEGORY = /^\/c\/(?:content\/)?community-blog(?:\/125)?\/?$/;
 const VIDEO_CATEGORY = /^\/c\/(?:content\/)?video-library(?:\/127)?\/?$/;
+const RELEASE_NOTES_CATEGORY = /^\/c\/(?:announcements\/)?saas-release-notes(?:\/182)?\/?$/;
 const TAG = /^\/tag\/([^/?#]+)/;
 
 /** The path inside the forum ("/t/slug/123"), or null for a URL outside it. */
@@ -66,6 +68,7 @@ function resolveLink(href: string, postPaths: Record<number, string>): ResolvedL
     }
     if (BLOG_CATEGORY.test(path)) return {href: BLOG_PATH, external: false};
     if (VIDEO_CATEGORY.test(path)) return {href: VIDEOS_PATH, external: false};
+    if (RELEASE_NOTES_CATEGORY.test(path)) return {href: RELEASE_NOTES_PATH, external: false};
     const tag = path.match(TAG);
     if (tag) return {href: tagPath(decodeURIComponent(tag[1])), external: false};
 
@@ -80,17 +83,20 @@ function resolveLink(href: string, postPaths: Record<number, string>): ResolvedL
 }
 
 type Linkable = {id: number; path: string; author: {username: string}};
+/** A topic with a page on the site but no author page, for example a release note. */
+type Routed = {id: number; path: string};
 
 /**
  * The link rules for blog and video pages. Give them to the community
  * components with <CommunityLinksContext.Provider value={blogLinks(posts, videos)}>.
  *
  * - Links to posts and videos on the site go to their page.
+ * - Links to `others` (for example release notes) go to their page too.
  * - Members who made a post or video link to their author page.
  */
-export function blogLinks(posts: Linkable[], videos: Linkable[] = []): CommunityLinks {
+export function blogLinks(posts: Linkable[], videos: Linkable[] = [], others: Routed[] = []): CommunityLinks {
   const all = [...posts, ...videos];
-  const postPaths: Record<number, string> = Object.fromEntries(all.map((p) => [p.id, p.path]));
+  const postPaths: Record<number, string> = Object.fromEntries([...others, ...all].map((p) => [p.id, p.path]));
   const authors = new Set(all.map((p) => p.author.username));
   return {
     resolveHref: (href) => resolveLink(href, postPaths),

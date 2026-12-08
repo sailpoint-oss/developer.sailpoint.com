@@ -1,0 +1,653 @@
+/*
+ * SaaS release notes (/release-notes/saas and the note pages). Colors and
+ * fonts come from the community theme tokens (theme.module.css). The page
+ * frame comes from shared/styles.module.css and shared/landing.module.css.
+ *
+ * Links use `.page .x` selectors. The shared `.root a` rule sets the link
+ * color, and these selectors must win over it.
+ */
+
+.page {
+  /* The colors of the kinds of change. */
+  --rn-feature-bg: #e3f6ea;
+  --rn-feature-text: #136c34;
+  --rn-enhancement-bg: #e3eefb;
+  --rn-enhancement-text: #0033a1;
+  --rn-fix-bg: #fdf0dc;
+  --rn-fix-text: #8a4b00;
+  --rn-other-bg: var(--br-surface-2);
+  --rn-other-text: var(--br-text);
+  --rn-match-bg: rgb(255 200 61 / 55%);
+}
+
+:global(html[data-theme='dark']) .page {
+  --rn-feature-bg: #173d27;
+  --rn-feature-text: #8fe0ad;
+  --rn-enhancement-bg: #1d4560;
+  --rn-enhancement-text: #a9dcf3;
+  --rn-fix-bg: #4a3214;
+  --rn-fix-text: #ffcf8f;
+  --rn-match-bg: rgb(255 200 61 / 35%);
+}
+
+/* A search word in the results. search.ts registers the ranges. */
+.page ::highlight(release-notes-match) {
+  background-color: var(--rn-match-bg);
+  color: inherit;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  margin: 0;
+  color: var(--br-muted);
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Kind badges                                                               */
+/* ------------------------------------------------------------------------ */
+
+.kind {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.kindFeature {
+  background: var(--rn-feature-bg);
+  color: var(--rn-feature-text);
+}
+
+.kindEnhancement {
+  background: var(--rn-enhancement-bg);
+  color: var(--rn-enhancement-text);
+}
+
+.kindFix {
+  background: var(--rn-fix-bg);
+  color: var(--rn-fix-text);
+}
+
+.kindOther {
+  background: var(--rn-other-bg);
+  color: var(--rn-other-text);
+}
+
+.counts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.noChanges {
+  color: var(--br-muted);
+  font-size: 13px;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Hero                                                                      */
+/* ------------------------------------------------------------------------ */
+
+.page .rssButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page .rssButton:hover {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.latest {
+  align-self: center;
+}
+
+.latestLabel {
+  margin: 0;
+  color: rgb(255 255 255 / 78%);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.latestLink {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The badges keep their light colors on the blue banner, also in dark mode. */
+.page .latest {
+  --rn-feature-bg: #e3f6ea;
+  --rn-feature-text: #136c34;
+  --rn-enhancement-bg: #e3eefb;
+  --rn-enhancement-text: #0033a1;
+  --rn-fix-bg: #fdf0dc;
+  --rn-fix-text: #8a4b00;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Toolbar                                                                   */
+/* ------------------------------------------------------------------------ */
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--br-border);
+  border-radius: 10px;
+  background: var(--br-quote-bg);
+  font-size: 15px;
+}
+
+.notice > i {
+  color: var(--br-accent);
+}
+
+/* Sticks under the navbar. The margins pull its background out to the page
+   edges, so the results do not show beside it. */
+.toolbar {
+  position: sticky;
+  z-index: 10;
+  top: var(--ifm-navbar-height);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px -16px 24px;
+  padding: 16px;
+  border-bottom: 1px solid var(--br-border);
+  background: var(--br-bg);
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search {
+  flex: 1;
+  flex-wrap: nowrap;
+}
+
+.kbd {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid var(--br-border);
+  border-radius: 6px;
+  background: var(--br-bg);
+  color: var(--br-muted);
+  font-family: var(--br-mono) !important;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.viewToggle {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--br-border);
+  border-radius: 10px;
+  background: var(--br-surface);
+}
+
+.viewOption {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--br-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viewOption:hover {
+  color: var(--br-text-strong);
+}
+
+.viewActive,
+.viewActive:hover {
+  background: var(--br-bg);
+  box-shadow: var(--br-shadow);
+  color: var(--br-text-strong);
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.kindFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kindFilter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--br-border);
+  border-radius: 999px;
+  background: var(--br-bg);
+  color: var(--br-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.kindFilter:hover {
+  border-color: var(--br-accent);
+}
+
+.kindFilterActive,
+.kindFilterActive:hover {
+  border-color: var(--br-accent);
+  background: var(--br-accent);
+  color: var(--br-bg);
+}
+
+.filterCount {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--br-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.select select {
+  max-width: 280px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--br-border);
+  border-radius: 8px;
+  background: var(--br-surface);
+  color: var(--br-text-strong);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.select select:focus-visible {
+  outline: 2px solid var(--br-accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 760px) {
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* On a phone the toolbar would take most of the screen. */
+  .toolbar {
+    position: static;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Releases and changes                                                      */
+/* ------------------------------------------------------------------------ */
+
+.release {
+  margin-bottom: 40px;
+}
+
+.releaseHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--br-border);
+}
+
+/* The site styles every heading with !important. */
+.page h2.releaseTitle {
+  margin: 0;
+  font-family: var(--br-font) !important;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.page .releaseTitle a {
+  color: var(--br-text-strong);
+}
+
+.page .releaseLink {
+  margin-left: auto;
+  color: var(--br-link);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.changeList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.change {
+  padding: 14px 18px 4px;
+  border: 1px solid var(--br-border);
+  border-radius: 12px;
+  background: var(--br-bg);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 24px);
+}
+
+/* A link to one change (#fix-conetn-5809) marks it. */
+.change:target {
+  border-color: var(--br-accent);
+  box-shadow: 0 0 0 3px var(--br-focus-ring, rgb(0 113 206 / 20%));
+}
+
+.changeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.products {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.page .product {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  color: var(--br-text-strong);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.page .product:hover {
+  color: var(--br-link);
+  text-decoration: none;
+}
+
+.area {
+  color: var(--br-muted);
+  font-weight: 500;
+}
+
+.area::before {
+  content: '·';
+  margin-right: 6px;
+}
+
+.issue {
+  padding: 1px 8px;
+  border: 1px solid var(--br-border);
+  border-radius: 6px;
+  background: var(--br-surface);
+  color: var(--br-text);
+  font-family: var(--br-mono) !important;
+  font-size: 12px;
+  line-height: 20px;
+  user-select: all;
+}
+
+.page .permalink {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--br-muted);
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.change:hover .permalink,
+.page .permalink:focus-visible {
+  opacity: 1;
+}
+
+.page .permalink:hover {
+  background: var(--br-surface-2);
+  color: var(--br-link);
+}
+
+@media (hover: none) {
+  .page .permalink {
+    opacity: 1;
+  }
+}
+
+.changeBody {
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Release archive                                                           */
+/* ------------------------------------------------------------------------ */
+
+.archive {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+.page h2.archiveTitle {
+  margin: 0 0 10px;
+  font-family: var(--br-font) !important;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.archiveTitle .muted {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.archiveList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page .archiveRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--br-text-strong);
+}
+
+.page .archiveRow:hover {
+  background: var(--br-surface);
+  text-decoration: none;
+}
+
+.archiveDate {
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Note page                                                                 */
+/* ------------------------------------------------------------------------ */
+
+.breadcrumb {
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.page .forumLink {
+  color: var(--br-muted);
+  font-size: 14px;
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+/* The notes start with the same two paragraphs. They are not the news. */
+.introMuted {
+  padding: 14px 18px 2px;
+  border-left: 3px solid var(--br-border);
+  border-radius: 0 8px 8px 0;
+  background: var(--br-surface);
+  color: var(--br-muted);
+}
+
+.introMuted * {
+  color: inherit;
+}
+
+.introMuted a {
+  color: var(--br-link) !important;
+}
+
+.pageFilter {
+  position: sticky;
+  z-index: 5;
+  top: calc(var(--ifm-navbar-height) + 8px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--br-border);
+  border-radius: 10px;
+  background: var(--br-surface);
+  color: var(--br-muted);
+}
+
+.pageFilter:focus-within {
+  border-color: var(--br-link);
+  box-shadow: 0 0 0 3px var(--br-focus-ring, rgb(0 113 206 / 20%));
+}
+
+.pageFilter input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--br-text-strong);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.pageFilterCount {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.noteSection {
+  margin-top: 36px;
+}
+
+.page h2.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--br-font) !important;
+  font-size: 24px;
+  font-weight: 800;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 72px);
+}
+
+.sectionCount {
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--br-surface-2);
+  color: var(--br-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.neighbors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.page .neighbor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1px solid var(--br-border);
+  border-radius: 12px;
+  color: var(--br-text-strong);
+}
+
+.page .neighbor:hover {
+  border-color: var(--br-accent);
+  text-decoration: none;
+}
+
+.neighborNewer {
+  align-items: flex-end;
+  grid-column: 2;
+  text-align: right;
+}
+
+.neighborLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--br-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.neighborDate {
+  font-weight: 700;
+}

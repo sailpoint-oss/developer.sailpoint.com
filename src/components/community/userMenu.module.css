@@ -1,0 +1,117 @@
+/*
+ * The account menu in the site header. It does not use the `navbar__item`
+ * class, because custom.css hides navbar items below 1410px. The menu stays in
+ * the header at every width.
+ */
+
+.root {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-left: 0.75rem;
+}
+
+/* On a phone the logo fills the header. Keep room for the menu, and let the
+ * logo side shrink instead. */
+:global(.navbar__items--right) {
+  flex-shrink: 0;
+}
+
+:global(.navbar__brand),
+:global(.navbar__logo) {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+:global(.navbar__logo img) {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.logIn {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ifm-color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.logIn:hover,
+.logIn:focus-visible {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-white);
+}
+
+.avatarButton {
+  display: flex;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.avatarButton:hover,
+.avatarButton:focus-visible,
+.avatarButton[aria-expanded='true'] {
+  border-color: var(--ifm-color-primary);
+}
+
+.avatar {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.menu {
+  min-width: 13rem;
+  white-space: normal;
+}
+
+.identity {
+  padding: 0.25rem 0.75rem 0.5rem;
+}
+
+.name {
+  color: var(--ifm-color-emphasis-900);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.username {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.divider {
+  margin: 0.4rem 0;
+}
+
+.logOut {
+  width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.logOut:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}

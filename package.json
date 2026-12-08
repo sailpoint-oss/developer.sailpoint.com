@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
+    "lockfile:normalize": "node scripts/lockfile.mjs",
+    "lockfile:verify": "node scripts/lockfile.mjs --verify",
     "start": "docusaurus start --port=4200",
     "start-minified": "docusaurus start --config docusaurus.config.minified.ts --port=4202",
     "start-extensibility": "docusaurus start --config docusaurus.config.extensibility.ts --port=4203",
@@ -75,6 +77,7 @@
     "docusaurus-theme-openapi-docs": "5.1.2",
     "jsonpathly": "github:sailpoint-oss/jsonpathly#v2.2.0",
     "ldrs": "^1.0.1",
+    "parse5": "^7.2.1",
     "path-browserify": "^1.0.1",
     "prism-react-renderer": "^2.3.0",
     "react": "^18.2.0",
@@ -84,6 +87,7 @@
     "react-markdown": "^8.0.7",
     "react-spinners": "^0.13.8",
     "react-tabs": "^4.3.0",
+    "remark-gfm": "^3.0.1",
     "velocityjs": "^2.1.5",
     "xpath": "^0.0.34"
   },

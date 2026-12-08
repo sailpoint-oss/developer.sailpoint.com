@@ -12,7 +12,8 @@
     "jest": "^29.2.1"
   },
   "scripts": {
-    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "test:sso": "node --test __tests__/unit/discourse-sso/discourse-sso.test.mjs"
   },
   "jest": {
     "testMatch": [
@@ -24,6 +25,10 @@
     "moduleFileExtensions": [
       "mjs",
       "js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/__tests__/unit/discourse-sso/"
     ]
   }
 }

@@ -5,8 +5,8 @@ import {useHistory, useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import CommunityTheme from '../community/CommunityTheme';
 import {DISCOURSE_BASE} from '../community/types';
-import {RELEASE_NOTES_PATH} from '../shared/links';
 import ChangeItem, {KindBadge} from './ChangeItem';
+import LoginGate from './LoginGate';
 import SubscribeButton from './SubscribeButton';
 import {matchesWords, searchWords, useSearchHighlight} from './search';
 import type {ChangeKind, IndexedChange, ReleaseSummary} from './types';
@@ -207,15 +207,14 @@ function ReleaseArchive({releases}: {releases: ReleaseSummary[]}) {
   );
 }
 
-export default function ReleaseNotesLandingPage({
-  releases,
-  latest,
-}: {
+interface LandingProps {
   /** Newest first. */
   releases: ReleaseSummary[];
   /** The changes of the newest releases. */
   latest: IndexedChange[];
-}): JSX.Element {
+}
+
+function ReleaseNotesLanding({releases, latest}: LandingProps): JSX.Element {
   const {changes, complete} = useAllChanges(latest);
   const newer = useNewerReleases(releases);
   const releaseById = useMemo(() => new Map(releases.map((r) => [r.id, r])), [releases]);
@@ -353,248 +352,254 @@ export default function ReleaseNotesLandingPage({
   const productLabel = product ? (area ? `${product} - ${area}` : product) : '';
 
   return (
+    <CommunityTheme className={clsx(shared.root, landing.page, styles.page)}>
+      <section className={landing.hero}>
+        <div className={clsx(shared.container, landing.heroGrid)}>
+          <div className={landing.heroText}>
+            <p className={landing.eyebrow}>SaaS Release Notes</p>
+            <h1 className={landing.heroTitle}>What is new in SailPoint Identity Security</h1>
+            <p className={landing.heroLead}>
+              Every new feature, enhancement and fix that SailPoint released to production. Search all releases by
+              product, issue ID or keyword.
+            </p>
+            <div className={landing.heroActions}>
+              <SubscribeButton appearance="inverse" />
+            </div>
+          </div>
+          {latestRelease && (
+            <Link to={latestRelease.path} className={clsx(landing.featured, styles.latest)}>
+              <div className={landing.featuredBody}>
+                <p className={styles.latestLabel}>Latest release</p>
+                <h2 className={landing.featuredTitle}>{formatReleaseDate(latestRelease.date)}</h2>
+                <Counts release={latestRelease} />
+                <span className={styles.latestLink}>
+                  Read the release note <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <div className={shared.container}>
+        {newer.length > 0 && (
+          <div className={styles.notice} role="status">
+            <i className="fa-solid fa-bell" aria-hidden="true" />
+            <span>
+              New on the forum:{' '}
+              {newer.map((note, i) => (
+                <React.Fragment key={note.id}>
+                  {i > 0 && ', '}
+                  <a href={note.url}>{note.title}</a>
+                </React.Fragment>
+              ))}
+            </span>
+          </div>
+        )}
+
+        {/* Sticks under the navbar, so the filters stay next to the results. */}
+        <div className={styles.toolbar}>
+          <div className={styles.searchRow}>
+            <label className={clsx(landing.search, styles.search)}>
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+              <span className={styles.srOnly}>Search release notes</span>
+              <input
+                ref={inputRef}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search by product, issue ID or keyword, for example Workday or CONETN-5809"
+                autoComplete="off"
+                spellCheck={false}
+              />
+              {query ? (
+                <button type="button" className={landing.searchClear} onClick={() => setQuery('')} aria-label="Clear the search">
+                  <i className="fa-solid fa-xmark" aria-hidden="true" />
+                </button>
+              ) : (
+                <kbd className={styles.kbd} aria-hidden="true">
+                  /
+                </kbd>
+              )}
+            </label>
+            <div className={styles.viewToggle} role="radiogroup" aria-label="View">
+              {(['changes', 'releases'] as View[]).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  role="radio"
+                  aria-checked={view === v}
+                  className={clsx(styles.viewOption, view === v && styles.viewActive)}
+                  onClick={() => setParam('view', v === 'changes' ? '' : v)}>
+                  <i className={v === 'changes' ? 'fa-solid fa-list' : 'fa-regular fa-calendar'} aria-hidden="true" />{' '}
+                  {v === 'changes' ? 'Changes' : 'All releases'}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {view === 'changes' && (
+            <div className={styles.filterRow}>
+              <div className={styles.kindFilters} role="group" aria-label="Kind of change">
+                {KINDS.filter((k) => k !== 'other' || kindCount(k) > 0).map((kind) => (
+                  <button
+                    key={kind}
+                    type="button"
+                    aria-pressed={kinds.includes(kind)}
+                    className={clsx(styles.kindFilter, kinds.includes(kind) && styles.kindFilterActive)}
+                    onClick={() => toggleKind(kind)}>
+                    {KIND_LABELS[kind].many}
+                    {complete && <span className={styles.filterCount}>{kindCount(kind)}</span>}
+                  </button>
+                ))}
+              </div>
+              <label className={styles.select}>
+                <span>Product</span>
+                <select value={product} onChange={(e) => setParam('product', e.target.value)}>
+                  <option value="">All products</option>
+                  {/* Keep the chosen product in the list when no change of it matches. */}
+                  {product && !families.some(([f]) => f === product) && <option value={product}>{product} (0)</option>}
+                  {families.map(([family, count]) => (
+                    <option key={family} value={family}>
+                      {family} ({count})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {product && (areas.length > 0 || area) && (
+                <label className={styles.select}>
+                  <span>Area</span>
+                  <select value={area} onChange={(e) => setParam('area', e.target.value)}>
+                    <option value="">All areas</option>
+                    {area && !areas.some(([a]) => a === area) && <option value={area}>{area} (0)</option>}
+                    {areas.map(([name, count]) => (
+                      <option key={name} value={name}>
+                        {name} ({count})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <label className={styles.select}>
+                <span>Year</span>
+                <select value={year} onChange={(e) => setParam('year', e.target.value)}>
+                  <option value="">All years</option>
+                  {years.map((y) => (
+                    <option key={y} value={y}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+        </div>
+
+        <div ref={resultsRef}>
+          {view === 'releases' ? (
+            <ReleaseArchive releases={archive} />
+          ) : (
+            <>
+              {filtering && (
+                <div className={landing.resultBar}>
+                  <p className={landing.resultText} aria-live="polite">
+                    {complete ? (
+                      <>
+                        <strong>{results.length}</strong> {results.length === 1 ? 'change' : 'changes'} in{' '}
+                        <strong>{byRelease.size}</strong> {byRelease.size === 1 ? 'release' : 'releases'}
+                      </>
+                    ) : (
+                      'Loading every release…'
+                    )}
+                    {words.length > 0 && (
+                      <>
+                        {' '}
+                        matching <strong>“{query.trim()}”</strong>
+                      </>
+                    )}
+                    {kinds.length > 0 && (
+                      <>
+                        {' '}
+                        in <strong>{kinds.map((k) => KIND_LABELS[k].many.toLowerCase()).join(' and ')}</strong>
+                      </>
+                    )}
+                    {productLabel && (
+                      <>
+                        {' '}
+                        for <strong>{productLabel}</strong>
+                      </>
+                    )}
+                    {year && (
+                      <>
+                        {' '}
+                        in <strong>{year}</strong>
+                      </>
+                    )}
+                    <button type="button" className={landing.clearLink} onClick={clearFilters}>
+                      Clear
+                    </button>
+                  </p>
+                </div>
+              )}
+
+              {groups.length > 0 ? (
+                groups.map(({release, changes: list, total}) => (
+                  <ReleaseGroup
+                    key={release.id}
+                    release={release}
+                    changes={list}
+                    total={total}
+                    loading={
+                      !filtering &&
+                      !complete &&
+                      !loadedReleases.has(release.id) &&
+                      KINDS.some((kind) => release.counts[kind] > 0)
+                    }
+                  />
+                ))
+              ) : complete || !filtering ? (
+                <div className={landing.empty}>
+                  <p>No changes match the filters.</p>
+                  <button type="button" className={landing.filter} onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                </div>
+              ) : null}
+
+              {more > 0 && (
+                <div className={landing.more}>
+                  <button
+                    type="button"
+                    className={landing.moreButton}
+                    onClick={() =>
+                      filtering ? setShownChanges(shownChanges + CHANGE_PAGE) : setShownReleases(shownReleases + RELEASE_PAGE)
+                    }>
+                    {filtering ? 'Show more changes' : 'Show older releases'}
+                  </button>
+                  <span>
+                    {filtering
+                      ? `Showing ${shownChanges} of ${results.length} changes`
+                      : `Showing ${shownReleases} of ${releases.length} releases`}
+                  </span>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </CommunityTheme>
+  );
+}
+
+/** Readers must log in to see the notes (see LoginGate). */
+export default function ReleaseNotesLandingPage(props: LandingProps): JSX.Element {
+  return (
     <Layout
       title="SaaS Release Notes"
       description="New features, enhancements and fixes in every SailPoint SaaS production release. Search by product, issue ID or keyword.">
-      <CommunityTheme className={clsx(shared.root, landing.page, styles.page)}>
-        <section className={landing.hero}>
-          <div className={clsx(shared.container, landing.heroGrid)}>
-            <div className={landing.heroText}>
-              <p className={landing.eyebrow}>SaaS Release Notes</p>
-              <h1 className={landing.heroTitle}>What is new in SailPoint Identity Security</h1>
-              <p className={landing.heroLead}>
-                Every new feature, enhancement and fix that SailPoint released to production. Search all releases by
-                product, issue ID or keyword.
-              </p>
-              <div className={landing.heroActions}>
-                <SubscribeButton appearance="inverse" />
-                <a className={styles.rssButton} href={`${RELEASE_NOTES_PATH}/rss.xml`}>
-                  <i className="fa-solid fa-rss" aria-hidden="true" /> RSS feed
-                </a>
-              </div>
-            </div>
-            {latestRelease && (
-              <Link to={latestRelease.path} className={clsx(landing.featured, styles.latest)}>
-                <div className={landing.featuredBody}>
-                  <p className={styles.latestLabel}>Latest release</p>
-                  <h2 className={landing.featuredTitle}>{formatReleaseDate(latestRelease.date)}</h2>
-                  <Counts release={latestRelease} />
-                  <span className={styles.latestLink}>
-                    Read the release note <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            )}
-          </div>
-        </section>
-
-        <div className={shared.container}>
-          {newer.length > 0 && (
-            <div className={styles.notice} role="status">
-              <i className="fa-solid fa-bell" aria-hidden="true" />
-              <span>
-                New on the forum:{' '}
-                {newer.map((note, i) => (
-                  <React.Fragment key={note.id}>
-                    {i > 0 && ', '}
-                    <a href={note.url}>{note.title}</a>
-                  </React.Fragment>
-                ))}
-              </span>
-            </div>
-          )}
-
-          {/* Sticks under the navbar, so the filters stay next to the results. */}
-          <div className={styles.toolbar}>
-            <div className={styles.searchRow}>
-              <label className={clsx(landing.search, styles.search)}>
-                <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-                <span className={styles.srOnly}>Search release notes</span>
-                <input
-                  ref={inputRef}
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by product, issue ID or keyword, for example Workday or CONETN-5809"
-                  autoComplete="off"
-                  spellCheck={false}
-                />
-                {query ? (
-                  <button type="button" className={landing.searchClear} onClick={() => setQuery('')} aria-label="Clear the search">
-                    <i className="fa-solid fa-xmark" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <kbd className={styles.kbd} aria-hidden="true">
-                    /
-                  </kbd>
-                )}
-              </label>
-              <div className={styles.viewToggle} role="radiogroup" aria-label="View">
-                {(['changes', 'releases'] as View[]).map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    role="radio"
-                    aria-checked={view === v}
-                    className={clsx(styles.viewOption, view === v && styles.viewActive)}
-                    onClick={() => setParam('view', v === 'changes' ? '' : v)}>
-                    <i className={v === 'changes' ? 'fa-solid fa-list' : 'fa-regular fa-calendar'} aria-hidden="true" />{' '}
-                    {v === 'changes' ? 'Changes' : 'All releases'}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {view === 'changes' && (
-              <div className={styles.filterRow}>
-                <div className={styles.kindFilters} role="group" aria-label="Kind of change">
-                  {KINDS.filter((k) => k !== 'other' || kindCount(k) > 0).map((kind) => (
-                    <button
-                      key={kind}
-                      type="button"
-                      aria-pressed={kinds.includes(kind)}
-                      className={clsx(styles.kindFilter, kinds.includes(kind) && styles.kindFilterActive)}
-                      onClick={() => toggleKind(kind)}>
-                      {KIND_LABELS[kind].many}
-                      {complete && <span className={styles.filterCount}>{kindCount(kind)}</span>}
-                    </button>
-                  ))}
-                </div>
-                <label className={styles.select}>
-                  <span>Product</span>
-                  <select value={product} onChange={(e) => setParam('product', e.target.value)}>
-                    <option value="">All products</option>
-                    {/* Keep the chosen product in the list when no change of it matches. */}
-                    {product && !families.some(([f]) => f === product) && <option value={product}>{product} (0)</option>}
-                    {families.map(([family, count]) => (
-                      <option key={family} value={family}>
-                        {family} ({count})
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {product && (areas.length > 0 || area) && (
-                  <label className={styles.select}>
-                    <span>Area</span>
-                    <select value={area} onChange={(e) => setParam('area', e.target.value)}>
-                      <option value="">All areas</option>
-                      {area && !areas.some(([a]) => a === area) && <option value={area}>{area} (0)</option>}
-                      {areas.map(([name, count]) => (
-                        <option key={name} value={name}>
-                          {name} ({count})
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
-                <label className={styles.select}>
-                  <span>Year</span>
-                  <select value={year} onChange={(e) => setParam('year', e.target.value)}>
-                    <option value="">All years</option>
-                    {years.map((y) => (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-            )}
-          </div>
-
-          <div ref={resultsRef}>
-            {view === 'releases' ? (
-              <ReleaseArchive releases={archive} />
-            ) : (
-              <>
-                {filtering && (
-                  <div className={landing.resultBar}>
-                    <p className={landing.resultText} aria-live="polite">
-                      {complete ? (
-                        <>
-                          <strong>{results.length}</strong> {results.length === 1 ? 'change' : 'changes'} in{' '}
-                          <strong>{byRelease.size}</strong> {byRelease.size === 1 ? 'release' : 'releases'}
-                        </>
-                      ) : (
-                        'Loading every release…'
-                      )}
-                      {words.length > 0 && (
-                        <>
-                          {' '}
-                          matching <strong>“{query.trim()}”</strong>
-                        </>
-                      )}
-                      {kinds.length > 0 && (
-                        <>
-                          {' '}
-                          in <strong>{kinds.map((k) => KIND_LABELS[k].many.toLowerCase()).join(' and ')}</strong>
-                        </>
-                      )}
-                      {productLabel && (
-                        <>
-                          {' '}
-                          for <strong>{productLabel}</strong>
-                        </>
-                      )}
-                      {year && (
-                        <>
-                          {' '}
-                          in <strong>{year}</strong>
-                        </>
-                      )}
-                      <button type="button" className={landing.clearLink} onClick={clearFilters}>
-                        Clear
-                      </button>
-                    </p>
-                  </div>
-                )}
-
-                {groups.length > 0 ? (
-                  groups.map(({release, changes: list, total}) => (
-                    <ReleaseGroup
-                      key={release.id}
-                      release={release}
-                      changes={list}
-                      total={total}
-                      loading={
-                        !filtering &&
-                        !complete &&
-                        !loadedReleases.has(release.id) &&
-                        KINDS.some((kind) => release.counts[kind] > 0)
-                      }
-                    />
-                  ))
-                ) : complete || !filtering ? (
-                  <div className={landing.empty}>
-                    <p>No changes match the filters.</p>
-                    <button type="button" className={landing.filter} onClick={clearFilters}>
-                      Clear filters
-                    </button>
-                  </div>
-                ) : null}
-
-                {more > 0 && (
-                  <div className={landing.more}>
-                    <button
-                      type="button"
-                      className={landing.moreButton}
-                      onClick={() =>
-                        filtering ? setShownChanges(shownChanges + CHANGE_PAGE) : setShownReleases(shownReleases + RELEASE_PAGE)
-                      }>
-                      {filtering ? 'Show more changes' : 'Show older releases'}
-                    </button>
-                    <span>
-                      {filtering
-                        ? `Showing ${shownChanges} of ${results.length} changes`
-                        : `Showing ${shownReleases} of ${releases.length} releases`}
-                    </span>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      </CommunityTheme>
+      <LoginGate>
+        <ReleaseNotesLanding {...props} />
+      </LoginGate>
     </Layout>
   );
 }

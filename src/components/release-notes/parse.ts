@@ -176,6 +176,43 @@ function tableRows(table: ElementNode): Row[] {
   return out;
 }
 
+/** "You can also subscribe to ensure you never miss a release." "subscribe" is a link. */
+const SUBSCRIBE_LEAD = /\s*You can also\s*$/;
+const SUBSCRIBE_TAIL = /^\s*to ensure you never miss a release\.?/;
+const SUBSCRIBE_SENTENCE = /\s*You can also subscribe to ensure you never miss a release\.?/g;
+
+/**
+ * Removes the sentence that tells readers to subscribe from the paragraphs
+ * of the intro. The page has its own Subscribe button, and the link in the
+ * sentence goes to a forum guide. A paragraph that holds only the sentence
+ * goes away.
+ */
+function withoutSubscribeSentence(nodes: BodyNode[]): BodyNode[] {
+  return nodes.flatMap((node): BodyNode[] => {
+    if (!isElement(node) || node.t !== 'p' || !node.c) return [node];
+    const c = [...node.c];
+    for (let i = 1; i < c.length - 1; i++) {
+      const before = c[i - 1];
+      const after = c[i + 1];
+      if (
+        typeof before === 'string' &&
+        typeof after === 'string' &&
+        isElement(c[i]) &&
+        clean(textOf(c[i])).toLowerCase() === 'subscribe' &&
+        SUBSCRIBE_LEAD.test(before) &&
+        SUBSCRIBE_TAIL.test(after)
+      ) {
+        c.splice(i - 1, 3, before.replace(SUBSCRIBE_LEAD, ''), after.replace(SUBSCRIBE_TAIL, ''));
+      }
+    }
+    const kept = c
+      .map((child) => (typeof child === 'string' ? child.replace(SUBSCRIBE_SENTENCE, '') : child))
+      .filter((child) => child !== '');
+    if (kept.every((child) => clean(textOf(child)) === '' && !(isElement(child) && child.t !== 'br'))) return [];
+    return [{...node, c: kept}];
+  });
+}
+
 /**
  * Splits a note body into sections. A note without a known section heading
  * keeps all its content in `intro`, and the page shows it as it is.
@@ -229,7 +266,7 @@ export function parseReleaseNote(title: string, createdAt: string, body: BodyNod
   }
 
   if (!sections.some((s) => s.kind !== 'other')) {
-    return {date: dateFromTitle(title) ?? createdAt.slice(0, 10), intro: body, sections: []};
+    return {date: dateFromTitle(title) ?? createdAt.slice(0, 10), intro: withoutSubscribeSentence(body), sections: []};
   }
-  return {date: dateFromTitle(title) ?? createdAt.slice(0, 10), intro, sections};
+  return {date: dateFromTitle(title) ?? createdAt.slice(0, 10), intro: withoutSubscribeSentence(intro), sections};
 }

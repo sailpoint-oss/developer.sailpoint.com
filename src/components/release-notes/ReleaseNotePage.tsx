@@ -11,6 +11,7 @@ import ShareButton from '../shared/ShareButton';
 import {blogLinks, RELEASE_NOTES_PATH} from '../shared/links';
 import type {PostSummary, VideoSummary} from '../shared/types';
 import ChangeItem, {KindBadge} from './ChangeItem';
+import LoginGate from './LoginGate';
 import SubscribeButton from './SubscribeButton';
 import {matchesWords, searchWords, useSearchHighlight} from './search';
 import type {ReleaseNoteData, ReleaseSummary} from './types';
@@ -47,18 +48,15 @@ function Neighbor({release, direction}: {release: ReleaseSummary | undefined; di
   );
 }
 
-export default function ReleaseNotePage({
-  note,
-  releases,
-  posts,
-  videos,
-}: {
+interface NoteProps {
   note: ReleaseNoteData;
   /** Newest first. */
   releases: ReleaseSummary[];
   posts: PostSummary[];
   videos: VideoSummary[];
-}): JSX.Element {
+}
+
+function ReleaseNote({note, releases, posts, videos}: NoteProps): JSX.Element {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const {release} = note;
   const links = useMemo(() => blogLinks(posts, videos, releases), [posts, videos, releases]);
@@ -82,117 +80,125 @@ export default function ReleaseNotePage({
   const toc = sections.map((s) => ({id: s.id, title: `${s.title} (${s.changes.length})`}));
 
   return (
-    <Layout
-      title={`SaaS release notes - ${formatReleaseDate(release.date)}`}
-      description={`New features, enhancements and fixes in the SailPoint SaaS release of ${formatReleaseDate(release.date)}.`}>
-      <CommunityLinksContext.Provider value={links}>
-        <CommunityTheme className={clsx(shared.root, styles.page)}>
-          <CompactHeader watch={titleRef} title={note.title} tags={[]} section={SECTION} />
-          <div className={shared.gradientBar} aria-hidden="true" />
+    <CommunityLinksContext.Provider value={links}>
+      <CommunityTheme className={clsx(shared.root, styles.page)}>
+        <CompactHeader watch={titleRef} title={note.title} tags={[]} section={SECTION} />
+        <div className={shared.gradientBar} aria-hidden="true" />
 
-          <div className={shared.container}>
-            <div className={shared.layout}>
-              <header className={shared.header}>
-                <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-                  <Link to={RELEASE_NOTES_PATH}>
-                    <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All SaaS release notes
-                  </Link>
-                </nav>
-                <h1 ref={titleRef} className={shared.title}>
-                  {note.title}
-                </h1>
-                <div className={shared.meta}>
-                  <time dateTime={release.date}>{formatReleaseDate(release.date)}</time>
-                  {summary && (
-                    <span className={styles.counts}>
-                      {KINDS.filter((kind) => summary.counts[kind] > 0).map((kind) => (
-                        <KindBadge key={kind} kind={kind} count={summary.counts[kind]} />
-                      ))}
+        <div className={shared.container}>
+          <div className={shared.layout}>
+            <header className={shared.header}>
+              <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+                <Link to={RELEASE_NOTES_PATH}>
+                  <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All SaaS release notes
+                </Link>
+              </nav>
+              <h1 ref={titleRef} className={shared.title}>
+                {note.title}
+              </h1>
+              <div className={shared.meta}>
+                <time dateTime={release.date}>{formatReleaseDate(release.date)}</time>
+                {summary && (
+                  <span className={styles.counts}>
+                    {KINDS.filter((kind) => summary.counts[kind] > 0).map((kind) => (
+                      <KindBadge key={kind} kind={kind} count={summary.counts[kind]} />
+                    ))}
+                  </span>
+                )}
+                <SubscribeButton size="small" />
+                <ShareButton />
+              </div>
+            </header>
+
+            <div className={shared.main}>
+              {release.intro.length > 0 && (
+                <div className={clsx(styles.intro, release.sections.length > 0 && styles.introMuted)}>
+                  <RichText body={release.intro} variant={release.sections.length > 0 ? 'comment' : 'article'} />
+                </div>
+              )}
+
+              {total > 0 && (
+                <label className={styles.pageFilter}>
+                  <i className="fa-solid fa-filter" aria-hidden="true" />
+                  <span className={styles.srOnly}>Filter the changes in this release</span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Filter this release by product, issue ID or keyword"
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  {words.length > 0 && (
+                    <span className={styles.pageFilterCount} aria-live="polite">
+                      {shown} of {total}
                     </span>
                   )}
-                  <ShareButton />
-                  <a className={styles.forumLink} href={note.url}>
-                    View on the forum <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
-                  </a>
-                </div>
-              </header>
+                </label>
+              )}
 
-              <div className={shared.main}>
-                {release.intro.length > 0 && (
-                  <div className={clsx(styles.intro, release.sections.length > 0 && styles.introMuted)}>
-                    <RichText body={release.intro} variant={release.sections.length > 0 ? 'comment' : 'article'} />
-                  </div>
-                )}
-
-                {total > 0 && (
-                  <label className={styles.pageFilter}>
-                    <i className="fa-solid fa-filter" aria-hidden="true" />
-                    <span className={styles.srOnly}>Filter the changes in this release</span>
-                    <input
-                      type="search"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Filter this release by product, issue ID or keyword"
-                      autoComplete="off"
-                      spellCheck={false}
-                    />
-                    {words.length > 0 && (
-                      <span className={styles.pageFilterCount} aria-live="polite">
-                        {shown} of {total}
-                      </span>
+              <div ref={bodyRef}>
+                {sections.map((section) => (
+                  <section key={section.id} className={styles.noteSection} aria-labelledby={section.id}>
+                    <h2 id={section.id} className={styles.sectionHeading}>
+                      {section.title} <span className={styles.sectionCount}>{section.changes.length}</span>
+                    </h2>
+                    {section.changes.length === 0 &&
+                      (section.note.length > 0 ? (
+                        <div className={styles.muted}>
+                          <RichText body={section.note} variant="comment" />
+                        </div>
+                      ) : (
+                        <p className={styles.muted}>Nothing in this release.</p>
+                      ))}
+                    {section.changes.length > 0 && section.shown.length === 0 && (
+                      <p className={styles.muted}>No {section.title.toLowerCase()} match the filter.</p>
                     )}
-                  </label>
-                )}
-
-                <div ref={bodyRef}>
-                  {sections.map((section) => (
-                    <section key={section.id} className={styles.noteSection} aria-labelledby={section.id}>
-                      <h2 id={section.id} className={styles.sectionHeading}>
-                        {section.title} <span className={styles.sectionCount}>{section.changes.length}</span>
-                      </h2>
-                      {section.changes.length === 0 &&
-                        (section.note.length > 0 ? (
-                          <div className={styles.muted}>
-                            <RichText body={section.note} variant="comment" />
-                          </div>
-                        ) : (
-                          <p className={styles.muted}>Nothing in this release.</p>
-                        ))}
-                      {section.changes.length > 0 && section.shown.length === 0 && (
-                        <p className={styles.muted}>No {section.title.toLowerCase()} match the filter.</p>
-                      )}
-                      <div className={styles.changeList}>
-                        {section.shown.map((change) => (
-                          <ChangeItem key={change.anchor} id={change.anchor} change={change} href={`#${change.anchor}`} />
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </div>
-
-                <footer className={shared.articleFooter}>
-                  <span className={styles.muted}>Get the next release note by email.</span>
-                  <span className={shared.footerActions}>
-                    <SubscribeButton size="small" align="end" />
-                    <ShareButton />
-                  </span>
-                </footer>
-
-                <nav className={styles.neighbors} aria-label="Other releases">
-                  <Neighbor release={older} direction="older" />
-                  <Neighbor release={newer} direction="newer" />
-                </nav>
+                    <div className={styles.changeList}>
+                      {section.shown.map((change) => (
+                        <ChangeItem key={change.anchor} id={change.anchor} change={change} href={`#${change.anchor}`} />
+                      ))}
+                    </div>
+                  </section>
+                ))}
               </div>
 
-              {toc.length > 0 && (
-                <aside className={shared.aside}>
-                  <TableOfContents entries={toc} />
-                </aside>
-              )}
+              <footer className={shared.articleFooter}>
+                <span className={styles.muted}>Get the next release note by email.</span>
+                <span className={shared.footerActions}>
+                  <SubscribeButton size="small" align="end" />
+                  <ShareButton />
+                </span>
+              </footer>
+
+              <nav className={styles.neighbors} aria-label="Other releases">
+                <Neighbor release={older} direction="older" />
+                <Neighbor release={newer} direction="newer" />
+              </nav>
             </div>
+
+            {toc.length > 0 && (
+              <aside className={shared.aside}>
+                <TableOfContents entries={toc} />
+              </aside>
+            )}
           </div>
-        </CommunityTheme>
-      </CommunityLinksContext.Provider>
+        </div>
+      </CommunityTheme>
+    </CommunityLinksContext.Provider>
+  );
+}
+
+/** Readers must log in to see the note (see LoginGate). */
+export default function ReleaseNotePage(props: NoteProps): JSX.Element {
+  const date = formatReleaseDate(props.note.release.date);
+  return (
+    <Layout
+      title={`SaaS release notes - ${date}`}
+      description={`New features, enhancements and fixes in the SailPoint SaaS release of ${date}.`}>
+      <LoginGate heading={`Log in to read the release notes of ${date}`}>
+        <ReleaseNote {...props} />
+      </LoginGate>
     </Layout>
   );
 }

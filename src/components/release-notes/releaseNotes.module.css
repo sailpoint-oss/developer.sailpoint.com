@@ -100,26 +100,6 @@
 /* Hero                                                                      */
 /* ------------------------------------------------------------------------ */
 
-.page .rssButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border: 1px solid rgb(255 255 255 / 45%);
-  border-radius: 10px;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.page .rssButton:hover {
-  border-color: #ffffff;
-  background: rgb(255 255 255 / 10%);
-  color: #ffffff;
-  text-decoration: none;
-}
-
 .latest {
   align-self: center;
 }
@@ -522,11 +502,6 @@
   font-weight: 600;
 }
 
-.page .forumLink {
-  color: var(--br-muted);
-  font-size: 14px;
-}
-
 .intro {
   margin-bottom: 24px;
 }
@@ -650,4 +625,61 @@
 
 .neighborDate {
   font-weight: 700;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Login gate (LoginGate.tsx)                                                */
+/* ------------------------------------------------------------------------ */
+
+.gate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 48px 20px;
+}
+
+.gateCard {
+  max-width: 520px;
+  padding: 40px 36px;
+  border: 1px solid var(--br-border);
+  border-radius: 16px;
+  background: var(--br-surface);
+  box-shadow: var(--br-shadow);
+  text-align: center;
+}
+
+.gateIcon {
+  color: var(--br-accent);
+  font-size: 32px;
+}
+
+.gateTitle {
+  margin: 16px 0 12px;
+  color: var(--br-text-strong);
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.gateText {
+  margin: 0 0 24px;
+  color: var(--br-muted);
+  font-size: 16px;
+}
+
+.gateButton {
+  padding: 10px 28px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--br-accent);
+  color: #ffffff;
+  font-family: var(--br-font);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gateButton:hover,
+.gateButton:focus-visible {
+  filter: brightness(1.1);
 }

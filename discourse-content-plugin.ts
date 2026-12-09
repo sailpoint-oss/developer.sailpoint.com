@@ -28,7 +28,6 @@ import {parseReleaseNote} from './src/components/release-notes/parse';
  *   /videos/<slug>          one page for each video
  *   /release-notes/saas          every SaaS release note, split into changes
  *   /release-notes/saas/<slug>   one page for each release note
- *   /release-notes/saas/rss.xml  (build only)
  *
  * The content comes from Discourse: every topic in the Community Blog, the
  * Video Library and SaaS Release Notes, and the profile of each blog and
@@ -287,21 +286,6 @@ ${entries}
 const postFeedItems = (posts: PostSummary[]): FeedItem[] =>
   posts.map((p) => ({...p, author: p.author.name}));
 
-/** The words of a count: "3 new features, 1 enhancement and 4 fixes". */
-function countWords(counts: Record<ChangeKind, number>): string {
-  const words = (
-    [
-      ['feature', 'new feature', 'new features'],
-      ['enhancement', 'enhancement', 'enhancements'],
-      ['fix', 'fix', 'fixes'],
-    ] as const
-  )
-    .filter(([kind]) => counts[kind] > 0)
-    .map(([kind, one, many]) => `${counts[kind]} ${counts[kind] === 1 ? one : many}`);
-  if (words.length === 0) return 'No new features, enhancements or fixes';
-  return words.length === 1 ? words[0] : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
-}
-
 interface Content {
   posts: {topic: Topic; summary: PostSummary}[];
   videos: {topic: VideoTopic; summary: VideoSummary}[];
@@ -497,23 +481,6 @@ export default function discourseContentPlugin(context: LoadContext): Plugin<Con
         fs.writeFileSync(path.join(dir, 'rss.xml'), feed);
       };
       write(ROUTE, rssFeed(siteUrl, 'SailPoint Developer Community Blog', blogPath, postFeedItems(summaries)));
-      write(
-        RELEASE_NOTES_ROUTE,
-        rssFeed(
-          siteUrl,
-          'SailPoint SaaS Release Notes',
-          releaseNotesPath,
-          content.releaseNotes.map(({summary}) => ({
-            title: summary.title,
-            path: summary.path,
-            // The release date, at noon UTC, so that the day is the same in every time zone.
-            createdAt: `${summary.date}T12:00:00Z`,
-            excerpt: `${countWords(summary.counts)}.`,
-            tags: [],
-          })),
-          'New features, enhancements and fixes in SailPoint SaaS releases.',
-        ),
-      );
       for (const {username, name} of content.authors) {
         const route = path.posix.join(ROUTE, 'author', username);
         const posts = summaries.filter((p) => p.author.username === username);

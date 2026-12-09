@@ -63,7 +63,15 @@ The pages at `/release-notes/saas` show the topics of the SaaS Release Notes cat
 
 The build splits each note into changes: one change for each row of the "New features", "Enhancements" and "Fixes" tables (`src/components/release-notes/parse.ts`). Each change has its kind, its products, its issue ID and its description. Readers can search the changes of every release and filter them by kind, product, product area and year. Each change has its own link, for example `/release-notes/saas/<slug>#fix-conetn-5809`.
 
-Release notes do not take comments. The Subscribe button (`release-notes/SubscribeButton.tsx`) offers only "New release notes" and "Off". The build also writes an RSS feed at `/release-notes/saas/rss.xml`.
+Release notes do not take comments. The Subscribe button (`release-notes/SubscribeButton.tsx`) offers only "New release notes" and "Off". The release notes have no RSS feed.
+
+Readers must log in to see the release notes (`release-notes/LoginGate.tsx`). A logged-out reader sees a "Log in" button. After the login, the reader returns to the same page.
+
+The gate does not protect the notes. The notes are public on the forum. The page data is also in the files that the browser loads. The gate keeps the notes out of search engines:
+
+- The static HTML of the pages has no notes.
+- Each page has a `noindex, nofollow` robots meta tag.
+- The sitemap leaves out `/release-notes/**` (`docusaurus.config.ts`).
 
 If the forum changes the table layout of the notes, the parser can fail to find the changes. A note without known section headings shows its forum content as it is.
 

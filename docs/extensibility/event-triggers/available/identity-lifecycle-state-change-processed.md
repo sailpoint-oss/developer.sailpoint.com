@@ -65,4 +65,3 @@ This is an example input from this trigger:
 
 - **Trigger Type**: [FIRE_AND_FORGET](../trigger-types.md#fire-and-forget)
 - [Identity Lifecycle State Changed](./identity-lifecycle-state-changed.md)
-- [Triggers API](/docs/api/v2025/triggers/)

@@ -1,0 +1,606 @@
+/* Site search. Colors come from Infima, so light and dark mode both work. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  margin: 0 0.5rem;
+  padding: 0 0.5rem 0 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.5rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-emphasis-700);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ifm-color-primary) 20%, transparent);
+  outline: none;
+}
+
+.buttonIcon {
+  font-size: 0.85rem;
+}
+
+.buttonText {
+  min-width: 5rem;
+  text-align: left;
+}
+
+.buttonKeys {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.button kbd,
+.footer kbd {
+  min-width: 1.35rem;
+  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  background: var(--ifm-color-emphasis-100);
+  box-shadow: none;
+  color: var(--ifm-color-emphasis-700);
+  font-family: inherit;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+@media (max-width: 996px) {
+  .buttonText,
+  .buttonKeys {
+    display: none;
+  }
+
+  .button {
+    padding: 0 0.65rem;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--ifm-z-index-fixed) + 10);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8vh 1rem 1rem;
+  background: rgb(15 23 42 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* Without this, the row of filter chips makes the modal wider than a phone screen. */
+  min-width: 0;
+  max-width: 46rem;
+  max-height: 84vh;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.75rem;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+  color: var(--ifm-font-color-base);
+}
+
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 0;
+  }
+
+  .modal {
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* Only the result list shrinks when the modal is short. */
+.searchRow,
+.filters,
+.footer {
+  flex-shrink: 0;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.searchIcon {
+  color: var(--ifm-color-primary);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+/* The close button is enough. The browser's clear button looks the same. */
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--ifm-color-emphasis-300);
+  border-top-color: var(--ifm-color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.close {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.closeNarrow {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .close {
+    border: 0;
+    font-size: 1.1rem;
+  }
+
+  .closeWide {
+    display: none;
+  }
+
+  .closeNarrow {
+    display: inline;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  scrollbar-width: none;
+}
+
+.subFilters {
+  padding-top: 0.4rem;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ifm-color-emphasis-800);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.chip i {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.chip:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.chipActive,
+.chipActive:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-white);
+}
+
+.chipSmall {
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.chipCount {
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chipActive .chipCount {
+  background: rgb(255 255 255 / 0.25);
+  color: inherit;
+}
+
+.results {
+  flex: 1;
+  padding: 0.25rem 0.5rem 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.group {
+  margin-top: 0.5rem;
+}
+
+.groupTitle {
+  position: sticky;
+  top: -0.25rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.35rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.seeAll {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-emphasis-700);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.seeAll:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hit:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hitActive {
+  background: color-mix(in srgb, var(--ifm-color-primary) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--ifm-color-primary);
+}
+
+.hitBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.hitTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.hitTitle {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hit mark {
+  padding: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.trail,
+.snippet,
+.meta {
+  overflow: hidden;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8rem;
+}
+
+.trail {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snippet {
+  display: -webkit-box;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  font-size: 0.75rem;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 0 0.4rem;
+  border-radius: 0.25rem;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.method {
+  flex-shrink: 0;
+  min-width: 3.4rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--ifm-color-secondary-dark);
+  color: var(--ifm-color-white);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.methodGET {
+  background: var(--ifm-color-primary);
+}
+
+.methodPOST {
+  background: var(--ifm-color-success);
+}
+
+.methodPUT {
+  background: var(--ifm-color-info);
+}
+
+.methodPATCH {
+  background: var(--ifm-color-warning);
+}
+
+.methodDELETE {
+  background: var(--ifm-color-danger);
+}
+
+.apiPath {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.enterIcon {
+  align-self: center;
+  color: var(--ifm-color-emphasis-500);
+  font-size: 0.75rem;
+  transform: rotate(90deg);
+  visibility: hidden;
+}
+
+.hitActive .enterIcon {
+  visibility: visible;
+}
+
+/* Blog posts and videos show a thumbnail. */
+.thumb {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 5.5rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-600);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbVideo {
+  position: relative;
+}
+
+.thumbVideo:has(img)::after {
+  content: '';
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 7v10l8-5z'/%3E%3C/svg%3E")
+    center / 70% no-repeat;
+}
+
+.mediaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.25rem;
+}
+
+.mediaGrid .hit {
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mediaGrid .thumb {
+  width: 100%;
+}
+
+.mediaGrid .snippet {
+  display: none;
+}
+
+.mediaGrid .hitTitle {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mediaGrid .enterIcon {
+  display: none;
+}
+
+.recentRow {
+  display: flex;
+  align-items: center;
+}
+
+.recent {
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.removeRecent {
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-emphasis-600);
+  cursor: pointer;
+}
+
+.removeRecent:hover {
+  color: var(--ifm-color-danger);
+}
+
+.message {
+  margin: 1.5rem 0.75rem;
+  color: var(--ifm-color-emphasis-700);
+  text-align: center;
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.more {
+  display: block;
+  width: calc(100% - 1rem);
+  margin: 0.5rem auto 0;
+  padding: 0.5rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.more:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.75rem;
+}
+
+.footer kbd {
+  margin-right: 0.15rem;
+}
+
+.powered {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .footer > span:not(.powered) {
+    display: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

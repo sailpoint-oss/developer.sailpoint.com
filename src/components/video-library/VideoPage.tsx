@@ -123,7 +123,17 @@ export default function VideoPage({
               <div className={styles.main}>
                 <Player topic={topic} />
 
-                <RichText body={article.body} />
+                {/* The Algolia crawler (scripts/algolia/crawler.js) indexes
+                    the text in .search-post-body and reads the data-search-*
+                    attributes. Comments stay outside, so they are not indexed. */}
+                <div
+                  className="search-post-body"
+                  data-search-date={topic.createdAt}
+                  data-search-author={article.name}
+                  data-search-image={topic.thumbnail ?? ''}
+                  data-search-tags={topic.tags.join(',')}>
+                  <RichText body={article.body} />
+                </div>
 
                 <footer className={styles.articleFooter}>
                   {tagLinks}

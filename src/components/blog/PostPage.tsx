@@ -91,7 +91,17 @@ export default function PostPage({
                   />
                 )}
 
-                <RichText body={article.body} />
+                {/* The Algolia crawler (scripts/algolia/crawler.js) indexes
+                    the text in .search-post-body and reads the data-search-*
+                    attributes. Comments stay outside, so they are not indexed. */}
+                <div
+                  className="search-post-body"
+                  data-search-date={topic.createdAt}
+                  data-search-author={article.name}
+                  data-search-image={topic.hero?.src ?? topic.thumbnail ?? ''}
+                  data-search-tags={topic.tags.join(',')}>
+                  <RichText body={article.body} />
+                </div>
 
                 {/* Readers decide to share or subscribe after they finish, so
                     the end of the article repeats the tags and the actions. */}

@@ -1,13 +1,103 @@
 /**
- * Shape of the SaaS release notes. The discourse-content plugin reads each
- * note from the forum and splits it into changes (parse.ts). The pages render
+ * Shape of the release notes. The discourse-content plugin reads each note
+ * from the forum and splits it into changes (parse.ts). The pages render
  * these changes, not the forum tables.
  */
 import type {BodyNode} from '../community/types';
 
-/** The SaaS Release Notes category on the forum. */
-export const RELEASE_NOTES_CATEGORY_ID = 182;
-export const RELEASE_NOTES_CATEGORY_PATH = 'announcements/saas-release-notes/182';
+/** A release notes feed: one forum category and its pages on the site. */
+export type ReleaseFeedKey = 'saas' | 'va';
+
+export interface ReleaseFeed {
+  key: ReleaseFeedKey;
+  /** The route of the landing page. Each note is at `<path>/<slug>`. */
+  path: string;
+  /** The forum category. Its topics have this id. */
+  categoryId: number;
+  /** The category in forum URLs, for example announcements/saas-release-notes/182. */
+  categoryPath: string;
+  /** The page title, for example "SaaS Release Notes". */
+  title: string;
+  /** The feed in a sentence, for example "SaaS release notes". */
+  name: string;
+  /** The heading of the landing page. */
+  heading: string;
+  /** The text under the heading of the landing page. */
+  lead: string;
+  /** The meta description of the landing page. */
+  description: string;
+  /** The meta description of a note page. `{date}` is the release date. */
+  noteDescription: string;
+  /** The placeholder of the search box on the landing page. */
+  searchPlaceholder: string;
+  /**
+   * The products in the Product dropdown of the landing page, as the notes
+   * name them. Changes of other products stay in the notes and the search,
+   * but the dropdown does not list them. Leave it out to list every product.
+   * Another name of a product (PRODUCT_ALIASES in parse.ts) counts as the
+   * product.
+   */
+  products?: string[];
+}
+
+/**
+ * Every release notes feed. The discourse-content plugin reads the category
+ * of each feed and creates its pages. To add a feed, add an entry here, a
+ * changes loader in ReleaseNotesLandingPage.tsx (LOAD_CHANGES) and a link in
+ * navbar.ts.
+ */
+export const RELEASE_FEEDS: Record<ReleaseFeedKey, ReleaseFeed> = {
+  saas: {
+    key: 'saas',
+    path: '/release-notes/saas',
+    categoryId: 182,
+    categoryPath: 'announcements/saas-release-notes/182',
+    title: 'SaaS Release Notes',
+    name: 'SaaS release notes',
+    heading: 'What is new in SailPoint Identity Security',
+    lead: 'Every new feature, enhancement and fix that SailPoint released to production. Search all releases by product, issue ID or keyword.',
+    description:
+      'New features, enhancements and fixes in every SailPoint SaaS production release. Search by product, issue ID or keyword.',
+    noteDescription: 'New features, enhancements and fixes in the SailPoint SaaS release of {date}.',
+    searchPlaceholder: 'Search by product, issue ID or keyword, for example Workday or CONETN-5809',
+    products: [
+      'Identity Security Cloud',
+      'SaaS Connectors',
+      'Connectivity',
+      'Integrations',
+      'Access Risk Management',
+      'Agent Identity Security',
+      'Cloud Access Management',
+      'Data Access Security',
+      'File Access Manager',
+      'Machine Identity Security',
+      'Non-Employee Risk Management',
+      'Platform',
+      'SaaS Management',
+      'SailPoint Accelerated Application Management',
+      'SailPoint Agentic Fabric',
+      'SailPoint Cloud Infrastructure Entitlement Management (CIEM)',
+      'SailPoint Human Fabric',
+      'SailPoint Identity Risk',
+    ],
+  },
+  va: {
+    key: 'va',
+    path: '/release-notes/va',
+    categoryId: 222,
+    categoryPath: 'announcements/va-release-notes/222',
+    title: 'VA Release Notes',
+    name: 'VA release notes',
+    heading: 'What is new in the SailPoint Virtual Appliance',
+    lead: 'Every new feature, enhancement and fix in the Virtual Appliance software and its connectors. SailPoint applies these updates automatically. Search all releases by connector, issue ID or keyword.',
+    description:
+      'New features, enhancements and fixes in every SailPoint Virtual Appliance release. Search by connector, issue ID or keyword.',
+    noteDescription: 'New features, enhancements and fixes in the SailPoint Virtual Appliance release of {date}.',
+    searchPlaceholder: 'Search by connector, issue ID or keyword, for example Entra ID or SAASVA',
+  },
+};
+
+export const RELEASE_FEED_LIST: ReleaseFeed[] = Object.values(RELEASE_FEEDS);
 
 /** The kind of a change: the section of the note that lists it. */
 export type ChangeKind = 'feature' | 'enhancement' | 'fix' | 'other';

@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Head from '@docusaurus/Head';
 import CommunityTheme from '../community/CommunityTheme';
 import {logIn, useForumUser} from '../community/forum';
+import {useReleaseFeed} from './feed';
 import shared from '../shared/styles.module.css';
 import styles from './releaseNotes.module.css';
 
@@ -20,13 +21,14 @@ import styles from './releaseNotes.module.css';
  * who are logged in.
  */
 export default function LoginGate({
-  heading = 'Log in to read the SaaS release notes',
+  heading,
   children,
 }: {
   heading?: string;
   children: React.ReactNode;
 }): JSX.Element {
   const user = useForumUser();
+  const feed = useReleaseFeed();
   return (
     <>
       <Head>
@@ -46,7 +48,7 @@ export default function LoginGate({
                   className={clsx('fa-solid fa-lock', styles.gateIcon)}
                   aria-hidden="true"
                 />
-                <h1 className={styles.gateTitle}>{heading}</h1>
+                <h1 className={styles.gateTitle}>{heading ?? `Log in to read the ${feed.name}`}</h1>
                 <p className={styles.gateText}>
                   Log in with your SailPoint account to see every new feature,
                   enhancement and fix, search all releases, and subscribe to new

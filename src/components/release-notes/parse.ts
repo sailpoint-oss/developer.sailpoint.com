@@ -57,11 +57,23 @@ const SEPARATOR = /\s[-–—]|[-–—]\s/;
  * "Connectivity" and "Delinea Secret Server (Cloud) - Secrets Manager".
  * A dash inside a word ("Atlassian Suite-Cloud") does not split.
  */
+/**
+ * Products that the notes name in more than one way. The key is the other
+ * name, the value is the name that the site uses for both.
+ */
+const PRODUCT_ALIASES: Record<string, string> = {
+  'SailPoint CIEM': 'SailPoint Cloud Infrastructure Entitlement Management (CIEM)',
+};
+
 export function splitProduct(name: string): ReleaseProduct {
   const match = name.match(/^(.+?)(?:\s+[-–—]\s*|\s*[-–—]\s+)(.+)$/);
-  if (!match) return {name, family: name, area: ''};
-  const family = match[1].trim();
-  const area = match[2].trim();
+  if (!match) {
+    const family = PRODUCT_ALIASES[name] ?? name;
+    return {name: family, family, area: ''};
+  }
+  const family = PRODUCT_ALIASES[match[1].trim()] ?? match[1].trim();
+  // Some notes end the product with a stray comma: "CIEM - Access Intelligence Center (AIC),".
+  const area = match[2].trim().replace(/[\s,;]+$/, '');
   return {name: `${family} - ${area}`, family, area};
 }
 

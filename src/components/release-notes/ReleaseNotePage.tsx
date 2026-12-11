@@ -8,31 +8,27 @@ import {CommunityLinksContext} from '../community/links';
 import TableOfContents from '../blog/TableOfContents';
 import CompactHeader from '../shared/CompactHeader';
 import ShareButton from '../shared/ShareButton';
-import {blogLinks, RELEASE_NOTES_PATH} from '../shared/links';
+import {blogLinks} from '../shared/links';
 import type {PostSummary, VideoSummary} from '../shared/types';
 import ChangeItem, {KindBadge} from './ChangeItem';
+import {ReleaseFeedContext} from './feed';
 import LoginGate from './LoginGate';
 import SubscribeButton from './SubscribeButton';
 import {matchesWords, searchWords, useSearchHighlight} from './search';
-import type {ReleaseNoteData, ReleaseSummary} from './types';
+import type {ReleaseFeed, ReleaseNoteData, ReleaseSummary} from './types';
 import {formatReleaseDate, KINDS} from './types';
 import shared from '../shared/styles.module.css';
 import styles from './releaseNotes.module.css';
 
 /**
- * One release note at /release-notes/saas/<slug>. The discourse-content
- * plugin creates a route for every note and passes the parsed note as
- * `note`, and the list of all releases as `releases`.
+ * One release note, for example at /release-notes/saas/<slug>. The
+ * discourse-content plugin creates a route for every note and passes its
+ * feed as `feed`, the parsed note as `note`, and the list of all releases of
+ * the feed as `releases`.
  *
  * Each change has an id (for example #fix-conetn-5809), so readers can link
  * to one change. Release notes do not take comments.
  */
-
-const SECTION = {
-  label: 'SaaS Release Notes',
-  path: RELEASE_NOTES_PATH,
-  tagHref: () => RELEASE_NOTES_PATH,
-};
 
 function Neighbor({release, direction}: {release: ReleaseSummary | undefined; direction: 'newer' | 'older'}) {
   if (!release) return <span />;
@@ -49,6 +45,7 @@ function Neighbor({release, direction}: {release: ReleaseSummary | undefined; di
 }
 
 interface NoteProps {
+  feed: ReleaseFeed;
   note: ReleaseNoteData;
   /** Newest first. */
   releases: ReleaseSummary[];
@@ -56,8 +53,9 @@ interface NoteProps {
   videos: VideoSummary[];
 }
 
-function ReleaseNote({note, releases, posts, videos}: NoteProps): JSX.Element {
+function ReleaseNote({feed, note, releases, posts, videos}: NoteProps): JSX.Element {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const section = useMemo(() => ({label: feed.title, path: feed.path, tagHref: () => feed.path}), [feed]);
   const {release} = note;
   const links = useMemo(() => blogLinks(posts, videos, releases), [posts, videos, releases]);
   const index = releases.findIndex((r) => r.id === note.id);
@@ -82,15 +80,15 @@ function ReleaseNote({note, releases, posts, videos}: NoteProps): JSX.Element {
   return (
     <CommunityLinksContext.Provider value={links}>
       <CommunityTheme className={clsx(shared.root, styles.page)}>
-        <CompactHeader watch={titleRef} title={note.title} tags={[]} section={SECTION} />
+        <CompactHeader watch={titleRef} title={note.title} tags={[]} section={section} />
         <div className={shared.gradientBar} aria-hidden="true" />
 
         <div className={shared.container}>
           <div className={shared.layout}>
             <header className={shared.header}>
               <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-                <Link to={RELEASE_NOTES_PATH}>
-                  <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All SaaS release notes
+                <Link to={feed.path}>
+                  <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All {feed.name}
                 </Link>
               </nav>
               <h1 ref={titleRef} className={shared.title}>
@@ -193,12 +191,12 @@ function ReleaseNote({note, releases, posts, videos}: NoteProps): JSX.Element {
 export default function ReleaseNotePage(props: NoteProps): JSX.Element {
   const date = formatReleaseDate(props.note.release.date);
   return (
-    <Layout
-      title={`SaaS release notes - ${date}`}
-      description={`New features, enhancements and fixes in the SailPoint SaaS release of ${date}.`}>
-      <LoginGate heading={`Log in to read the release notes of ${date}`}>
-        <ReleaseNote {...props} />
-      </LoginGate>
+    <Layout title={`${props.feed.name} - ${date}`} description={props.feed.noteDescription.replace('{date}', date)}>
+      <ReleaseFeedContext.Provider value={props.feed}>
+        <LoginGate heading={`Log in to read the ${props.feed.name} of ${date}`}>
+          <ReleaseNote {...props} />
+        </LoginGate>
+      </ReleaseFeedContext.Provider>
     </Layout>
   );
 }

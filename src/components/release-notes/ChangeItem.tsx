@@ -2,16 +2,19 @@ import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import RichText from '../community/RichText';
-import {RELEASE_NOTES_PATH} from '../shared/links';
+import {useReleaseFeed} from './feed';
 import type {ChangeKind, ReleaseChange, ReleaseProduct} from './types';
 import {KIND_LABELS} from './types';
 import styles from './releaseNotes.module.css';
 
 /** The landing page filtered to one product, for example /release-notes/saas?product=Connectivity&area=Workday. */
-export function productPath(product: Pick<ReleaseProduct, 'family'> & Partial<Pick<ReleaseProduct, 'area'>>): string {
+export function productPath(
+  feedPath: string,
+  product: Pick<ReleaseProduct, 'family'> & Partial<Pick<ReleaseProduct, 'area'>>,
+): string {
   const params = new URLSearchParams({product: product.family});
   if (product.area) params.set('area', product.area);
-  return `${RELEASE_NOTES_PATH}?${params.toString()}`;
+  return `${feedPath}?${params.toString()}`;
 }
 
 const KIND_CLASS: Record<ChangeKind, string> = {
@@ -43,13 +46,14 @@ export default function ChangeItem({
   /** The element id. The note page sets it, so that links to the change scroll to it. */
   id?: string;
 }): JSX.Element {
+  const feed = useReleaseFeed();
   return (
     <article id={id} className={styles.change}>
       <div className={styles.changeHead}>
         <KindBadge kind={change.kind} />
         <span className={styles.products}>
           {change.products.map((product) => (
-            <Link key={product.name} to={productPath(product)} className={styles.product} title={`All changes for ${product.name}`}>
+            <Link key={product.name} to={productPath(feed.path, product)} className={styles.product} title={`All changes for ${product.name}`}>
               <span className={styles.family}>{product.family}</span>
               {product.area && <span className={styles.area}>{product.area}</span>}
             </Link>

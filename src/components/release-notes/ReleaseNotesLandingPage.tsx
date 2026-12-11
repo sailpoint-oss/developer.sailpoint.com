@@ -6,19 +6,21 @@ import Layout from '@theme/Layout';
 import CommunityTheme from '../community/CommunityTheme';
 import {DISCOURSE_BASE} from '../community/types';
 import ChangeItem, {KindBadge} from './ChangeItem';
+import {ReleaseFeedContext} from './feed';
 import LoginGate from './LoginGate';
 import SubscribeButton from './SubscribeButton';
 import {matchesWords, searchWords, useSearchHighlight} from './search';
-import type {ChangeKind, IndexedChange, ReleaseSummary} from './types';
-import {formatReleaseDate, KIND_LABELS, KINDS, RELEASE_NOTES_CATEGORY_PATH} from './types';
+import type {ChangeKind, IndexedChange, ReleaseFeed, ReleaseFeedKey, ReleaseSummary} from './types';
+import {formatReleaseDate, KIND_LABELS, KINDS} from './types';
 import shared from '../shared/styles.module.css';
 import landing from '../shared/landing.module.css';
 import styles from './releaseNotes.module.css';
 
 /**
- * The SaaS release notes at /release-notes/saas. The discourse-content
- * plugin splits every note into changes (one table row each). This page
- * searches and filters the changes of all releases:
+ * The landing page of a release notes feed, for example /release-notes/saas
+ * or /release-notes/va. The discourse-content plugin splits every note into
+ * changes (one table row each). This page searches and filters the changes
+ * of all releases:
  *
  *   - a text search in the products, issue IDs and descriptions,
  *   - the kind of change (new feature, enhancement, fix),
@@ -29,7 +31,7 @@ import styles from './releaseNotes.module.css';
  * so readers can share a filtered list and note pages can link to one.
  *
  * The static HTML holds the newest releases (`latest`). When the page opens,
- * it loads the changes of every release (release-notes-changes.json).
+ * it loads the changes of every release (release-notes-<feed>-changes.json).
  */
 
 /** Releases on the page before "Load more" when there is no filter. */
@@ -59,23 +61,33 @@ function readFilters(search: string): Omit<Filters, 'query'> {
   };
 }
 
+/**
+ * Loads the changes of every release of a feed. The plugin writes these
+ * files (discourse-content-plugin.ts). Webpack puts each in its own chunk, so
+ * the static HTML does not carry it. The import paths must be literal, so
+ * each feed has its own line.
+ */
+const LOAD_CHANGES: Record<ReleaseFeedKey, () => Promise<{default: IndexedChange[]}>> = {
+  // @ts-ignore -- The file exists only after the plugin runs.
+  saas: () => import('@generated/discourse-content/default/release-notes-saas-changes.json'),
+  // @ts-ignore -- The file exists only after the plugin runs.
+  va: () => import('@generated/discourse-content/default/release-notes-va-changes.json'),
+};
+
 /** Loads the changes of every release. Until then, the page has the newest releases only. */
-function useAllChanges(latest: IndexedChange[]): {changes: IndexedChange[]; complete: boolean} {
+function useAllChanges(feed: ReleaseFeed, latest: IndexedChange[]): {changes: IndexedChange[]; complete: boolean} {
   const [all, setAll] = useState<IndexedChange[] | null>(null);
   useEffect(() => {
     let cancelled = false;
-    // The plugin writes this file (discourse-content-plugin.ts). Webpack puts
-    // it in its own chunk, so the static HTML does not carry it.
-    // @ts-ignore -- The file exists only after the plugin runs.
-    import('@generated/discourse-content/default/release-notes-changes.json')
-      .then((module: {default: IndexedChange[]}) => !cancelled && setAll(module.default))
+    LOAD_CHANGES[feed.key]()
+      .then((module) => !cancelled && setAll(module.default))
       .catch(() => {
         // Keep the newest releases.
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [feed.key]);
   return {changes: all ?? latest, complete: all !== null};
 }
 
@@ -84,12 +96,12 @@ function useAllChanges(latest: IndexedChange[]): {changes: IndexedChange[]; comp
  * the notice links to the forum until the next build. On localhost the forum
  * blocks the request (CORS), and the page shows no notice.
  */
-function useNewerReleases(releases: ReleaseSummary[]): {id: number; title: string; url: string}[] {
+function useNewerReleases(feed: ReleaseFeed, releases: ReleaseSummary[]): {id: number; title: string; url: string}[] {
   const [newer, setNewer] = useState<{id: number; title: string; url: string}[]>([]);
   useEffect(() => {
     const controller = new AbortController();
     const known = new Set(releases.map((r) => r.id));
-    fetch(`${DISCOURSE_BASE}/c/${RELEASE_NOTES_CATEGORY_PATH}/l/latest.json`, {
+    fetch(`${DISCOURSE_BASE}/c/${feed.categoryPath}/l/latest.json`, {
       headers: {Accept: 'application/json'},
       signal: controller.signal,
     })
@@ -108,7 +120,7 @@ function useNewerReleases(releases: ReleaseSummary[]): {id: number; title: strin
         // No forum. Keep the build content.
       });
     return () => controller.abort();
-  }, [releases]);
+  }, [feed.categoryPath, releases]);
   return newer;
 }
 
@@ -208,15 +220,16 @@ function ReleaseArchive({releases}: {releases: ReleaseSummary[]}) {
 }
 
 interface LandingProps {
+  feed: ReleaseFeed;
   /** Newest first. */
   releases: ReleaseSummary[];
   /** The changes of the newest releases. */
   latest: IndexedChange[];
 }
 
-function ReleaseNotesLanding({releases, latest}: LandingProps): JSX.Element {
-  const {changes, complete} = useAllChanges(latest);
-  const newer = useNewerReleases(releases);
+function ReleaseNotesLanding({feed, releases, latest}: LandingProps): JSX.Element {
+  const {changes, complete} = useAllChanges(feed, latest);
+  const newer = useNewerReleases(feed, releases);
   const releaseById = useMemo(() => new Map(releases.map((r) => [r.id, r])), [releases]);
   const loadedReleases = useMemo(() => new Set(changes.map((c) => c.release)), [changes]);
 
@@ -296,21 +309,24 @@ function ReleaseNotesLanding({releases, latest}: LandingProps): JSX.Element {
   const ofKind = (change: IndexedChange) => kinds.length === 0 || kinds.includes(change.kind);
 
   // Each filter counts the changes that the other filters leave.
-  const {results, kindCounts, families, areas} = useMemo(() => {
+  const {results, kindCounts, families, allFamilies, areas} = useMemo(() => {
     const searched = changes.filter((c) => inYear(c) && matchesWords(c, words));
     const forKinds = searched.filter(inProduct);
     const forProducts = searched.filter(ofKind);
+    const counted = countBy(forProducts.flatMap((c) => [...new Set(c.products.map((p) => p.family))]));
     return {
       results: forKinds.filter(ofKind),
       kindCounts: countBy(forKinds.map((c) => c.kind)),
-      families: countBy(forProducts.flatMap((c) => [...new Set(c.products.map((p) => p.family))])),
+      // The dropdown lists only the products of the feed (feed.products).
+      families: feed.products ? counted.filter(([family]) => feed.products!.includes(family)) : counted,
+      allFamilies: counted,
       areas: product
         ? countBy(forProducts.flatMap((c) => c.products.filter((p) => p.family === product && p.area).map((p) => p.area)))
         : [],
     };
     // The filter functions read these values.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [changes, words.join(' '), kinds.join(','), product, area, year, releaseById]);
+  }, [changes, words.join(' '), kinds.join(','), product, area, year, releaseById, feed.products]);
   const kindCount = (kind: ChangeKind) => kindCounts.find(([k]) => k === kind)?.[1] ?? 0;
   const years = useMemo(() => [...new Set(releases.map((r) => r.date.slice(0, 4)))], [releases]);
 
@@ -356,12 +372,9 @@ function ReleaseNotesLanding({releases, latest}: LandingProps): JSX.Element {
       <section className={landing.hero}>
         <div className={clsx(shared.container, landing.heroGrid)}>
           <div className={landing.heroText}>
-            <p className={landing.eyebrow}>SaaS Release Notes</p>
-            <h1 className={landing.heroTitle}>What is new in SailPoint Identity Security</h1>
-            <p className={landing.heroLead}>
-              Every new feature, enhancement and fix that SailPoint released to production. Search all releases by
-              product, issue ID or keyword.
-            </p>
+            <p className={landing.eyebrow}>{feed.title}</p>
+            <h1 className={landing.heroTitle}>{feed.heading}</h1>
+            <p className={landing.heroLead}>{feed.lead}</p>
             <div className={landing.heroActions}>
               <SubscribeButton appearance="inverse" />
             </div>
@@ -408,7 +421,7 @@ function ReleaseNotesLanding({releases, latest}: LandingProps): JSX.Element {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by product, issue ID or keyword, for example Workday or CONETN-5809"
+                placeholder={feed.searchPlaceholder}
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -457,8 +470,14 @@ function ReleaseNotesLanding({releases, latest}: LandingProps): JSX.Element {
                 <span>Product</span>
                 <select value={product} onChange={(e) => setParam('product', e.target.value)}>
                   <option value="">All products</option>
-                  {/* Keep the chosen product in the list when no change of it matches. */}
-                  {product && !families.some(([f]) => f === product) && <option value={product}>{product} (0)</option>}
+                  {/* Keep the chosen product in the list when the list leaves it out:
+                      no change of it matches, or a product link chose a product
+                      that is not in feed.products. */}
+                  {product && !families.some(([f]) => f === product) && (
+                    <option value={product}>
+                      {product} ({allFamilies.find(([f]) => f === product)?.[1] ?? 0})
+                    </option>
+                  )}
                   {families.map(([family, count]) => (
                     <option key={family} value={family}>
                       {family} ({count})
@@ -594,12 +613,12 @@ function ReleaseNotesLanding({releases, latest}: LandingProps): JSX.Element {
 /** Readers must log in to see the notes (see LoginGate). */
 export default function ReleaseNotesLandingPage(props: LandingProps): JSX.Element {
   return (
-    <Layout
-      title="SaaS Release Notes"
-      description="New features, enhancements and fixes in every SailPoint SaaS production release. Search by product, issue ID or keyword.">
-      <LoginGate>
-        <ReleaseNotesLanding {...props} />
-      </LoginGate>
+    <Layout title={props.feed.title} description={props.feed.description}>
+      <ReleaseFeedContext.Provider value={props.feed}>
+        <LoginGate>
+          <ReleaseNotesLanding {...props} />
+        </LoginGate>
+      </ReleaseFeedContext.Provider>
     </Layout>
   );
 }

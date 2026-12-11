@@ -13,9 +13,11 @@ import type {
 import type {
   ChangeKind,
   IndexedChange,
+  ReleaseFeed,
   ReleaseNoteData,
   ReleaseSummary,
 } from './src/components/release-notes/types';
+import {RELEASE_FEED_LIST} from './src/components/release-notes/types';
 import {parseReleaseNote} from './src/components/release-notes/parse';
 
 /**
@@ -26,12 +28,13 @@ import {parseReleaseNote} from './src/components/release-notes/parse';
  *   /blog/rss.xml and /blog/author/<username>/rss.xml (build only)
  *   /videos                 video landing page with every video
  *   /videos/<slug>          one page for each video
- *   /release-notes/saas          every SaaS release note, split into changes
- *   /release-notes/saas/<slug>   one page for each release note
+ *   /release-notes/<feed>          every release note of a feed, split into changes
+ *   /release-notes/<feed>/<slug>   one page for each release note
+ *   The feeds are saas and va (RELEASE_FEEDS in src/components/release-notes/types.ts).
  *
  * The content comes from Discourse: every topic in the Community Blog, the
- * Video Library and SaaS Release Notes, and the profile of each blog and
- * video author. The pinned topic of each category is not content (see
+ * Video Library and the release notes categories, and the profile of each
+ * blog and video author. The pinned topic of each category is not content (see
  * listCategory). The plugin reads it on every
  * build and start (scripts/discourse-content.mjs). Topics that did not
  * change since the last run come from a cache in
@@ -47,9 +50,6 @@ import {parseReleaseNote} from './src/components/release-notes/parse';
  */
 const ROUTE = '/blog';
 const VIDEO_ROUTE = '/videos';
-const RELEASE_NOTES_ROUTE = '/release-notes/saas';
-/** The SaaS Release Notes category. Its topics have this category id. */
-const RELEASE_NOTES_CATEGORY_ID = 182;
 /**
  * The landing page renders this many releases in the static HTML. It loads
  * the changes of the other releases in the browser.
@@ -98,6 +98,10 @@ interface Source {
   authors: AuthorProfile[];
 }
 
+/** The release notes feed of a topic, from its category. */
+const feedOf = (topic: Topic): ReleaseFeed | undefined =>
+  RELEASE_FEED_LIST.find((feed) => feed.categoryId === topic.category?.id);
+
 /** Everything in the cache, for a run without Discourse. */
 function fromCache(cacheDir: string): Source {
   const source: Source = {posts: [], videos: [], releaseNotes: [], authors: []};
@@ -107,7 +111,7 @@ function fromCache(cacheDir: string): Source {
     if (/^topic-\d+\.json$/.test(name)) {
       const {topic} = readJson<{topic: Topic | VideoTopic}>(file);
       if ('video' in topic) source.videos.push(topic);
-      else if (topic.category?.id === RELEASE_NOTES_CATEGORY_ID) source.releaseNotes.push(topic);
+      else if (feedOf(topic)) source.releaseNotes.push(topic);
       else source.posts.push(topic);
     } else if (name.startsWith('author-')) {
       source.authors.push(readJson<AuthorProfile>(file));
@@ -132,11 +136,12 @@ async function fromDiscourse(cacheDir: string): Promise<Source> {
   const cache = (name: string, data: unknown) =>
     fs.writeFileSync(path.join(cacheDir, name), JSON.stringify(data));
 
-  const [blogList, videoList, releaseList] = await Promise.all([
+  const [blogList, videoList, ...releaseLists] = await Promise.all([
     discourse.listCategory(discourse.BLOG_CATEGORY),
     discourse.listCategory(discourse.VIDEO_CATEGORY),
-    discourse.listCategory(discourse.RELEASE_NOTES_CATEGORY),
+    ...RELEASE_FEED_LIST.map((feed) => discourse.listCategory(feed.categoryPath)),
   ]);
+  const releaseList = releaseLists.flat();
   let fetched = 0;
   const load = async <T extends Topic>(listed: (typeof blogList)[number], video: boolean): Promise<T | null> => {
     const name = `topic-${listed.id}.json`;
@@ -289,7 +294,8 @@ const postFeedItems = (posts: PostSummary[]): FeedItem[] =>
 interface Content {
   posts: {topic: Topic; summary: PostSummary}[];
   videos: {topic: VideoTopic; summary: VideoSummary}[];
-  releaseNotes: {page: ReleaseNoteData; summary: ReleaseSummary}[];
+  /** One entry for each feed, in the order of RELEASE_FEED_LIST. */
+  releaseFeeds: {feed: ReleaseFeed; notes: {page: ReleaseNoteData; summary: ReleaseSummary}[]}[];
   authors: AuthorProfile[];
 }
 
@@ -299,7 +305,6 @@ const newestFirst = <T extends Topic>(topics: T[]) =>
 export default function discourseContentPlugin(context: LoadContext): Plugin<Content> {
   const blogPath = normalizeUrl([context.baseUrl, ROUTE]);
   const videosPath = normalizeUrl([context.baseUrl, VIDEO_ROUTE]);
-  const releaseNotesPath = normalizeUrl([context.baseUrl, RELEASE_NOTES_ROUTE]);
   const siteUrl = context.siteConfig.url.replace(/\/$/, '');
   const cacheDir = path.join(context.siteDir, 'node_modules/.cache/discourse-content');
 
@@ -364,27 +369,33 @@ export default function discourseContentPlugin(context: LoadContext): Plugin<Con
           },
         };
       });
-      const releaseSlug = slugger();
-      const releaseNotes = source.releaseNotes
-        .map((topic) => ({topic, release: parseReleaseNote(topic.title, topic.createdAt, topic.posts[0].body)}))
-        // Newest release first. Two notes for one date keep the forum order.
-        .sort((a, b) => b.release.date.localeCompare(a.release.date) || b.topic.createdAt.localeCompare(a.topic.createdAt))
-        .map(({topic, release}) => {
-          const counts: Record<ChangeKind, number> = {feature: 0, enhancement: 0, fix: 0, other: 0};
-          for (const section of release.sections) counts[section.kind] += section.changes.length;
-          return {
-            page: {id: topic.id, title: topic.title, url: topic.url, createdAt: topic.createdAt, release},
-            summary: {
-              id: topic.id,
-              path: normalizeUrl([releaseNotesPath, releaseSlug(topic)]),
-              title: topic.title,
-              date: release.date,
-              url: topic.url,
-              counts,
-            },
-          };
-        });
-      return {posts, videos, releaseNotes, authors: source.authors};
+      const releaseFeeds = RELEASE_FEED_LIST.map((config) => {
+        // The pages get the route with the base URL.
+        const feed: ReleaseFeed = {...config, path: normalizeUrl([context.baseUrl, config.path])};
+        const releaseSlug = slugger();
+        const notes = source.releaseNotes
+          .filter((topic) => feedOf(topic)?.key === feed.key)
+          .map((topic) => ({topic, release: parseReleaseNote(topic.title, topic.createdAt, topic.posts[0].body)}))
+          // Newest release first. Two notes for one date keep the forum order.
+          .sort((a, b) => b.release.date.localeCompare(a.release.date) || b.topic.createdAt.localeCompare(a.topic.createdAt))
+          .map(({topic, release}) => {
+            const counts: Record<ChangeKind, number> = {feature: 0, enhancement: 0, fix: 0, other: 0};
+            for (const section of release.sections) counts[section.kind] += section.changes.length;
+            return {
+              page: {id: topic.id, title: topic.title, url: topic.url, createdAt: topic.createdAt, release},
+              summary: {
+                id: topic.id,
+                path: normalizeUrl([feed.path, releaseSlug(topic)]),
+                title: topic.title,
+                date: release.date,
+                url: topic.url,
+                counts,
+              },
+            };
+          });
+        return {feed, notes};
+      });
+      return {posts, videos, releaseFeeds, authors: source.authors};
     },
 
     async contentLoaded({content, actions}) {
@@ -396,37 +407,44 @@ export default function discourseContentPlugin(context: LoadContext): Plugin<Con
         'discourse-content-videos.json',
         JSON.stringify(content.videos.map((c) => c.summary)),
       );
-      const releasesModule = await actions.createData(
-        'release-notes.json',
-        JSON.stringify(content.releaseNotes.map((r) => r.summary)),
-      );
-      const changesOf = (notes: Content['releaseNotes']): IndexedChange[] =>
+      const changesOf = (notes: Content['releaseFeeds'][number]['notes']): IndexedChange[] =>
         notes.flatMap(({page}) =>
           page.release.sections.flatMap((section) => section.changes.map((change) => ({...change, release: page.id}))),
         );
-      // The landing page imports this file by its name when it opens
-      // (ReleaseNotesLandingPage.tsx). Keep the two names the same.
-      await actions.createData('release-notes-changes.json', JSON.stringify(changesOf(content.releaseNotes)));
-      const latestModule = await actions.createData(
-        'release-notes-latest.json',
-        JSON.stringify(changesOf(content.releaseNotes.slice(0, LATEST_RELEASES))),
-      );
-      actions.addRoute({
-        path: releaseNotesPath,
-        component: '@site/src/components/release-notes/ReleaseNotesLandingPage',
-        modules: {releases: releasesModule, latest: latestModule},
-        exact: true,
-      });
-      for (const {page, summary} of content.releaseNotes) {
-        const pageModule = await actions.createData(`release-note-${page.id}.json`, JSON.stringify(page));
+      for (const {feed, notes} of content.releaseFeeds) {
+        const name = `release-notes-${feed.key}`;
+        const feedModule = await actions.createData(`${name}-feed.json`, JSON.stringify(feed));
+        const releasesModule = await actions.createData(`${name}.json`, JSON.stringify(notes.map((r) => r.summary)));
+        // The landing page imports this file by its name when it opens
+        // (LOAD_CHANGES in ReleaseNotesLandingPage.tsx). Keep the names the same.
+        await actions.createData(`${name}-changes.json`, JSON.stringify(changesOf(notes)));
+        const latestModule = await actions.createData(
+          `${name}-latest.json`,
+          JSON.stringify(changesOf(notes.slice(0, LATEST_RELEASES))),
+        );
         actions.addRoute({
-          path: summary.path,
-          component: '@site/src/components/release-notes/ReleaseNotePage',
-          // `releases` gives the previous and next release, and with `posts`
-          // and `videos` it turns forum links into site links.
-          modules: {note: pageModule, releases: releasesModule, posts: postsModule, videos: videosModule},
+          path: feed.path,
+          component: '@site/src/components/release-notes/ReleaseNotesLandingPage',
+          modules: {feed: feedModule, releases: releasesModule, latest: latestModule},
           exact: true,
         });
+        for (const {page, summary} of notes) {
+          const pageModule = await actions.createData(`release-note-${page.id}.json`, JSON.stringify(page));
+          actions.addRoute({
+            path: summary.path,
+            component: '@site/src/components/release-notes/ReleaseNotePage',
+            // `releases` gives the previous and next release, and with `posts`
+            // and `videos` it turns forum links into site links.
+            modules: {
+              feed: feedModule,
+              note: pageModule,
+              releases: releasesModule,
+              posts: postsModule,
+              videos: videosModule,
+            },
+            exact: true,
+          });
+        }
       }
       actions.addRoute({
         path: blogPath,

@@ -1,0 +1,74 @@
+post:
+  x-sailpoint-lint-ignore:
+    path-response-codes-must-be-standard: A failed ServiceNow probe returns 502 with the probe body. That status is the upstream failure.
+    path-error-responses-must-use-standard-error-schema: The 502 body is the probe result, with success, statusCode, and errorMessage.
+  operationId: testJitTicketConnectionV1
+  tags:
+  - JIT Access
+  summary: Test JIT ticket connection
+  description: |
+    Probes the ServiceNow instance stored on a ticket configuration.
+
+    Requires **idn:jit-config:update**. 
+
+    **configId** must be a UUID. A missing ticket configuration returns **404** with an empty body.
+
+    HTTP 200 means the probe succeeded. **success** is true, **statusCode** is the HTTP status
+    returned by ServiceNow, and **errorMessage** is null.
+
+    A failed probe returns **502** with the same body. That includes an unsupported integration
+    type, a missing Parameter Storage credential reference, an OAuth token failure, a ServiceNow
+    error, or a transport failure. **success** is false. **statusCode** is the upstream HTTP status
+    when one was received, and null when no HTTP response was received.
+
+    **User level:** ORG_ADMIN.
+  security:
+  - userAuth:
+    - idn:jit-config:update
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - in: path
+    name: configId
+    required: true
+    x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+    schema:
+      type: string
+      format: uuid
+    description: Ticket configuration id.
+    example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  responses:
+    '200':
+      description: The ServiceNow probe succeeded.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitticketconnectiontestresponse.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+    '502':
+      description: |
+        The probe failed. The body reports success false, the upstream status when one was received,
+        and the error message.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitticketconnectiontestresponse.yaml

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Vipinjeet Sandhu on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/vsandhu1</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>A Complete Guide to Retrieving Identity Data via the Identity Security Cloud API</title>
+      <link>https://developer.sailpoint.com/blog/a-complete-guide-to-retrieving-identity-data-via-the-identity-security-cloud-api</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/a-complete-guide-to-retrieving-identity-data-via-the-identity-security-cloud-api</guid>
+      <pubDate>Mon, 07 Apr 2025 18:55:40 GMT</pubDate>
+      <dc:creator>Vipinjeet Sandhu</dc:creator>
+      <description>One of the most common needs when working programmatically with the Identity Security Cloud (ISC, formerly IdentityNow) API is to get information about Identities. There are two different ways to get…</description>
+      <category>apis</category>
+      <category>search</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

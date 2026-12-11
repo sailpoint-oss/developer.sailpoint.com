@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Pratyush Mishra on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/Pratyush27</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Building Email Notifications for Work Items in SailPoint Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/building-email-notifications-for-work-items-in-sailpoint-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/building-email-notifications-for-work-items-in-sailpoint-identity-security-cloud</guid>
+      <pubDate>Wed, 12 Aug 2026 01:57:41 GMT</pubDate>
+      <dc:creator>Pratyush Mishra</dc:creator>
+      <description>If you run a role composition campaign in ISC and let a reviewer revoke something, a remediation work item lands in someone’s Task Manager at sign-off. Now ask that person when they found out about…</description>
+      <category>apis</category>
+      <category>work-items</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Bypassing Access Item Index Delays in SailPoint Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/bypassing-access-item-index-delays-in-sailpoint-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/bypassing-access-item-index-delays-in-sailpoint-identity-security-cloud</guid>
+      <pubDate>Wed, 05 Aug 2026 02:37:57 GMT</pubDate>
+      <dc:creator>Pratyush Mishra</dc:creator>
+      <description>If you’ve just created a requestable role in ISC and tried to test it immediately, you’ve probably noticed something annoying. It doesn’t show up in the Request Center.</description>
+      <category>apis</category>
+      <category>access-requests</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,6 @@
+allOf:
+  - $ref: './SodPolicy.yaml'
+  - type: object
+    properties:
+      conflictingAccessCriteria:
+        $ref: './ConflictingAccessCriteria.yaml'

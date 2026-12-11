@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Moisés Estevão on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/moisesestevaosilva</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Launching IdentityIQ Workflows Programmatically: A Comprehensive Guide</title>
+      <link>https://developer.sailpoint.com/blog/launching-identityiq-workflows-programmatically-a-comprehensive-guide</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/launching-identityiq-workflows-programmatically-a-comprehensive-guide</guid>
+      <pubDate>Mon, 20 May 2024 14:46:02 GMT</pubDate>
+      <dc:creator>Moisés Estevão</dc:creator>
+      <description>In the realm of IdentityIQ, the orchestration of workflows stands as a cornerstone for effective identity governance. Yet, mastering the art of workflow automation entails more than just leveraging…</description>
+      <category>workflows</category>
+      <category>rules</category>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

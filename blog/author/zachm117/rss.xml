@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Zach Mullins on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/zachm117</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Mandatory Expiration Dates for Access Requests in ISC with Workflows</title>
+      <link>https://developer.sailpoint.com/blog/mandatory-expiration-dates-for-access-requests-in-isc-with-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/mandatory-expiration-dates-for-access-requests-in-isc-with-workflows</guid>
+      <pubDate>Mon, 27 Jan 2025 16:24:29 GMT</pubDate>
+      <dc:creator>Zach Mullins</dc:creator>
+      <description>The ability to set expiration dates for requestable items in Identity Security Cloud has been a feature for a while now. When somebody submits an access request, they can set the expiration date to…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

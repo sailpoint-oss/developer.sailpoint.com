@@ -1,0 +1,156 @@
+get:
+  operationId: getMachineAccountV1
+  tags:
+  - Machine Accounts
+  summary: Get machine account details
+  description: 'Use this API to return the details for a single machine account by its ID.  '
+  security:
+  - userAuth:
+    - idn:mis-account:read
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - SOURCE_SUBADMIN
+  - HELPDESK
+  parameters:
+  - in: path
+    name: id
+    schema:
+      type: string
+    required: true
+    x-sailpoint-resource-operation-id: listMachineAccountsV1
+    description: Machine Account ID.
+    example: ef38f94347e94562b5bb8424a56397d8
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  responses:
+    '200':
+      description: Machine Account object.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/machineaccount.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+patch:
+  operationId: updateMachineAccountV1
+  tags:
+  - Machine Accounts
+  summary: Update machine account details
+  description: |
+    Use this API to update machine accounts details.
+
+    On `MACHINE_DATASET` accounts, some `attributes` keys are set by SailPoint and can't be changed with this API. A
+    request that adds or changes one returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example
+    `attributes.status`. Setting a key to `null` also counts as a change. Sending back the current value is allowed.
+    Other account types are not affected.
+
+    Protected keys are `status`, `origin`, `accountSubtype`, `entroSource`, `entroId`, `permissions`, `flags`,
+    `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags`.
+
+    `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags` can't be
+    removed once set. Other protected keys can be removed, and SailPoint sets them again on the next aggregation.
+    `permissionLevel` and custom keys can always be changed.
+
+  security:
+  - userAuth:
+    - idn:mis-account:manage
+  - applicationAuth:
+    - idn:mis-account:manage
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - SOURCE_SUBADMIN
+  parameters:
+  - in: path
+    name: id
+    schema:
+      type: string
+    required: true
+    x-sailpoint-resource-operation-id: listMachineAccountsV1
+    description: Machine Account ID.
+    example: ef38f94347e94562b5bb8424a56397d8
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  requestBody:
+    required: true
+    description: >-
+      A JSON of updated values [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. The following fields are
+      patchable:
+                * description
+                * environment
+                * accessType
+                * attributes
+                * manuallyEdited
+                * ownerIdentity
+                * subtype
+                * machineIdentity
+                * owners
+
+      Non-dataset accounts may patch ownerIdentity, subtype, and machineIdentity. Dataset accounts may patch owners.
+      When expanded ownership is enabled, non-dataset accounts may also patch owners, and dataset accounts may also patch ownerIdentity.
+
+      `risk`, `permissionLevel`, `compliance`, and `lastUsedAt` are read-only. Do not patch them;
+      aggregation is the only writer. A patch of other fields still succeeds when those values are present on the account.
+    content:
+      application/json-patch+json:
+        schema:
+          type: array
+          items:
+            type: object
+        examples:
+          Add machine identity attribute:
+            value:
+            - op: add
+              path: /environment
+              value: test
+          Replace machine identity attribute:
+            value:
+            - op: replace
+              path: /environment
+              value: test
+          Remove machine identity attribute:
+            value:
+            - op: remove
+              path: /environment
+  responses:
+    '200':
+      description: Updated Machine Account object.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/machineaccount.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml

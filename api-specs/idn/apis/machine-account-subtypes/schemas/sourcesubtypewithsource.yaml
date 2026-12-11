@@ -1,0 +1,67 @@
+type: object
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Unique identifier for the subtype.
+    example: 38453251-6be2-5f8f-df93-5ce19e295838
+  # ISC source IDs are 32-character unhyphenated hex strings (matching source.id below),
+  # so sourceId omits format: uuid. Adding format: uuid breaks strict RFC 4122 UUID validators.
+  sourceId:
+    type: string
+    description: The ID of the source.
+    example: 6d0458373bec4b4b80460992b76016da
+    readOnly: true
+  technicalName:
+    type: string
+    description: Technical name of the subtype.
+    example: foo
+  displayName:
+    type: string
+    description: Display name of the subtype.
+    example: Mr Foo
+  description:
+    type: string
+    description: Description of the subtype.
+    example: fighters
+  created:
+    type: string
+    format: date-time
+    description: Creation timestamp.
+    example: '2025-07-28T16:13:42.801300Z'
+  modified:
+    type: string
+    format: date-time
+    description: Last modified timestamp.
+    example: '2025-07-28T16:13:42.750850Z'
+  type:
+    type: string
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: Existing wire contract returns this field as type for the subtype entity type (MACHINE or null). Renaming it would break existing API consumers.
+    description: Type of the subtype. Either MACHINE OR null.
+    example: MACHINE
+  source:
+    type: object
+    description: Source reference of the subtype.
+    properties:
+      type:
+        type: string
+        x-sailpoint-lint-ignore:
+          schema-property-names-must-not-be-type: Existing wire contract returns the standard SailPoint reference discriminator field as type (SOURCE). Renaming it would break existing API consumers.
+        enum:
+          - SOURCE
+        description: Type of the reference object.
+        example: SOURCE
+      id:
+        type: string
+        description: Unique identifier for the source.
+        example: 6d0458373bec4b4b80460992b76016da
+      name:
+        type: string
+        description: Name of the source.
+        example: Test Source
+  systemManaged:
+    type: boolean
+    description: Indicates if the subtype is managed by the system.
+    default: false
+    example: true

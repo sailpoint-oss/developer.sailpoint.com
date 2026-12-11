@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Sharvari Bharatiya on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/sharvari</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Fast Track Identity Onboarding</title>
+      <link>https://developer.sailpoint.com/blog/fast-track-identity-onboarding</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/fast-track-identity-onboarding</guid>
+      <pubDate>Tue, 16 Apr 2024 12:31:32 GMT</pubDate>
+      <dc:creator>Sharvari Bharatiya</dc:creator>
+      <description>In the realm of Identity and Access Management (IAM), onboarding a new employee can be a slow and manual process, often taking several days. It is a multi-step process involving inputs from managers…</description>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Managing Service Now Tickets in Workflows</title>
+      <link>https://developer.sailpoint.com/blog/managing-service-now-tickets-in-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/managing-service-now-tickets-in-workflows</guid>
+      <pubDate>Thu, 13 Jul 2023 11:29:27 GMT</pubDate>
+      <dc:creator>Sharvari Bharatiya</dc:creator>
+      <description>This workflow will help you create and manage ServiceNow tickets to address the requirements related to onboarding and off boarding users in IdentityNow (IDN). It can interact with not only ServiceNow…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Emergency Terminations of Identities Using IdentityNow</title>
+      <link>https://developer.sailpoint.com/blog/emergency-terminations-of-identities-using-identitynow</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/emergency-terminations-of-identities-using-identitynow</guid>
+      <pubDate>Mon, 26 Jun 2023 12:00:46 GMT</pubDate>
+      <dc:creator>Sharvari Bharatiya</dc:creator>
+      <description>In some cases, when an identity is terminated in an authoritative source, the identity’s accounts and access need to be disabled immediately. This use case can be handled in a few different ways.</description>
+      <category>workflows</category>
+      <category>lifecycle-management</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>featured</category>
+    </item>
+  </channel>
+</rss>

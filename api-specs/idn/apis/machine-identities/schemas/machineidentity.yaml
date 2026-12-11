@@ -1,0 +1,84 @@
+allOf:
+- $ref: ../../shared/schemas/basecommondto.yaml
+- type: object
+  title: MachineIdentityDto
+  required:
+  - nativeIdentity
+  - subtype
+  properties:
+    nativeIdentity:
+      type: string
+      description: The native identity associated to the machine identity directly aggregated from a source
+      example: abc:123:dddd
+    description:
+      type: string
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: Description is optional; when omitted, the field is left unset.
+      description: Description of machine identity
+      example: ''
+    attributes:
+      type: object
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: Custom attributes are optional; when omitted, no custom attributes are set.
+      description: A map of custom machine identity attributes
+      example: '{"Region":"EU"}'
+    subtype:
+      type: string
+      description: The subtype value associated to the machine identity
+      example: Application
+    # Both primaryIdentity and secondaryIdentities are optional in the schema; the service
+    # enforces that primaryIdentity is present whenever secondaryIdentities is non-empty.
+    owners:
+      type: object
+      nullable: true
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: Owners are optional; when omitted, no owner configuration is assigned.
+      description: The owner configuration associated to the machine identity
+      properties:
+        # BaseReferenceDto fields are inlined instead of using allOf: [$ref] so nullable: true
+        # applies cleanly; strict OpenAPI 3.0 validators (Cloudflare API Shield) reject null when
+        # any allOf subschema declares type: object without nullable: true.
+        primaryIdentity:
+          type: object
+          description: Defines the identity which is selected as the primary owner
+          nullable: true
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Primary owner and its reference fields (type, id, name) are optional; when omitted, no primary owner is assigned.
+            schema-property-names-must-not-be-type: Property name "type" matches BaseReferenceDto wire contract (IDENTITY). Renaming it would break existing API consumers.
+          properties:
+            type:
+              $ref: ../../shared/schemas/dtotype.yaml
+              description: DTO type
+            id:
+              type: string
+              x-sailpoint-lint-ignore:
+                schema-optional-properties-must-have-default: No default id; each owner reference carries a specific identity ID.
+              description: ID of the object to which this reference applies
+              example: 2c91808568c529c60168cca6f90c1313
+            name:
+              type: string
+              x-sailpoint-lint-ignore:
+                schema-optional-properties-must-have-default: No default name; display name is resolved from the referenced identity.
+              description: Human-readable display name of the object to which this reference applies
+              example: William Wilson
+        secondaryIdentities:
+          type: array
+          nullable: true
+          x-sailpoint-lint-ignore:
+            schema-arrays-must-not-be-nullable: The service returns null for secondaryIdentities when no secondary owners are set and accepts null on write.
+            schema-optional-properties-must-have-default: Secondary owners are optional; when omitted, no secondary owners are assigned.
+          items:
+            $ref: ../../shared/schemas/basereferencedto.yaml
+          description: Defines the identities which are selected as secondary owners
+    sourceId:
+      type: string
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: No default sourceId; when omitted, the machine identity is not linked to a source.
+      description: The source id associated to the machine identity
+      example: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
+    uuid:
+      type: string
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: No default uuid; when omitted, the field is left unset.
+      description: The UUID associated to the machine identity directly aggregated from a source
+      example: f5dd23fe-3414-42b7-bb1c-869400ad7a10

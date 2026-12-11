@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Bassem Mohamed on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/Bassem_Mohamed</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Access Profiles Composition Certification Campaigns by Owner</title>
+      <link>https://developer.sailpoint.com/blog/access-profiles-composition-certification-campaigns-by-owner</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/access-profiles-composition-certification-campaigns-by-owner</guid>
+      <pubDate>Fri, 04 Jul 2025 14:58:51 GMT</pubDate>
+      <dc:creator>Bassem Mohamed</dc:creator>
+      <description>Access Profiles are predefined sets of permissions or entitlements that can be assigned to users. These profiles streamline the assignment of access rights by grouping together the necessary…</description>
+      <category>workflows</category>
+      <category>certifications</category>
+      <category>access-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>machine-identity-security</category>
+    </item>
+    <item>
+      <title>Using ISC ConfigHub to Promote Objects Between Tenants</title>
+      <link>https://developer.sailpoint.com/blog/using-isc-confighub-to-promote-objects-between-tenants</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-isc-confighub-to-promote-objects-between-tenants</guid>
+      <pubDate>Tue, 06 May 2025 13:17:43 GMT</pubDate>
+      <dc:creator>Bassem Mohamed</dc:creator>
+      <description>The SailPoint Identity Security Cloud (ISC) Configuration Hub (ConfigHub) simplifies the management of configuration objects within your SailPoint ISC tenant through backup and deployment operations.…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>configuration-hub</category>
+    </item>
+    <item>
+      <title>Native Change Detection Using Workflows</title>
+      <link>https://developer.sailpoint.com/blog/native-change-detection-using-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/native-change-detection-using-workflows</guid>
+      <pubDate>Fri, 27 Oct 2023 17:57:23 GMT</pubDate>
+      <dc:creator>Bassem Mohamed</dc:creator>
+      <description>Read this blog to learn how to implement the Native Change Detection Workflows solution. This solution provides a way to automate out-of-band access that has been granted or revoked.</description>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

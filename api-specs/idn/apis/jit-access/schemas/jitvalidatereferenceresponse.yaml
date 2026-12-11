@@ -1,0 +1,17 @@
+type: object
+title: JIT Ticket Validate Reference Response
+description: |
+  Validation outcome. Invalid input is still HTTP 200 with valid false. message is null when the
+  reference is accepted.
+required:
+  - valid
+properties:
+  valid:
+    type: boolean
+    description: True when the parameter or reference can be used.
+    example: true
+  message:
+    type: string
+    nullable: true
+    description: Reason the reference was rejected. Null when valid is true.
+    example: SPS reference is already linked to a ticket config for this tenant.

@@ -1,0 +1,108 @@
+type : object
+title: Access Request Item
+properties:
+  type:
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: >-
+        Existing public API contract uses type for the requested item kind (ACCESS_PROFILE, ROLE, ENTITLEMENT). Renaming it would be a breaking change (Rule 410).
+    type: string
+    # Can't use $ref to RequestableObjectType here because it's non-optional on access requests
+    enum: [ACCESS_PROFILE, ROLE, ENTITLEMENT]
+    description: The type of the item being requested.
+    example: ACCESS_PROFILE
+  id:
+    type: string
+    description: ID of Role, Access Profile or Entitlement being requested.
+    example: 2c9180835d2e5168015d32f890ca1581
+  comment:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Teams integration sends comment as null when the requester leaves it blank. A default would make generated SDKs send a comment on every request (Rule 316).
+    type: string
+    nullable: true
+    description: |
+      Comment provided by requester.
+      * Comment is required when the request is of type Revoke Access.
+    example: Requesting access profile for John Doe
+  clientMetadata:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. Adding a default would change generated SDK request payloads (Rule 316).
+    type: object
+    nullable: true
+    additionalProperties:
+      type: string
+      example: test-app
+    example:
+      requestedAppName: test-app
+      requestedAppId: 2c91808f7892918f0178b78da4a305a1
+    description: >-
+      Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on
+      associated APIs such as /account-activities and /access-request-status.
+  startDate:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. Adding a default would change generated SDK request payloads (Rule 316).
+    type: string
+    nullable: true
+    description: |
+      The date and time the role or access profile or entitlement is/will be provisioned to the specified identity. Also known as the sunrise date.
+      * Specify a date-time in the future.
+      * This date-time can be used to indicate date-time when access item will be provisioned on the identity account. A GRANT_ACCESS request can use startDate to specify when to schedule provisioning of access item for an identity/account & a MODIFY_ACCESS request can use startDate to change the provisioning date-time of already assigned access item. But REVOKE_ACCESS request can not have startDate field. You can change the sunrise date in requests for yourself or others you are authorized to request for.
+      * If the startDate is in the past, then the provisioning will be processed as soon as possible, but no guarantees can be made about when the provisioning will occur. If the startDate is in the future, then the provisioning will be scheduled to occur on that date and time. If no startDate is provided, then the provisioning will be processed as soon as possible.
+    format: 'date-time'
+    example: '2020-06-12T21:22:23.000Z'
+  removeDate:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. Adding a default would change generated SDK request payloads (Rule 316).
+    type: string
+    nullable: true
+    description: |
+      The date and time the role or access profile or entitlement is no longer assigned to the specified identity. Also known as the expiration date.
+      * Specify a date-time in the future.
+      * The current SLA for the deprovisioning is 24 hours.
+      * This date-time can be used to change the duration of an existing access item assignment for the specified identity. A GRANT_ACCESS request can extend duration or even remove an expiration date, and either a  GRANT_ACCESS or REVOKE_ACCESS request can reduce duration or add an expiration date where one has not previously been present. You can change the expiration date in requests for yourself or others you are authorized to request for.
+      * Omitting `removeDate` and sending `null` have the same effect:
+        * GRANT_ACCESS and MODIFY_ACCESS: if the identity already has the access with an expiration date, the expiration date is removed. If the access has no expiration date and nothing else changes, the request is canceled as a duplicate.
+        * GRANT_ACCESS: if the item requires an end date, the expiration date is set from the item's maximum access duration, or from the fallback access duration in the access request configuration. If neither is configured, the item fails.
+        * MODIFY_ACCESS for machine identities: each item must set `startDate` or `removeDate`; otherwise the request fails with a 400 error.
+        * REVOKE_ACCESS: the access is removed immediately instead of on a scheduled date.
+    format: 'date-time'
+    example: '2020-07-11T21:23:15.000Z'
+  assignmentId:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. Adding a default would change generated SDK request payloads (Rule 316).
+    type: string
+    nullable: true
+    description: |
+      The assignmentId for a specific role assignment on the identity. This id is used to revoke that specific roleAssignment on that identity.
+      * For use with REVOKE_ACCESS requests for roles for identities with multiple accounts on a single source.
+    example: 'ee48a191c00d49bf9264eb0a4fc3a9fc'
+  nativeIdentity:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. Adding a default would change generated SDK request payloads (Rule 316).
+    type: string
+    nullable: true
+    description: |
+      The unique identifier for an account on the identity, designated as the account ID attribute in the source's account schema. This is used to revoke a specific attributeAssignment on the identity.
+      * For use with REVOKE_ACCESS requests for entitlements for identities with multiple accounts on a single source.
+    example: 'CN=User db3377de14bf,OU=YOURCONTAINER, DC=YOURDOMAIN'
+  isSODViolated:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Teams integration sends this flag on access-request items. A default would make generated SDKs send it on every request (Rule 316).
+      schema-optional-boolean-properties-must-have-default: >-
+        Teams integration sends this flag on access-request items. A default would make generated SDKs send it on every request (Rule 310).
+      schema-boolean-names-should-not-use-qualifying-verbs: >-
+        isSODViolated is the field name the Teams integration already sends. Renaming it would not match that client (Rule 311).
+      schema-boolean-names-should-be-positive: >-
+        isSODViolated is the field name the Teams integration already sends. Renaming it would not match that client (Rule 312).
+    type: boolean
+    description: >-
+      True when the Microsoft Teams integration has already evaluated this item for separation-of-duties violations.
+      Identity Security Cloud ignores the field. It is accepted so Cloudflare API Shield does not reject the Teams request body.
+    example: false
+required : ["id", "type"]

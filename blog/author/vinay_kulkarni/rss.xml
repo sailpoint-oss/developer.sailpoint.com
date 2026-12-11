@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Vinay Kulkarni on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/vinay_kulkarni</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Account Provisioning using ISC Forms &amp; Workflow</title>
+      <link>https://developer.sailpoint.com/blog/account-provisioning-using-isc-forms-workflow</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/account-provisioning-using-isc-forms-workflow</guid>
+      <pubDate>Tue, 28 May 2024 13:22:35 GMT</pubDate>
+      <dc:creator>Vinay Kulkarni</dc:creator>
+      <description>This article demonstrates how Identity Security Cloud (ISC) Forms and Workflows can be used to enable the provisioning of user accounts from inputs in a form.</description>
+      <category>provisioning</category>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

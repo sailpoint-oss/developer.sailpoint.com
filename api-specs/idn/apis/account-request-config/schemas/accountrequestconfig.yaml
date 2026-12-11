@@ -1,0 +1,23 @@
+type: object
+title: Account Request Config
+description: Who may submit a standalone human account request.
+properties:
+  allowRequestForSelf:
+    type: boolean
+    default: false
+    description: When true, a user can request a new human account for themselves.
+    example: false
+  requestOnBehalfOfConfig:
+    type: object
+    description: Who may request a human account for someone else. Independent of allowRequestForSelf.
+    properties:
+      allowRequestOnBehalfOfAnyoneByAnyone:
+        type: boolean
+        default: false
+        description: When true, any user can request a human account for any other user.
+        example: false
+      allowRequestOnBehalfOfEmployeeByManager:
+        type: boolean
+        default: false
+        description: When true, a manager can request a human account for a direct report.
+        example: false

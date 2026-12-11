@@ -1,0 +1,25 @@
+type: object
+title: JIT Ticket Connection Test Response
+description: |
+  Result of probing the ServiceNow instance stored on a ticket configuration. HTTP 200 means the
+  probe succeeded. HTTP 502 means the probe failed and still returns this body.
+required:
+  - success
+properties:
+  success:
+    type: boolean
+    description: True when the connection to the configured ServiceNow instance succeeded.
+    example: true
+  statusCode:
+    type: integer
+    format: int32
+    nullable: true
+    description: |
+      HTTP status returned by ServiceNow or by the OAuth token endpoint. Null when no HTTP response
+      was received, such as a timeout or a missing credential reference.
+    example: 200
+  errorMessage:
+    type: string
+    nullable: true
+    description: Failure detail. Null when success is true.
+    example: User Not Authenticated

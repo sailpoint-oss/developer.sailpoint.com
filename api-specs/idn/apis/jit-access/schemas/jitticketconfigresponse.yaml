@@ -1,0 +1,84 @@
+type: object
+title: JIT Ticket Config
+description: One ServiceNow ticket-lookup configuration row.
+required:
+  - id
+  - type
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Ticket configuration id.
+    example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+  type:
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: The stored field name is type. The tenant-settings UI reads it.
+    type: string
+    description: Record type stored on the ticket config. New rows use TICKET.
+    example: TICKET
+  authenticationType:
+    type: string
+    nullable: true
+    description: ServiceNow authentication type. Create and update accept BASIC or OAUTH.
+    example: OAUTH
+  name:
+    type: string
+    nullable: true
+    maxLength: 128
+    description: Display name of the ticket integration.
+    example: ServiceNow
+  integrationType:
+    type: string
+    nullable: true
+    description: Integration kind. Create and update accept SERVICE_NOW_TICKET_LOOKUP.
+    example: SERVICE_NOW_TICKET_LOOKUP
+  ticketType:
+    type: string
+    nullable: true
+    description: ServiceNow ticket type key, such as incident. One row per ticket type is kept for the tenant.
+    example: incident
+  connectionType:
+    type: string
+    nullable: true
+    description: Where the ServiceNow connection runs. Create and update accept SAAS or ON_PREM.
+    example: SAAS
+  serviceNowUrl:
+    type: string
+    format: uri
+    nullable: true
+    description: Absolute http or https ServiceNow instance URL, including a host.
+    example: https://acme.service-now.com
+  spsParameterId:
+    type: string
+    nullable: true
+    description: Parameter Storage parameter id that holds the ServiceNow credentials.
+    example: param-1
+  spsParameterType:
+    type: string
+    nullable: true
+    description: Parameter Storage parameter type supplied at create. Patch cannot change this field.
+    example: BASIC
+  spsReferenceId:
+    type: string
+    nullable: true
+    description: Parameter Storage reference id created for this ticket config. Not accepted on create.
+    example: 3f2a9c1e-7b44-4d11-9a0e-6c5d8e7f1234
+  enabled:
+    type: boolean
+    default: true
+    description: |
+      Integration toggle. Explicit false disables remote ticket lookup. True leaves the integration
+      active. A stored row with no value is returned as true.
+    example: true
+  createdAt:
+    type: string
+    format: date-time
+    nullable: true
+    description: Time the row was created (ISO-8601).
+    example: '2026-01-15T18:30:00Z'
+  updatedAt:
+    type: string
+    format: date-time
+    nullable: true
+    description: Time the row was last updated (ISO-8601).
+    example: '2026-01-15T18:30:00Z'

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Yannick Beot on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/yannick_beot</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Harnessing the Power of Pipelines and the PowerShell SDK</title>
+      <link>https://developer.sailpoint.com/blog/harnessing-the-power-of-pipelines-and-the-powershell-sdk</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/harnessing-the-power-of-pipelines-and-the-powershell-sdk</guid>
+      <pubDate>Thu, 06 Mar 2025 15:33:25 GMT</pubDate>
+      <dc:creator>Yannick Beot</dc:creator>
+      <description>PowerShell is a powerful language that can be executed on any OS nowadays, Windows of course, but also Linux and MacOS.</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>powershell-sdk</category>
+    </item>
+  </channel>
+</rss>

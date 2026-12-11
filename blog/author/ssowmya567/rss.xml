@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Sangeetham Sowmya on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/ssowmya567</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Restricting Access Profile Visibility to Multiple Departments Using Transforms and Segments in SailPoint ISC</title>
+      <link>https://developer.sailpoint.com/blog/restricting-access-profile-visibility-to-multiple-departments-using-transforms-and-segments-in-sailpoint-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/restricting-access-profile-visibility-to-multiple-departments-using-transforms-and-segments-in-sailpoint-isc</guid>
+      <pubDate>Tue, 23 Jun 2026 23:58:52 GMT</pubDate>
+      <dc:creator>Sangeetham Sowmya</dc:creator>
+      <description>In many organizations, Access Profiles should not be visible to all users in the Request Center.</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Automating Bulk Access Profile Creation in SailPoint Identity Security Cloud using the VS Code ISC Extension</title>
+      <link>https://developer.sailpoint.com/blog/automating-bulk-access-profile-creation-in-sailpoint-identity-security-cloud-using-the-vs-code-isc-extension</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/automating-bulk-access-profile-creation-in-sailpoint-identity-security-cloud-using-the-vs-code-isc-extension</guid>
+      <pubDate>Fri, 17 Oct 2025 13:19:20 GMT</pubDate>
+      <dc:creator>Sangeetham Sowmya</dc:creator>
+      <description>Manually creating Access Profiles in large SailPoint Identity Security Cloud (ISC) environments can be time-consuming and prone to errors. When managing dozens or even hundreds of applications, adding…</description>
+      <category>access-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

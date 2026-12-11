@@ -1,0 +1,174 @@
+get:
+  operationId: getJitTicketActivationConfigByIdV1
+  tags:
+  - JIT Access
+  summary: Get a JIT ticket configuration
+  description: |
+    Returns one ticket configuration by id.
+
+    **configId** must be a UUID. Requires **idn:jit-config:read**.  
+    A missing row returns **404** with an empty body.
+
+    **User level:** ORG_ADMIN.
+  security:
+  - userAuth:
+    - idn:jit-config:read
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - in: path
+    name: configId
+    required: true
+    x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+    schema:
+      type: string
+      format: uuid
+    description: Ticket configuration id.
+    example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  responses:
+    '200':
+      description: The ticket configuration, wrapped with type ticket. config has one element.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitactivationconfigticketitem.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+patch:
+  operationId: patchJitTicketActivationConfigV1
+  tags:
+  - JIT Access
+  summary: Update a JIT ticket configuration
+  description: |
+    Updates one ticket configuration by applying one or more **replace** operations.
+
+    **configId** must be a UUID. A missing row returns **404** with an empty body.
+    The response is the updated row.
+
+    Requires **idn:jit-config:update**. 
+
+    **User level:** ORG_ADMIN.
+  security:
+  - userAuth:
+    - idn:jit-config:update
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - in: path
+    name: configId
+    required: true
+    x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+    schema:
+      type: string
+      format: uuid
+    description: Ticket configuration id.
+    example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: array
+          minItems: 1
+          items:
+            $ref: ../schemas/jitactivationconfigresourcepatchoperation.yaml
+  responses:
+    '200':
+      description: The updated ticket configuration, wrapped with type ticket. config has one element.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitactivationconfigticketitem.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+delete:
+  operationId: deleteJitTicketActivationConfigV1
+  tags:
+  - JIT Access
+  summary: Delete a JIT ticket configuration
+  description: |
+    Deletes one ticket configuration.
+
+    **configId** must be a UUID. A missing row returns **404** with an empty body. A successful
+    delete returns **204** with an empty body.
+
+    Deleting a ticket configuration also deletes its Parameter Storage reference when one is stored.
+    A failure from Parameter Storage returns **500** and leaves the ticket row in place.
+
+    Requires **idn:jit-config:update**. There is no separate delete scope.
+
+    **User level:** ORG_ADMIN.
+  security:
+  - userAuth:
+    - idn:jit-config:update
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - in: path
+    name: configId
+    required: true
+    x-sailpoint-resource-operation-id: getJitTicketActivationConfigV1
+    schema:
+      type: string
+      format: uuid
+    description: Ticket configuration id.
+    example: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  responses:
+    '204':
+      $ref: ../../shared/responses/204.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml

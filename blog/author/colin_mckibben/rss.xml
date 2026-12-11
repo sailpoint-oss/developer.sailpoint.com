@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Colin McKibben on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/colin_mckibben</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>How to Retry Workflows in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/how-to-retry-workflows-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/how-to-retry-workflows-in-identity-security-cloud</guid>
+      <pubDate>Tue, 03 Sep 2024 14:25:18 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>Identity Security Cloud provides a service called Workflows, which allows you to execute custom functionality in response to events that occur in your system. As with any automation, you may encounter…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Temporary Admin Access in Identity Security Cloud using Roles, Forms, and Workflows</title>
+      <link>https://developer.sailpoint.com/blog/temporary-admin-access-in-identity-security-cloud-using-roles-forms-and-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/temporary-admin-access-in-identity-security-cloud-using-roles-forms-and-workflows</guid>
+      <pubDate>Tue, 05 Mar 2024 20:16:25 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>If you ever find yourself needing to temporarily grant elevated admin privileges in Identity Security Cloud (ISC), you may wonder how you can automate the process of granting and revoking these…</description>
+      <category>workflows</category>
+      <category>roles</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>authorization</category>
+    </item>
+    <item>
+      <title>Reassign Object Owners Using IdentityNow Workflows</title>
+      <link>https://developer.sailpoint.com/blog/reassign-object-owners-using-identitynow-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/reassign-object-owners-using-identitynow-workflows</guid>
+      <pubDate>Fri, 08 Dec 2023 15:15:33 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>Object ownership in IdentityNow refers to identities that own sources, roles, access profiles, workflows, and more. Object ownership is an important concept in IdentityNow as it identifies the person…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Recursive Workflows in IdentityNow</title>
+      <link>https://developer.sailpoint.com/blog/recursive-workflows-in-identitynow</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/recursive-workflows-in-identitynow</guid>
+      <pubDate>Mon, 21 Aug 2023 07:00:44 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>IdentityNow Workflows provides a loop operator that allows a workflow to process many items in a list of data in a quick and efficient manner. While the loop operator is a built-in component of…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Implementing A Request Response Type Trigger in Workflows</title>
+      <link>https://developer.sailpoint.com/blog/implementing-a-request-response-type-trigger-in-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-a-request-response-type-trigger-in-workflows</guid>
+      <pubDate>Thu, 13 Apr 2023 16:32:25 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>At the time of this writing, SailPoint Workflows does not have native support for our request response type triggers, such as the Access Request Submitted trigger. However, there is a way to implement…</description>
+      <category>workflows</category>
+      <category>event-triggers</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

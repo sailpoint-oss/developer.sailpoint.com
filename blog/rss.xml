@@ -1,0 +1,978 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com/blog</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Extending ISC: Building a Custom Campaign Email Reminder System</title>
+      <link>https://developer.sailpoint.com/blog/extending-isc-building-a-custom-campaign-email-reminder-system</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/extending-isc-building-a-custom-campaign-email-reminder-system</guid>
+      <pubDate>Fri, 02 Oct 2026 21:53:50 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>Because there is no native workflow action to trigger ad-hoc campaign reminders, this solution manages email generation and dispatch using PowerShell executed via PTA/PAG.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>certifications</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Taking Control of Aggregation Schedules with Workflows and PAG</title>
+      <link>https://developer.sailpoint.com/blog/taking-control-of-aggregation-schedules-with-workflows-and-pag</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/taking-control-of-aggregation-schedules-with-workflows-and-pag</guid>
+      <pubDate>Tue, 29 Sep 2026 20:55:16 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>A common question when designing workflow automations in SailPoint is whether to rely strictly on native workflow actions or extend capabilities using the Privileged Action Gateway (PAG):</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>aggregation</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Using Generic SDIM for Optimistic Provisioning on Flat File Sources</title>
+      <link>https://developer.sailpoint.com/blog/using-generic-sdim-for-optimistic-provisioning-on-flat-file-sources</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-generic-sdim-for-optimistic-provisioning-on-flat-file-sources</guid>
+      <pubDate>Thu, 24 Sep 2026 04:56:11 GMT</pubDate>
+      <dc:creator>moises roth</dc:creator>
+      <description>In some scenarios, a Flat File Source is used only to maintain logical account and entitlement information inside SailPoint ISC.</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>flat-file-connector</category>
+    </item>
+    <item>
+      <title>Mastering Timezone &amp; Daylight Savings Management in ISC Transforms</title>
+      <link>https://developer.sailpoint.com/blog/mastering-timezone-daylight-savings-management-in-isc-transforms</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/mastering-timezone-daylight-savings-management-in-isc-transforms</guid>
+      <pubDate>Wed, 09 Sep 2026 20:40:50 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>Note: This post focuses specifically on Eastern Time (EST/EDT) to illustrate the concept, rather than general timezone management. If your tenant supports global users across multiple timezones, you…</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>transforms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Delegating Role Management in ISC Using Interactive Forms and Workflows</title>
+      <link>https://developer.sailpoint.com/blog/delegating-role-management-in-isc-using-interactive-forms-and-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/delegating-role-management-in-isc-using-interactive-forms-and-workflows</guid>
+      <pubDate>Tue, 25 Aug 2026 17:46:13 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>The user experience is split into two distinct forms to ensure clarity and provide dynamic context.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>entitlements</category>
+      <category>roles</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Targeted Role Refreshes: Building a Paginated Workflow Solution in ISC</title>
+      <link>https://developer.sailpoint.com/blog/targeted-role-refreshes-building-a-paginated-workflow-solution-in-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/targeted-role-refreshes-building-a-paginated-workflow-solution-in-isc</guid>
+      <pubDate>Mon, 24 Aug 2026 20:28:29 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>Before implementing, it is important to understand the boundaries of this solution.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>CCG Not Installed After Virtual Appliance Pairing: Deployment Behavior and Resolution</title>
+      <link>https://developer.sailpoint.com/blog/ccg-not-installed-after-virtual-appliance-pairing-deployment-behavior-and-resolution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/ccg-not-installed-after-virtual-appliance-pairing-deployment-behavior-and-resolution</guid>
+      <pubDate>Thu, 20 Aug 2026 23:18:04 GMT</pubDate>
+      <dc:creator>SIDDHARTHA GOUD PALUSA</dc:creator>
+      <description>The Cloud Connector Gateway (CCG) is the component responsible for processing source communication requests routed through the SailPoint Virtual Appliance (VA). If CCG is unavailable, source…</description>
+      <category>virtual-appliance</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Integrating BeyondTrust Password Safe as a Credential Provider in SailPoint Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/integrating-beyondtrust-password-safe-as-a-credential-provider-in-sailpoint-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/integrating-beyondtrust-password-safe-as-a-credential-provider-in-sailpoint-identity-security-cloud</guid>
+      <pubDate>Tue, 18 Aug 2026 20:36:18 GMT</pubDate>
+      <dc:creator>Mark Potter</dc:creator>
+      <description>This article outlines how to integrate BeyondTrust Password Safe as a Credential Provider in SailPoint Identity Security Cloud (ISC) to support secure credential usage within source configurations and…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Building Email Notifications for Work Items in SailPoint Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/building-email-notifications-for-work-items-in-sailpoint-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/building-email-notifications-for-work-items-in-sailpoint-identity-security-cloud</guid>
+      <pubDate>Wed, 12 Aug 2026 01:57:41 GMT</pubDate>
+      <dc:creator>Pratyush Mishra</dc:creator>
+      <description>If you run a role composition campaign in ISC and let a reviewer revoke something, a remediation work item lands in someone’s Task Manager at sign-off. Now ask that person when they found out about…</description>
+      <category>apis</category>
+      <category>work-items</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Bypassing Access Item Index Delays in SailPoint Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/bypassing-access-item-index-delays-in-sailpoint-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/bypassing-access-item-index-delays-in-sailpoint-identity-security-cloud</guid>
+      <pubDate>Wed, 05 Aug 2026 02:37:57 GMT</pubDate>
+      <dc:creator>Pratyush Mishra</dc:creator>
+      <description>If you’ve just created a requestable role in ISC and tried to test it immediately, you’ve probably noticed something annoying. It doesn’t show up in the Request Center.</description>
+      <category>apis</category>
+      <category>access-requests</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Building Custom Paginated Reports Natively in ISC Workflows</title>
+      <link>https://developer.sailpoint.com/blog/building-custom-paginated-reports-natively-in-isc-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/building-custom-paginated-reports-natively-in-isc-workflows</guid>
+      <pubDate>Sat, 01 Aug 2026 03:11:21 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>The process begins for the end user via an interactive form. Administrators can dynamically select the specific sources they want to audit, or quickly toggle an “All Sources” option.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>entitlements</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Implementing Dynamic Retry Workflows in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/implementing-dynamic-retry-workflows-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-dynamic-retry-workflows-in-identity-security-cloud</guid>
+      <pubDate>Fri, 24 Jul 2026 22:26:00 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>When calling these retry workflows, you must pass the exact expected JSON format. If you do not have the correct structure and naming, the workflow will fail to parameterize into the correct API or…</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Tackling Nested AD Group Certifications in SailPoint ISC Using Role Composition</title>
+      <link>https://developer.sailpoint.com/blog/tackling-nested-ad-group-certifications-in-sailpoint-isc-using-role-composition</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/tackling-nested-ad-group-certifications-in-sailpoint-isc-using-role-composition</guid>
+      <pubDate>Wed, 22 Jul 2026 00:55:17 GMT</pubDate>
+      <dc:creator>Sunny Ajmera</dc:creator>
+      <description>Reviewing nested Active Directory groups and their memberships is one of the most common and challenging problems organizations face during access certifications. Despite the industry’s steady move…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Designing Beyond Default: The Ultimate Guide to SailPoint Form UI Customization</title>
+      <link>https://developer.sailpoint.com/blog/designing-beyond-default-the-ultimate-guide-to-sailpoint-form-ui-customization</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/designing-beyond-default-the-ultimate-guide-to-sailpoint-form-ui-customization</guid>
+      <pubDate>Wed, 15 Jul 2026 01:58:43 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>As IAM professionals, we spend weeks designing robust joiner mover leaver processes, automated workflows, and complex approvals. When it’s time to roll them out to the business, we deploy them using…</description>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Inactive Account Day Threshold Handling Using Transforms</title>
+      <link>https://developer.sailpoint.com/blog/inactive-account-day-threshold-handling-using-transforms</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/inactive-account-day-threshold-handling-using-transforms</guid>
+      <pubDate>Sat, 11 Jul 2026 02:39:00 GMT</pubDate>
+      <dc:creator>Julian Sosa</dc:creator>
+      <description>A common request from our clients is to monitor some last-login attribute — the field that records the date and time a user last signed in, such as lastSignInDateTime on an Entra ID account or…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Self-Service Certification Escalation: A Custom Workflows &amp; Interactive Forms Solution</title>
+      <link>https://developer.sailpoint.com/blog/self-service-certification-escalation-a-custom-workflows-interactive-forms-solution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/self-service-certification-escalation-a-custom-workflows-interactive-forms-solution</guid>
+      <pubDate>Tue, 07 Jul 2026 23:24:41 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>By leveraging ISC Interactive Forms, we can build a clean, guided experience.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>certifications</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Automating First-Day Access and Password-less Registration with SailPoint ISC and Microsoft TAP</title>
+      <link>https://developer.sailpoint.com/blog/automating-first-day-access-and-password-less-registration-with-sailpoint-isc-and-microsoft-tap</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/automating-first-day-access-and-password-less-registration-with-sailpoint-isc-and-microsoft-tap</guid>
+      <pubDate>Tue, 07 Jul 2026 03:58:16 GMT</pubDate>
+      <dc:creator>Sahil Mukhija</dc:creator>
+      <description>A practical implementation guide for automating Microsoft Temporary Access Pass generation using SailPoint ISC Workflows and Microsoft Graph APIs.</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Building a Custom Identity Timeline Report in ISC: Form, Workflow, and PTA Solution</title>
+      <link>https://developer.sailpoint.com/blog/building-a-custom-identity-timeline-report-in-isc-form-workflow-and-pta-solution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/building-a-custom-identity-timeline-report-in-isc-form-workflow-and-pta-solution</guid>
+      <pubDate>Tue, 30 Jun 2026 22:34:14 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>We use an interactive form in ISC to capture administrator inputs.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Restricting Access Profile Visibility to Multiple Departments Using Transforms and Segments in SailPoint ISC</title>
+      <link>https://developer.sailpoint.com/blog/restricting-access-profile-visibility-to-multiple-departments-using-transforms-and-segments-in-sailpoint-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/restricting-access-profile-visibility-to-multiple-departments-using-transforms-and-segments-in-sailpoint-isc</guid>
+      <pubDate>Tue, 23 Jun 2026 23:58:52 GMT</pubDate>
+      <dc:creator>Sangeetham Sowmya</dc:creator>
+      <description>In many organizations, Access Profiles should not be visible to all users in the Request Center.</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Implementing Recursive Governance: How to Govern SailPoint ISC PATs Using a Web Services Connector</title>
+      <link>https://developer.sailpoint.com/blog/implementing-recursive-governance-how-to-govern-sailpoint-isc-pats-using-a-web-services-connector</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-recursive-governance-how-to-govern-sailpoint-isc-pats-using-a-web-services-connector</guid>
+      <pubDate>Sat, 13 Jun 2026 02:46:26 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>The After Account Aggregation rule is what allows us to save back an account object for a user even though we receive multiple entries of PATs in the GET /v2025/personal-access-tokens call. The rule…</description>
+      <category>apis</category>
+      <category>webservice-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Delaying Birthright Role Assignment to Prevent Duplicate AD Accounts</title>
+      <link>https://developer.sailpoint.com/blog/delaying-birthright-role-assignment-to-prevent-duplicate-ad-accounts</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/delaying-birthright-role-assignment-to-prevent-duplicate-ad-accounts</guid>
+      <pubDate>Tue, 09 Jun 2026 03:35:23 GMT</pubDate>
+      <dc:creator>moises roth</dc:creator>
+      <description>In some SailPoint ISC environments, a user may already have an existing Active Directory account before the identity is created in ISC.</description>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Bringing IIQ Maintenance Mode to ISC: Custom Workflow &amp; Forms Solution</title>
+      <link>https://developer.sailpoint.com/blog/bringing-iiq-maintenance-mode-to-isc-custom-workflow-forms-solution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/bringing-iiq-maintenance-mode-to-isc-custom-workflow-forms-solution</guid>
+      <pubDate>Fri, 29 May 2026 02:18:19 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description></description>
+      <category>provisioning</category>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Cloud Attribute Generator Rule - Flow Diagram</title>
+      <link>https://developer.sailpoint.com/blog/cloud-attribute-generator-rule-flow-diagram</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/cloud-attribute-generator-rule-flow-diagram</guid>
+      <pubDate>Wed, 20 May 2026 22:54:25 GMT</pubDate>
+      <dc:creator>Fred Patterson</dc:creator>
+      <description>When provisioning new accounts in SailPoint Identity Security Cloud (ISC), the platform does not query the target system in real time to determine whether a generated value—such as a sAMAccountName,…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Creating an Account Without Granting Real Access Using a Non-Persistent Entitlement</title>
+      <link>https://developer.sailpoint.com/blog/creating-an-account-without-granting-real-access-using-a-non-persistent-entitlement</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/creating-an-account-without-granting-real-access-using-a-non-persistent-entitlement</guid>
+      <pubDate>Fri, 24 Apr 2026 04:11:10 GMT</pubDate>
+      <dc:creator>moises roth</dc:creator>
+      <description>In some scenarios, the requirement is to create the account only, without granting any real access in the target system. We don’t want to add a real dummy group on the target system.</description>
+      <category>webservice-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Source Maintenance Mode — An out-of-the-box operational capability ISC still needs and how to build a safe version today</title>
+      <link>https://developer.sailpoint.com/blog/source-maintenance-mode-an-out-of-the-box-operational-capability-isc-still-needs-and-how-to-build-a-safe-version-today</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/source-maintenance-mode-an-out-of-the-box-operational-capability-isc-still-needs-and-how-to-build-a-safe-version-today</guid>
+      <pubDate>Thu, 08 Jan 2026 00:01:48 GMT</pubDate>
+      <dc:creator>Amr Hamad</dc:creator>
+      <description>Right now, the closest answers are workarounds (terminate a running aggregation, disable automated roles / LCS processing, intentionally break create-account policies, remove creds, etc.) — and even…</description>
+
+    </item>
+    <item>
+      <title>Provisioning of users in two different databases using a single JDBC connector application in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/provisioning-of-users-in-two-different-databases-using-a-single-jdbc-connector-application-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/provisioning-of-users-in-two-different-databases-using-a-single-jdbc-connector-application-in-iiq</guid>
+      <pubDate>Fri, 19 Dec 2025 11:18:35 GMT</pubDate>
+      <dc:creator>Bhanu Prakash Kuruva</dc:creator>
+      <description>This guide is for implementing a custom solution for one of the use cases, like provisioning of accounts from a single JDBC application to more than one database at a time. This solution has some…</description>
+
+    </item>
+    <item>
+      <title>Automating Bulk Access Profile Creation in SailPoint Identity Security Cloud using the VS Code ISC Extension</title>
+      <link>https://developer.sailpoint.com/blog/automating-bulk-access-profile-creation-in-sailpoint-identity-security-cloud-using-the-vs-code-isc-extension</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/automating-bulk-access-profile-creation-in-sailpoint-identity-security-cloud-using-the-vs-code-isc-extension</guid>
+      <pubDate>Fri, 17 Oct 2025 13:19:20 GMT</pubDate>
+      <dc:creator>Sangeetham Sowmya</dc:creator>
+      <description>Manually creating Access Profiles in large SailPoint Identity Security Cloud (ISC) environments can be time-consuming and prone to errors. When managing dozens or even hundreds of applications, adding…</description>
+      <category>access-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Access Profiles Composition Certification Campaigns by Owner</title>
+      <link>https://developer.sailpoint.com/blog/access-profiles-composition-certification-campaigns-by-owner</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/access-profiles-composition-certification-campaigns-by-owner</guid>
+      <pubDate>Fri, 04 Jul 2025 14:58:51 GMT</pubDate>
+      <dc:creator>Bassem Mohamed</dc:creator>
+      <description>Access Profiles are predefined sets of permissions or entitlements that can be assigned to users. These profiles streamline the assignment of access rights by grouping together the necessary…</description>
+      <category>workflows</category>
+      <category>certifications</category>
+      <category>access-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>machine-identity-security</category>
+    </item>
+    <item>
+      <title>IdentityIQ workItem reminders and escalation explained</title>
+      <link>https://developer.sailpoint.com/blog/identityiq-workitem-reminders-and-escalation-explained</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identityiq-workitem-reminders-and-escalation-explained</guid>
+      <pubDate>Wed, 25 Jun 2025 16:26:40 GMT</pubDate>
+      <dc:creator>Aleksander Jachowicz</dc:creator>
+      <description>In IdentityIQ, work items can sit idle in a user’s inbox. To prevent these from going stale, IIQ provides mechanisms for reminders and escalations—so your approvals don’t go unnoticed or unresolved.…</description>
+      <category>work-items</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Using Custom SaaS Connectors on IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/using-custom-saas-connectors-on-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-custom-saas-connectors-on-identityiq</guid>
+      <pubDate>Mon, 09 Jun 2025 17:49:02 GMT</pubDate>
+      <dc:creator>Fernando de los Rios Sanchez</dc:creator>
+      <description>Ever since the release of the SaaS Connectivity Framework, I’ve been using it to solve countless use cases that previously had little to no solution—at least not without a dedicated external system.…</description>
+      <category>saas-connector</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Automating SailPoint SaaS Connector Deployments with GitLab CI/CD</title>
+      <link>https://developer.sailpoint.com/blog/automating-sailpoint-saas-connector-deployments-with-gitlab-ci-cd</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/automating-sailpoint-saas-connector-deployments-with-gitlab-ci-cd</guid>
+      <pubDate>Wed, 14 May 2025 12:37:30 GMT</pubDate>
+      <dc:creator>Alex Dunker</dc:creator>
+      <description>Continuous Integration and Continuous Deployment (CI/CD) practices are essential for modern software development, and SailPoint SaaS connector development is no exception. Automating the build, test,…</description>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Using ISC ConfigHub to Promote Objects Between Tenants</title>
+      <link>https://developer.sailpoint.com/blog/using-isc-confighub-to-promote-objects-between-tenants</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-isc-confighub-to-promote-objects-between-tenants</guid>
+      <pubDate>Tue, 06 May 2025 13:17:43 GMT</pubDate>
+      <dc:creator>Bassem Mohamed</dc:creator>
+      <description>The SailPoint Identity Security Cloud (ISC) Configuration Hub (ConfigHub) simplifies the management of configuration objects within your SailPoint ISC tenant through backup and deployment operations.…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>configuration-hub</category>
+    </item>
+    <item>
+      <title>Develop Your IdentityIQ Task Definition Like a Pro!</title>
+      <link>https://developer.sailpoint.com/blog/develop-your-identityiq-task-definition-like-a-pro</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/develop-your-identityiq-task-definition-like-a-pro</guid>
+      <pubDate>Tue, 29 Apr 2025 16:23:52 GMT</pubDate>
+      <dc:creator>Pieter De Loos</dc:creator>
+      <description>I often joke that IdentityIQ is so extensible that you could even use it to control your coffee machine. In reality, we must always consider whether extending the standard functionality of IIQ is a…</description>
+      <category>tasks</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Managing Persistent Entitlement Requests in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/managing-persistent-entitlement-requests-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/managing-persistent-entitlement-requests-in-identity-security-cloud</guid>
+      <pubDate>Mon, 14 Apr 2025 18:31:47 GMT</pubDate>
+      <dc:creator>Dylan Strickland</dc:creator>
+      <description>One of the features of Identity Security Cloud is the persistence of requested entitlement assignment, often referred to as ‘stickiness’.</description>
+      <category>provisioning</category>
+      <category>rules</category>
+      <category>entitlements</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>A Complete Guide to Retrieving Identity Data via the Identity Security Cloud API</title>
+      <link>https://developer.sailpoint.com/blog/a-complete-guide-to-retrieving-identity-data-via-the-identity-security-cloud-api</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/a-complete-guide-to-retrieving-identity-data-via-the-identity-security-cloud-api</guid>
+      <pubDate>Mon, 07 Apr 2025 18:55:40 GMT</pubDate>
+      <dc:creator>Vipinjeet Sandhu</dc:creator>
+      <description>One of the most common needs when working programmatically with the Identity Security Cloud (ISC, formerly IdentityNow) API is to get information about Identities. There are two different ways to get…</description>
+      <category>apis</category>
+      <category>search</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Implementing Granular Authorization for REST API Workflow Executions in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/implementing-granular-authorization-for-rest-api-workflow-executions-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-granular-authorization-for-rest-api-workflow-executions-in-iiq</guid>
+      <pubDate>Mon, 31 Mar 2025 14:39:22 GMT</pubDate>
+      <dc:creator>Moisés Estevão</dc:creator>
+      <description>SailPoint IdentityIQ provides a REST API for executing workflows, but by default, it does not enforce fine-grained authorization controls on who can trigger specific workflows. The only authorization…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Dynamically Populate NERM Attributes with PowerShell</title>
+      <link>https://developer.sailpoint.com/blog/dynamically-populate-nerm-attributes-with-powershell</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/dynamically-populate-nerm-attributes-with-powershell</guid>
+      <pubDate>Thu, 13 Mar 2025 23:22:14 GMT</pubDate>
+      <dc:creator>Mark Potter</dc:creator>
+      <description>Because these are the only three options currently available, any role we would build would apply to everyone in that grouping. We have a wide range of access that we would need to automate without…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>non-employees</category>
+      <category>nerm-blog</category>
+    </item>
+    <item>
+      <title>Harnessing the Power of Pipelines and the PowerShell SDK</title>
+      <link>https://developer.sailpoint.com/blog/harnessing-the-power-of-pipelines-and-the-powershell-sdk</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/harnessing-the-power-of-pipelines-and-the-powershell-sdk</guid>
+      <pubDate>Thu, 06 Mar 2025 15:33:25 GMT</pubDate>
+      <dc:creator>Yannick Beot</dc:creator>
+      <description>PowerShell is a powerful language that can be executed on any OS nowadays, Windows of course, but also Linux and MacOS.</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>powershell-sdk</category>
+    </item>
+    <item>
+      <title>Generating Reports with Identity Security Cloud Data and Pandas</title>
+      <link>https://developer.sailpoint.com/blog/generating-reports-with-identity-security-cloud-data-and-pandas</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/generating-reports-with-identity-security-cloud-data-and-pandas</guid>
+      <pubDate>Tue, 25 Feb 2025 15:09:24 GMT</pubDate>
+      <dc:creator>Mark Potter</dc:creator>
+      <description>In our environment we use SAML as our SSO, so the samAccountName needs to be the same across the systems to allow for users to seamlessly log in. After going live with Identity Security Cloud, our…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>reporting</category>
+    </item>
+    <item>
+      <title>Developing and Testing Identity Attribute Rules in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/developing-and-testing-identity-attribute-rules-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/developing-and-testing-identity-attribute-rules-in-identity-security-cloud</guid>
+      <pubDate>Wed, 19 Feb 2025 20:01:48 GMT</pubDate>
+      <dc:creator>Julian Sosa</dc:creator>
+      <description>When implementing Identity Security Cloud, unique usernames for identities (the uid identity attribute) will ideally be aggregated directly from the authoritative source, and this is what SailPoint…</description>
+      <category>rules</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Graphically Represent Role Membership Criteria in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/graphically-represent-role-membership-criteria-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/graphically-represent-role-membership-criteria-in-identity-security-cloud</guid>
+      <pubDate>Mon, 10 Feb 2025 15:34:36 GMT</pubDate>
+      <dc:creator>David Minnelli</dc:creator>
+      <description>Documenting the modelling of birthright role assignments can take many forms, such as using a spreadsheet or table format in a document, and it typically relies on an individual or team to keep the…</description>
+      <category>apis</category>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Using Python Dash to View Role Configurations in ISC</title>
+      <link>https://developer.sailpoint.com/blog/using-python-dash-to-view-role-configurations-in-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-python-dash-to-view-role-configurations-in-isc</guid>
+      <pubDate>Tue, 04 Feb 2025 15:05:18 GMT</pubDate>
+      <dc:creator>Fred Patterson</dc:creator>
+      <description>A solution was required to display a list of all roles and their configurations in a given Identity Security Cloud tenant in a user-friendly web UI. This blog post will demonstrate how to do that by…</description>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Mandatory Expiration Dates for Access Requests in ISC with Workflows</title>
+      <link>https://developer.sailpoint.com/blog/mandatory-expiration-dates-for-access-requests-in-isc-with-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/mandatory-expiration-dates-for-access-requests-in-isc-with-workflows</guid>
+      <pubDate>Mon, 27 Jan 2025 16:24:29 GMT</pubDate>
+      <dc:creator>Zach Mullins</dc:creator>
+      <description>The ability to set expiration dates for requestable items in Identity Security Cloud has been a feature for a while now. When somebody submits an access request, they can set the expiration date to…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Streamlining Workgroup Management in IIQ: Handling Inactive Users and Ownership Transfer</title>
+      <link>https://developer.sailpoint.com/blog/streamlining-workgroup-management-in-iiq-handling-inactive-users-and-ownership-transfer</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/streamlining-workgroup-management-in-iiq-handling-inactive-users-and-ownership-transfer</guid>
+      <pubDate>Mon, 09 Dec 2024 22:11:34 GMT</pubDate>
+      <dc:creator>Vishmaksh Kaushik</dc:creator>
+      <description>In today’s dynamic business environment, managing user access and permissions is crucial for maintaining security and operational efficiency. One common challenge organizations face is handling…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Reduce Role Sprawl with Dynamic Access Roles in ISC</title>
+      <link>https://developer.sailpoint.com/blog/reduce-role-sprawl-with-dynamic-access-roles-in-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/reduce-role-sprawl-with-dynamic-access-roles-in-isc</guid>
+      <pubDate>Thu, 05 Dec 2024 17:38:55 GMT</pubDate>
+      <dc:creator>Christina Gagnon</dc:creator>
+      <description>Many organizations implement some form of role-based access control for their access model in Identity Security Cloud. Role-based access control (RBAC) has long been an industry standard for managing…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Programmatically Adding a Single Role to the Full Text Index in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/programmatically-adding-a-single-role-to-the-full-text-index-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/programmatically-adding-a-single-role-to-the-full-text-index-in-iiq</guid>
+      <pubDate>Mon, 04 Nov 2024 15:31:25 GMT</pubDate>
+      <dc:creator>Adam Mazurkiewicz - Madej</dc:creator>
+      <description>This guide is for implementing a single role addition to the Role Full Text Index programmatically in IdentityIQ. The Role Full Text Index is a feature that allows you to search for roles in the…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Ensuring Compliance: New Entitlement Alerting in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/ensuring-compliance-new-entitlement-alerting-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/ensuring-compliance-new-entitlement-alerting-in-identity-security-cloud</guid>
+      <pubDate>Tue, 29 Oct 2024 21:12:32 GMT</pubDate>
+      <dc:creator>Prasad Uplenchwar</dc:creator>
+      <description>Maintaining strict adherence to access management protocols is essential in many organizations, especially those in regulated industries or with strict security policies. The administration of user…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Backup, Deploy and Manage Identity Security Cloud Configurations</title>
+      <link>https://developer.sailpoint.com/blog/backup-deploy-and-manage-identity-security-cloud-configurations</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/backup-deploy-and-manage-identity-security-cloud-configurations</guid>
+      <pubDate>Wed, 23 Oct 2024 14:40:35 GMT</pubDate>
+      <dc:creator>Christina Gagnon</dc:creator>
+      <description>How you would recover if that new intern thought he was working in your sandbox tenant and deleted all the roles? Or what if your Active Directory create provisioning policy is obliterated by an…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>configuration-hub</category>
+      <category>cli</category>
+      <category>sp-config</category>
+    </item>
+    <item>
+      <title>Enterprise Reporting for IdentityIQ in Azure</title>
+      <link>https://developer.sailpoint.com/blog/enterprise-reporting-for-identityiq-in-azure</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/enterprise-reporting-for-identityiq-in-azure</guid>
+      <pubDate>Fri, 11 Oct 2024 20:42:33 GMT</pubDate>
+      <dc:creator>Aleksander Jachowicz</dc:creator>
+      <description>IdentityIQ (IIQ) provides a built-in reporting module that is suitable for basic reporting needs. However, for enterprise-scale reporting, it can present several challenges. Below are the key…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Converting Legacy CSV Entitlement Provisioning into ISC Roles</title>
+      <link>https://developer.sailpoint.com/blog/converting-legacy-csv-entitlement-provisioning-into-isc-roles</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/converting-legacy-csv-entitlement-provisioning-into-isc-roles</guid>
+      <pubDate>Fri, 04 Oct 2024 00:26:18 GMT</pubDate>
+      <dc:creator>Mark Potter</dc:creator>
+      <description>Currently in my company environment we have a legacy provisioning process that grants Epic Entitlements based off a CSV feed file generated by Workday. This data is then used to build a value we call…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Introduction to IntelliJ Plugin for IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/introduction-to-intellij-plugin-for-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/introduction-to-intellij-plugin-for-identityiq</guid>
+      <pubDate>Fri, 27 Sep 2024 19:43:26 GMT</pubDate>
+      <dc:creator>Krzysztof Pienkowski</dc:creator>
+      <description>In this post, I’d like to introduce a small side project I’ve recently embarked on. As a experienced Java developer stepping into the world of IdentityIQ (IIQ), I quickly realized that our community…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Generate Email Alert for Requestable Groups Without Owners in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/generate-email-alert-for-requestable-groups-without-owners-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/generate-email-alert-for-requestable-groups-without-owners-in-iiq</guid>
+      <pubDate>Thu, 19 Sep 2024 00:09:47 GMT</pubDate>
+      <dc:creator>Bhanu Prakash Kuruva</dc:creator>
+      <description>Consider that your customer is using IdentityIQ for their IAM solution. The administrators face a challenge of checking the groups from the Active Directory application to see if group owners are…</description>
+      <category>rules</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Correlating Accounts for Re-Hire Use Case</title>
+      <link>https://developer.sailpoint.com/blog/correlating-accounts-for-re-hire-use-case</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/correlating-accounts-for-re-hire-use-case</guid>
+      <pubDate>Thu, 12 Sep 2024 16:45:09 GMT</pubDate>
+      <dc:creator>Justin Haines</dc:creator>
+      <description>One of the most common use-cases that need to be solved for our clients is the Re-Hire use case. In the medical industry, this is especially prevalent due to the changes in the industry as a result of…</description>
+      <category>rules</category>
+      <category>correlation</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Custom Reporting in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/custom-reporting-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/custom-reporting-in-identityiq</guid>
+      <pubDate>Tue, 10 Sep 2024 18:54:59 GMT</pubDate>
+      <dc:creator>Priyam Mandal</dc:creator>
+      <description>SailPoint IdentityIQ (IIQ) is a powerful identity governance platform that helps organizations manage user access, entitlements, and compliance. One of its key features is its robust reporting…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>How to Retry Workflows in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/how-to-retry-workflows-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/how-to-retry-workflows-in-identity-security-cloud</guid>
+      <pubDate>Tue, 03 Sep 2024 14:25:18 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>Identity Security Cloud provides a service called Workflows, which allows you to execute custom functionality in response to events that occur in your system. As with any automation, you may encounter…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Integrate CrowdStrike Endpoint Security Solution with Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/integrate-crowdstrike-endpoint-security-solution-with-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/integrate-crowdstrike-endpoint-security-solution-with-identity-security-cloud</guid>
+      <pubDate>Fri, 30 Aug 2024 15:34:02 GMT</pubDate>
+      <dc:creator>Prasad Uplenchwar</dc:creator>
+      <description>In numerous modern work environments, there’s a prevalent trend of employees carrying out their tasks remotely, often from the comfort of their homes. In such setups, it’s not uncommon for situations…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Better BeanShell Debugging in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/better-beanshell-debugging-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/better-beanshell-debugging-in-identityiq</guid>
+      <pubDate>Thu, 15 Aug 2024 18:02:28 GMT</pubDate>
+      <dc:creator>Aleksander Jachowicz</dc:creator>
+      <description>This blog post is intended for IdentityIQ developers—engineers who are writing BeanShell and Java code to customize IdentityIQ. You should know how to compile and decompile Java and create jar files.…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Migrating from a Legacy IAM Solution to Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/migrating-from-a-legacy-iam-solution-to-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/migrating-from-a-legacy-iam-solution-to-identity-security-cloud</guid>
+      <pubDate>Tue, 30 Jul 2024 14:48:05 GMT</pubDate>
+      <dc:creator>Raghunath Anne</dc:creator>
+      <description>When migrating from one Identity and Access Management (IAM) solution to another, it’s important to provide a seamless experience for end users requesting access. Requiring users to utilize two…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Generic Max Length Validation using Hibernate Metadata</title>
+      <link>https://developer.sailpoint.com/blog/generic-max-length-validation-using-hibernate-metadata</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/generic-max-length-validation-using-hibernate-metadata</guid>
+      <pubDate>Fri, 14 Jun 2024 12:55:23 GMT</pubDate>
+      <dc:creator>Mike Chung</dc:creator>
+      <description>Within IdentityIQ, it is common to validate the length of input values to ensure they do not exceed the defined maximum length in the corresponding database table. This validation applies to standard…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Provisioning Simulator for IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/provisioning-simulator-for-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/provisioning-simulator-for-identityiq</guid>
+      <pubDate>Mon, 10 Jun 2024 17:51:55 GMT</pubDate>
+      <dc:creator>Kamil Jakubiak</dc:creator>
+      <description>In the realm of identity management, ensuring the integrity of provisioning processes during the critical go-live phases of applications or connectors is essential. The ProvisioningSimulator tool is…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Extending the IdentityIQ Object Model</title>
+      <link>https://developer.sailpoint.com/blog/extending-the-identityiq-object-model</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/extending-the-identityiq-object-model</guid>
+      <pubDate>Wed, 29 May 2024 17:42:11 GMT</pubDate>
+      <dc:creator>Kamil Jakubiak</dc:creator>
+      <description>In the context of SailPoint IdentityIQ, Object-Relational Mapping (ORM) is a crucial technique facilitated by Hibernate, a leading ORM framework. This process maps internal IdentityIQ objects to the…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Account Provisioning using ISC Forms &amp; Workflow</title>
+      <link>https://developer.sailpoint.com/blog/account-provisioning-using-isc-forms-workflow</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/account-provisioning-using-isc-forms-workflow</guid>
+      <pubDate>Tue, 28 May 2024 13:22:35 GMT</pubDate>
+      <dc:creator>Vinay Kulkarni</dc:creator>
+      <description>This article demonstrates how Identity Security Cloud (ISC) Forms and Workflows can be used to enable the provisioning of user accounts from inputs in a form.</description>
+      <category>provisioning</category>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>IdentityIQ Custom Code Debugging</title>
+      <link>https://developer.sailpoint.com/blog/identityiq-custom-code-debugging</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identityiq-custom-code-debugging</guid>
+      <pubDate>Thu, 23 May 2024 13:46:11 GMT</pubDate>
+      <dc:creator>Remold Krol</dc:creator>
+      <description>This blogpost explores debugging custom Java code within IdentityIQ, a crucial skill for (experienced) developers.</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Launching IdentityIQ Workflows Programmatically: A Comprehensive Guide</title>
+      <link>https://developer.sailpoint.com/blog/launching-identityiq-workflows-programmatically-a-comprehensive-guide</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/launching-identityiq-workflows-programmatically-a-comprehensive-guide</guid>
+      <pubDate>Mon, 20 May 2024 14:46:02 GMT</pubDate>
+      <dc:creator>Moisés Estevão</dc:creator>
+      <description>In the realm of IdentityIQ, the orchestration of workflows stands as a cornerstone for effective identity governance. Yet, mastering the art of workflow automation entails more than just leveraging…</description>
+      <category>workflows</category>
+      <category>rules</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Next-Auth (Auth.js) integration with ISC OAuth</title>
+      <link>https://developer.sailpoint.com/blog/next-auth-auth-js-integration-with-isc-oauth</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/next-auth-auth-js-integration-with-isc-oauth</guid>
+      <pubDate>Mon, 13 May 2024 12:55:01 GMT</pubDate>
+      <dc:creator>Mike Chung</dc:creator>
+      <description>Next-Auth is a complete open-source authentication solution for Next.js. For those who are unfamiliar with Next.js, it’s a React framework that enhances features such as routing, easy and fast…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>authentication</category>
+    </item>
+    <item>
+      <title>Customizing the Certification Item UI Page with Attributes and Filters in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/customizing-the-certification-item-ui-page-with-attributes-and-filters-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/customizing-the-certification-item-ui-page-with-attributes-and-filters-in-iiq</guid>
+      <pubDate>Thu, 09 May 2024 13:06:37 GMT</pubDate>
+      <dc:creator>Vinod C</dc:creator>
+      <description>The challenges faced by managers in effectively managing Certification Campaigns revolve around the limitations of the default user interface (UI) and filtering options. Here’s a breakdown of the…</description>
+      <category>certifications</category>
+      <category>user-interface</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Fast Track Identity Onboarding</title>
+      <link>https://developer.sailpoint.com/blog/fast-track-identity-onboarding</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/fast-track-identity-onboarding</guid>
+      <pubDate>Tue, 16 Apr 2024 12:31:32 GMT</pubDate>
+      <dc:creator>Sharvari Bharatiya</dc:creator>
+      <description>In the realm of Identity and Access Management (IAM), onboarding a new employee can be a slow and manual process, often taking several days. It is a multi-step process involving inputs from managers…</description>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Centralized property store for transforms and rules</title>
+      <link>https://developer.sailpoint.com/blog/centralized-property-store-for-transforms-and-rules</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/centralized-property-store-for-transforms-and-rules</guid>
+      <pubDate>Wed, 10 Apr 2024 02:56:00 GMT</pubDate>
+      <dc:creator>Raghunath Anne</dc:creator>
+      <description>In the Identity Security Cloud, data transforms are designed to convert data from one different format to other. In certain cases, these transforms necessitate the inclusion of static values(hard…</description>
+      <category>rules</category>
+      <category>transforms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Identity Security Cloud Extensibility: The Art of the Possible</title>
+      <link>https://developer.sailpoint.com/blog/identity-security-cloud-extensibility-the-art-of-the-possible</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identity-security-cloud-extensibility-the-art-of-the-possible</guid>
+      <pubDate>Thu, 28 Mar 2024 09:21:52 GMT</pubDate>
+      <dc:creator>Fernando de los Rios Sanchez</dc:creator>
+      <description>The goal of this article is discussing some extensibility strategies on ISC in comparison with IIQ.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>connectors</category>
+      <category>rules</category>
+      <category>transforms</category>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Getting Started with SailPoint IIQ Development</title>
+      <link>https://developer.sailpoint.com/blog/getting-started-with-sailpoint-iiq-development</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/getting-started-with-sailpoint-iiq-development</guid>
+      <pubDate>Fri, 22 Mar 2024 14:57:19 GMT</pubDate>
+      <dc:creator>Krishna Mummadi</dc:creator>
+      <description>If you are looking to become a SailPoint developer but don’t know where to start, then congratulations, you are in the right place. When I first started working with SailPoint, I didn’t have a proper…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>SaaS Connector Tutorial for the Salesforce SCIM API</title>
+      <link>https://developer.sailpoint.com/blog/saas-connector-tutorial-for-the-salesforce-scim-api</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/saas-connector-tutorial-for-the-salesforce-scim-api</guid>
+      <pubDate>Tue, 12 Mar 2024 14:38:10 GMT</pubDate>
+      <dc:creator>Michel Bluteau</dc:creator>
+      <description>While the SaaS Connectivity documentation includes simple examples for Airtable and Discourse here, several questions need to be answered when it comes to building a real-world, customer-ready, SaaS…</description>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Custom Rule to Fetch SQL Data in SailPoint IIQ</title>
+      <link>https://developer.sailpoint.com/blog/custom-rule-to-fetch-sql-data-in-sailpoint-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/custom-rule-to-fetch-sql-data-in-sailpoint-iiq</guid>
+      <pubDate>Mon, 11 Mar 2024 13:54:56 GMT</pubDate>
+      <dc:creator>Priyam Mandal</dc:creator>
+      <description>SailPoint IdentityIQ is a powerful identity governance solution that provides organizations with the ability to manage and govern user access across various systems and applications. While IdentityIQ…</description>
+      <category>rules</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Temporary Admin Access with Roles in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/temporary-admin-access-with-roles-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/temporary-admin-access-with-roles-in-identity-security-cloud</guid>
+      <pubDate>Wed, 06 Mar 2024 14:38:59 GMT</pubDate>
+      <dc:creator>Animesh Tarodia</dc:creator>
+      <description>In organizations, there are often scenarios where employees require temporary administrative access to systems or applications for a specific duration. This could be for maintenance activities, system…</description>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>authorization</category>
+    </item>
+    <item>
+      <title>Temporary Admin Access in Identity Security Cloud using Roles, Forms, and Workflows</title>
+      <link>https://developer.sailpoint.com/blog/temporary-admin-access-in-identity-security-cloud-using-roles-forms-and-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/temporary-admin-access-in-identity-security-cloud-using-roles-forms-and-workflows</guid>
+      <pubDate>Tue, 05 Mar 2024 20:16:25 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>If you ever find yourself needing to temporarily grant elevated admin privileges in Identity Security Cloud (ISC), you may wonder how you can automate the process of granting and revoking these…</description>
+      <category>workflows</category>
+      <category>roles</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>authorization</category>
+    </item>
+    <item>
+      <title>The Ultimate Troubleshooting Tool : AWS Lambda + CloudWatch</title>
+      <link>https://developer.sailpoint.com/blog/the-ultimate-troubleshooting-tool-aws-lambda-cloudwatch</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/the-ultimate-troubleshooting-tool-aws-lambda-cloudwatch</guid>
+      <pubDate>Fri, 23 Feb 2024 12:35:54 GMT</pubDate>
+      <dc:creator>Michel Bluteau</dc:creator>
+      <description>As part of my role, I work with developers to help them improve SCIM APIs for SailPoint IdentityNow and IdentityIQ Sources and Applications. I am also involved with the creation and testing of SaaS…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Using IdentityNow Workflows to Send a List of Uncorrelated Accounts After Aggregation</title>
+      <link>https://developer.sailpoint.com/blog/using-identitynow-workflows-to-send-a-list-of-uncorrelated-accounts-after-aggregation</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-identitynow-workflows-to-send-a-list-of-uncorrelated-accounts-after-aggregation</guid>
+      <pubDate>Thu, 11 Jan 2024 14:19:06 GMT</pubDate>
+      <dc:creator>Ousmane N'DIAYE</dc:creator>
+      <description>The goal of this blog is to show how create a workflow that will send an email with a list of uncorrelated accounts to a source owner after each aggregation. This workflow can keep the source owner…</description>
+      <category>workflows</category>
+      <category>aggregation</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Using Tomcat Rewrites to Customize the UI and Add Friendly URLs in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/using-tomcat-rewrites-to-customize-the-ui-and-add-friendly-urls-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-tomcat-rewrites-to-customize-the-ui-and-add-friendly-urls-in-identityiq</guid>
+      <pubDate>Thu, 04 Jan 2024 15:03:19 GMT</pubDate>
+      <dc:creator>Devin Rosenbauer</dc:creator>
+      <description>Let’s say you’ve written a custom plugin that exposes a plugin page. By default, plugins in IIQ have a technical-looking URL, like this:…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Reassign Object Owners Using IdentityNow Workflows</title>
+      <link>https://developer.sailpoint.com/blog/reassign-object-owners-using-identitynow-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/reassign-object-owners-using-identitynow-workflows</guid>
+      <pubDate>Fri, 08 Dec 2023 15:15:33 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>Object ownership in IdentityNow refers to identities that own sources, roles, access profiles, workflows, and more. Object ownership is an important concept in IdentityNow as it identifies the person…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Pass Non-Provisioned Attributes from Before Provision rule to Connector Rules</title>
+      <link>https://developer.sailpoint.com/blog/pass-non-provisioned-attributes-from-before-provision-rule-to-connector-rules</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/pass-non-provisioned-attributes-from-before-provision-rule-to-connector-rules</guid>
+      <pubDate>Mon, 06 Nov 2023 14:22:28 GMT</pubDate>
+      <dc:creator>Dylan Strickland</dc:creator>
+      <description>A common use case when developing for provisioning is the need to provide information to a connector rule that is not available on the virtual appliance (VA). This can occur because you need identity…</description>
+      <category>provisioning</category>
+      <category>rules</category>
+      <category>webservice-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Native Change Detection Using Workflows</title>
+      <link>https://developer.sailpoint.com/blog/native-change-detection-using-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/native-change-detection-using-workflows</guid>
+      <pubDate>Fri, 27 Oct 2023 17:57:23 GMT</pubDate>
+      <dc:creator>Bassem Mohamed</dc:creator>
+      <description>Read this blog to learn how to implement the Native Change Detection Workflows solution. This solution provides a way to automate out-of-band access that has been granted or revoked.</description>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Writing SQL Queries for JDBC Connectors</title>
+      <link>https://developer.sailpoint.com/blog/writing-sql-queries-for-jdbc-connectors</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/writing-sql-queries-for-jdbc-connectors</guid>
+      <pubDate>Tue, 29 Aug 2023 15:30:38 GMT</pubDate>
+      <dc:creator>Bakhari Burrell</dc:creator>
+      <description>The purpose of this blog is to demonstrate SQL queries that can be used to aggregate accounts and entitlements in a JDBC source connector. Finishing the setup of your JDBC database connector will…</description>
+      <category>jdbc-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Recursive Workflows in IdentityNow</title>
+      <link>https://developer.sailpoint.com/blog/recursive-workflows-in-identitynow</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/recursive-workflows-in-identitynow</guid>
+      <pubDate>Mon, 21 Aug 2023 07:00:44 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>IdentityNow Workflows provides a loop operator that allows a workflow to process many items in a list of data in a quick and efficient manner. While the loop operator is a built-in component of…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Scheduled SailPoint IdentityIQ Workflow Execution Using PowerShell</title>
+      <link>https://developer.sailpoint.com/blog/scheduled-sailpoint-identityiq-workflow-execution-using-powershell</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/scheduled-sailpoint-identityiq-workflow-execution-using-powershell</guid>
+      <pubDate>Thu, 03 Aug 2023 13:53:52 GMT</pubDate>
+      <dc:creator>ADITYA PATHAK</dc:creator>
+      <description>Using an admin account in IIQ , create an API client using Global Settings → API Authentication. E.g.</description>
+
+    </item>
+    <item>
+      <title>Set up an IDN Virtual Appliance on Proxmox 7.4+</title>
+      <link>https://developer.sailpoint.com/blog/set-up-an-idn-virtual-appliance-on-proxmox-7-4</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/set-up-an-idn-virtual-appliance-on-proxmox-7-4</guid>
+      <pubDate>Thu, 27 Jul 2023 18:22:08 GMT</pubDate>
+      <dc:creator>Geoff Milunich</dc:creator>
+      <description>Proxmox is an Open Source Virtual Envrironment (VE), similar to VMWare’s ESXi/vSphere or Microsoft Hyper-V, that allows you to run Virtual Machines on a single system. The benefit is that it uses less…</description>
+      <category>virtual-appliance</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Managing Service Now Tickets in Workflows</title>
+      <link>https://developer.sailpoint.com/blog/managing-service-now-tickets-in-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/managing-service-now-tickets-in-workflows</guid>
+      <pubDate>Thu, 13 Jul 2023 11:29:27 GMT</pubDate>
+      <dc:creator>Sharvari Bharatiya</dc:creator>
+      <description>This workflow will help you create and manage ServiceNow tickets to address the requirements related to onboarding and off boarding users in IdentityNow (IDN). It can interact with not only ServiceNow…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Download, Version, and Update IdentityNow Cloud Rules</title>
+      <link>https://developer.sailpoint.com/blog/download-version-and-update-identitynow-cloud-rules</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/download-version-and-update-identitynow-cloud-rules</guid>
+      <pubDate>Mon, 10 Jul 2023 07:01:00 GMT</pubDate>
+      <dc:creator>Raghunath Anne</dc:creator>
+      <description>At the moment, SailPoint IdentityNow doesn’t offer a way to review or download cloud rules within the UI. This can be problematic as it makes it difficult to know what rules are running in your…</description>
+      <category>rules</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Monitoring for Deleted Sources in Lifecycle States</title>
+      <link>https://developer.sailpoint.com/blog/monitoring-for-deleted-sources-in-lifecycle-states</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/monitoring-for-deleted-sources-in-lifecycle-states</guid>
+      <pubDate>Thu, 06 Jul 2023 00:00:15 GMT</pubDate>
+      <dc:creator>Derek Brown</dc:creator>
+      <description>If this story sounds familiar then stick around and I’m going to save you from a lot of frustration and, more importantly, wasted time. And if this story doesn’t sound familiar, stick around anyway.</description>
+      <category>apis</category>
+      <category>sources</category>
+      <category>identity-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Identity Security Cloud Advanced Policy Management Framework</title>
+      <link>https://developer.sailpoint.com/blog/identity-security-cloud-advanced-policy-management-framework</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identity-security-cloud-advanced-policy-management-framework</guid>
+      <pubDate>Tue, 04 Jul 2023 12:38:59 GMT</pubDate>
+      <dc:creator>Mostafa Helmy</dc:creator>
+      <description>This tool is an example that combines the SaaS Connectivity Framework with the TypeScript SDK to implement dynamic search-based policies for Identity Security Cloud (ISC) and automate the…</description>
+      <category>apis</category>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>separation-of-duties</category>
+      <category>typescript-sdk</category>
+    </item>
+    <item>
+      <title>Testing Workflows in IdentityNow Using Webhook.site</title>
+      <link>https://developer.sailpoint.com/blog/testing-workflows-in-identitynow-using-webhook-site</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/testing-workflows-in-identitynow-using-webhook-site</guid>
+      <pubDate>Thu, 29 Jun 2023 12:00:45 GMT</pubDate>
+      <dc:creator>Animesh Tarodia</dc:creator>
+      <description>In this blog post, I will be explaining how webhooks can be leveraged in IdentityNow to obtain and test workflow output. Testing workflow output is crucial for ensuring the smooth operation and…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Emergency Terminations of Identities Using IdentityNow</title>
+      <link>https://developer.sailpoint.com/blog/emergency-terminations-of-identities-using-identitynow</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/emergency-terminations-of-identities-using-identitynow</guid>
+      <pubDate>Mon, 26 Jun 2023 12:00:46 GMT</pubDate>
+      <dc:creator>Sharvari Bharatiya</dc:creator>
+      <description>In some cases, when an identity is terminated in an authoritative source, the identity’s accounts and access need to be disabled immediately. This use case can be handled in a few different ways.</description>
+      <category>workflows</category>
+      <category>lifecycle-management</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>featured</category>
+    </item>
+    <item>
+      <title>Updating Object Ownership in Bulk Using the Powershell SDK</title>
+      <link>https://developer.sailpoint.com/blog/updating-object-ownership-in-bulk-using-the-powershell-sdk</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/updating-object-ownership-in-bulk-using-the-powershell-sdk</guid>
+      <pubDate>Wed, 17 May 2023 16:42:36 GMT</pubDate>
+      <dc:creator>Mark Cheek</dc:creator>
+      <description>If the mover/leaver in question owns a lot of these objects, manually updating those in the UI can be frustrating and time-consuming. Thankfully, the API has operations to partially update (PATCH)…</description>
+      <category>entitlements</category>
+      <category>roles</category>
+      <category>sources</category>
+      <category>access-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>powershell-sdk</category>
+    </item>
+    <item>
+      <title>Email Testing in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/email-testing-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/email-testing-in-identityiq</guid>
+      <pubDate>Sat, 06 May 2023 08:47:41 GMT</pubDate>
+      <dc:creator>Patrick Boston</dc:creator>
+      <description>IdentityIQ (IIQ) sends out a large number of emails to end users. These emails include everything from access request approvals, forwarded work items, certification notices, reminders, and more. It is…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Implementing A Request Response Type Trigger in Workflows</title>
+      <link>https://developer.sailpoint.com/blog/implementing-a-request-response-type-trigger-in-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-a-request-response-type-trigger-in-workflows</guid>
+      <pubDate>Thu, 13 Apr 2023 16:32:25 GMT</pubDate>
+      <dc:creator>Colin McKibben</dc:creator>
+      <description>At the time of this writing, SailPoint Workflows does not have native support for our request response type triggers, such as the Access Request Submitted trigger. However, there is a way to implement…</description>
+      <category>workflows</category>
+      <category>event-triggers</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

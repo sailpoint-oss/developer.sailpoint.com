@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Priyam Mandal on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/pmandal</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Custom Reporting in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/custom-reporting-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/custom-reporting-in-identityiq</guid>
+      <pubDate>Tue, 10 Sep 2024 18:54:59 GMT</pubDate>
+      <dc:creator>Priyam Mandal</dc:creator>
+      <description>SailPoint IdentityIQ (IIQ) is a powerful identity governance platform that helps organizations manage user access, entitlements, and compliance. One of its key features is its robust reporting…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Custom Rule to Fetch SQL Data in SailPoint IIQ</title>
+      <link>https://developer.sailpoint.com/blog/custom-rule-to-fetch-sql-data-in-sailpoint-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/custom-rule-to-fetch-sql-data-in-sailpoint-iiq</guid>
+      <pubDate>Mon, 11 Mar 2024 13:54:56 GMT</pubDate>
+      <dc:creator>Priyam Mandal</dc:creator>
+      <description>SailPoint IdentityIQ is a powerful identity governance solution that provides organizations with the ability to manage and govern user access across various systems and applications. While IdentityIQ…</description>
+      <category>rules</category>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

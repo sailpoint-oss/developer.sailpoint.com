@@ -1,0 +1,30 @@
+type: object
+title: Human Account Create Request
+description: Body of a request for a new account of a HUMAN account subtype.
+required:
+  - identityId
+  - subtypeId
+properties:
+  identityId:
+    type: string
+    description: Id of the identity the account is requested for.
+    example: 2c91808568c529c60168cca6f90c1313
+  subtypeId:
+    type: string
+    description: Id of the HUMAN account subtype of the account. Account creation must be enabled on this subtype.
+    example: 38453251-6be2-5f8f-df93-5ce19e295838
+  formId:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: There is no default form. When formId is omitted, the request has no form.
+    type: string
+    description: Id of the form the user filled in. Omit this when the request has no form.
+    example: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+  userInput:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: There is no default input. When userInput is omitted, the request has no form input.
+    type: object
+    additionalProperties: true
+    description: Input collected from the user through the form.
+    example:
+      department: Engineering
+      location: Austin

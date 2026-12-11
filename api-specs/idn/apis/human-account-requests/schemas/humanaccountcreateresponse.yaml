@@ -1,0 +1,10 @@
+type: object
+title: Human Account Create Response
+description: Accepted human account create request.
+required:
+  - accountRequestId
+properties:
+  accountRequestId:
+    type: string
+    description: Id of the tracking task for this request. Use it to read the request status.
+    example: 2d81808474683da6017468693c260196

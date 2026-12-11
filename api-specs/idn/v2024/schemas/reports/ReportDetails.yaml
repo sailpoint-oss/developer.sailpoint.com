@@ -1,0 +1,56 @@
+type: object
+description: >-
+  Details about report to be processed.
+required:
+  - reportType
+properties:
+  reportType:
+    type: string
+    x-sailpoint-lint-ignore:
+      schema-enum-values-must-be-upper-snake-case: Existing clients send RDE task definition names such as "Accounts Report". API Shield rejects any reportType that is not listed here, so these values cannot be renamed to UPPER_SNAKE_CASE.
+    enum:
+      - ACCOUNTS
+      - IDENTITIES_DETAILS
+      - IDENTITIES
+      - IDENTITY_PROFILE_IDENTITY_ERROR
+      - IDENTITIES_WITHOUT_MANAGERS
+      - ORPHAN_IDENTITIES
+      - OVERPERMISSIONED_IDENTITIES_REPORT
+      - SEARCH_EXPORT
+      - UNCORRELATED_ACCOUNTS
+      - UNCORRELATED_ACCOUNTS_REPORT
+      - WORK_ITEMS
+      - "Accounts Report"
+      - "Identities Details Report"
+      - "Identities Report"
+      - "Identity Profile Identity Error Report"
+      - "Search Export"
+      - "Work Items Report"
+      - "identities-without-managers"
+      - "orphan-identities-report"
+      - "overpermissioned-identities"
+      - "uncorrelated-accounts"
+      - "uncorrelated-accounts-report"
+    description: >-
+      Use this property to define what report should be processed in the RDE service.
+      The enum includes every ReportType constant and the task definition name that constant maps to.
+      RDE accepts either form. API Shield rejects any value that is not listed here.
+    example: ACCOUNTS
+  arguments:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Omitted arguments are an empty map. The service initializes a missing arguments object to an empty map, and a default on this anyOf fails SDK generation (Rule 316).
+    anyOf:
+      - $ref: '../reports/arguments/accounts-export-report-arguments.yaml'
+      - $ref: '../reports/arguments/identities-details-report-arguments.yaml'
+      - $ref: '../reports/arguments/identities-report-arguments.yaml'
+      - $ref: '../reports/arguments/identity-profile-identity-error-report-arguments.yaml'
+      - $ref: '../reports/arguments/orphan-identities-report-arguments.yaml'
+      - $ref: '../reports/arguments/search-export-report-arguments.yaml'
+      - $ref: '../reports/arguments/uncorrelated-accounts-report-arguments.yaml'
+    example: {
+      "application": "2c9180897e7742b2017e781782f705b9",
+      "sourceName": Active Directory
+    }
+    description: >-
+      The string-object map(dictionary) with the arguments needed for report processing.

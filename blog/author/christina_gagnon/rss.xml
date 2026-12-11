@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Christina Gagnon on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/christina_gagnon</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Reduce Role Sprawl with Dynamic Access Roles in ISC</title>
+      <link>https://developer.sailpoint.com/blog/reduce-role-sprawl-with-dynamic-access-roles-in-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/reduce-role-sprawl-with-dynamic-access-roles-in-isc</guid>
+      <pubDate>Thu, 05 Dec 2024 17:38:55 GMT</pubDate>
+      <dc:creator>Christina Gagnon</dc:creator>
+      <description>Many organizations implement some form of role-based access control for their access model in Identity Security Cloud. Role-based access control (RBAC) has long been an industry standard for managing…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Backup, Deploy and Manage Identity Security Cloud Configurations</title>
+      <link>https://developer.sailpoint.com/blog/backup-deploy-and-manage-identity-security-cloud-configurations</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/backup-deploy-and-manage-identity-security-cloud-configurations</guid>
+      <pubDate>Wed, 23 Oct 2024 14:40:35 GMT</pubDate>
+      <dc:creator>Christina Gagnon</dc:creator>
+      <description>How you would recover if that new intern thought he was working in your sandbox tenant and deleted all the roles? Or what if your Active Directory create provisioning policy is obliterated by an…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>configuration-hub</category>
+      <category>cli</category>
+      <category>sp-config</category>
+    </item>
+  </channel>
+</rss>

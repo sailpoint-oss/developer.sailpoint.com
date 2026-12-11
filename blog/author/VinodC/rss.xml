@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Vinod C on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/VinodC</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Customizing the Certification Item UI Page with Attributes and Filters in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/customizing-the-certification-item-ui-page-with-attributes-and-filters-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/customizing-the-certification-item-ui-page-with-attributes-and-filters-in-iiq</guid>
+      <pubDate>Thu, 09 May 2024 13:06:37 GMT</pubDate>
+      <dc:creator>Vinod C</dc:creator>
+      <description>The challenges faced by managers in effectively managing Certification Campaigns revolve around the limitations of the default user interface (UI) and filtering options. Here’s a breakdown of the…</description>
+      <category>certifications</category>
+      <category>user-interface</category>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

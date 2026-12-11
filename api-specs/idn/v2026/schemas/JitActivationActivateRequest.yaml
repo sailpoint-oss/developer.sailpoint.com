@@ -1,0 +1,23 @@
+type: object
+title: JIT Activation Activate Request
+required:
+  - connectionId
+  - activationPeriodMins
+properties:
+  connectionId:
+    type: string
+    description: Entitlement connection identifier for the activation.
+    example: 8c190e6787aa4ed9a90bd9d5344523fb
+  activationPeriodMins:
+    type: integer
+    format: int32
+    minimum: 1
+    description: Requested activation duration in minutes.
+    example: 120
+  requestOrigin:
+    type: string
+    description: Origin of the request.
+    default: api
+    example: slack
+  metaData:
+    $ref: ./JitActivationCallerMetadata.yaml

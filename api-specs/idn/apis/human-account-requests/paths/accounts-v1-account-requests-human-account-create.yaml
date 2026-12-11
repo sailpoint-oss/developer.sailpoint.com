@@ -1,0 +1,75 @@
+post:
+  x-sailpoint-lint-ignore:
+    path-create-operations-must-return-201: Accepts the request and returns 202. Callers poll the status path for the result.
+  summary: Submit human account create request
+  description: >-
+    Submit a request for a new account of a HUMAN account subtype, for the caller or for another identity. A successful
+    request is accepted and starts the account-create workflow. Follow it with
+    `GET /accounts/v1/account-requests/human-account-create/{accountRequestId}`.
+
+    The tenant account request configuration decides who may submit. A self-request requires `allowRequestForSelf`.
+    A request for someone else requires `allowRequestOnBehalfOfAnyoneByAnyone`, or
+    `allowRequestOnBehalfOfEmployeeByManager` when the caller is that identity's manager. The subtype must be a HUMAN
+    account subtype whose account creation is enabled, and its source must support provisioning. While human account
+    provisioning is disabled, this endpoint returns 404.
+  operationId: createHumanAccountRequestV1
+  tags:
+  - Human Account Requests
+  parameters:
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  requestBody:
+    required: true
+    description: The identity, human account subtype, and optional form input for the account to create.
+    content:
+      application/json:
+        schema:
+          $ref: ../schemas/humanaccountcreaterequest.yaml
+        examples:
+          HumanAccountCreateRequest:
+            value:
+              identityId: 2c91808568c529c60168cca6f90c1313
+              subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+              formId: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+              userInput:
+                department: Engineering
+                location: Austin
+  responses:
+    '202':
+      description: The request was accepted. Use accountRequestId to read its status.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/humanaccountcreateresponse.yaml
+          examples:
+            HumanAccountCreateResponse:
+              value:
+                accountRequestId: 2d81808474683da6017468693c260196
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:account-request:create
+  - applicationAuth:
+    - idn:account-request:create
+  x-sailpoint-userLevels:
+  - USER
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - HELPDESK

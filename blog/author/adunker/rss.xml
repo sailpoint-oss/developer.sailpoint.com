@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Alex Dunker on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/adunker</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Automating SailPoint SaaS Connector Deployments with GitLab CI/CD</title>
+      <link>https://developer.sailpoint.com/blog/automating-sailpoint-saas-connector-deployments-with-gitlab-ci-cd</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/automating-sailpoint-saas-connector-deployments-with-gitlab-ci-cd</guid>
+      <pubDate>Wed, 14 May 2025 12:37:30 GMT</pubDate>
+      <dc:creator>Alex Dunker</dc:creator>
+      <description>Continuous Integration and Continuous Deployment (CI/CD) practices are essential for modern software development, and SailPoint SaaS connector development is no exception. Automating the build, test,…</description>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

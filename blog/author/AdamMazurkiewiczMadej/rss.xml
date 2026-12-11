@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Adam Mazurkiewicz - Madej on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/AdamMazurkiewiczMadej</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Programmatically Adding a Single Role to the Full Text Index in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/programmatically-adding-a-single-role-to-the-full-text-index-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/programmatically-adding-a-single-role-to-the-full-text-index-in-iiq</guid>
+      <pubDate>Mon, 04 Nov 2024 15:31:25 GMT</pubDate>
+      <dc:creator>Adam Mazurkiewicz - Madej</dc:creator>
+      <description>This guide is for implementing a single role addition to the Role Full Text Index programmatically in IdentityIQ. The Role Full Text Index is a feature that allows you to search for roles in the…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

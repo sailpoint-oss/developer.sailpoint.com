@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Julian Sosa on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/jsosa</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Inactive Account Day Threshold Handling Using Transforms</title>
+      <link>https://developer.sailpoint.com/blog/inactive-account-day-threshold-handling-using-transforms</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/inactive-account-day-threshold-handling-using-transforms</guid>
+      <pubDate>Sat, 11 Jul 2026 02:39:00 GMT</pubDate>
+      <dc:creator>Julian Sosa</dc:creator>
+      <description>A common request from our clients is to monitor some last-login attribute — the field that records the date and time a user last signed in, such as lastSignInDateTime on an Entra ID account or…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Developing and Testing Identity Attribute Rules in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/developing-and-testing-identity-attribute-rules-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/developing-and-testing-identity-attribute-rules-in-identity-security-cloud</guid>
+      <pubDate>Wed, 19 Feb 2025 20:01:48 GMT</pubDate>
+      <dc:creator>Julian Sosa</dc:creator>
+      <description>When implementing Identity Security Cloud, unique usernames for identities (the uid identity attribute) will ideally be aggregated directly from the authoritative source, and this is what SailPoint…</description>
+      <category>rules</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

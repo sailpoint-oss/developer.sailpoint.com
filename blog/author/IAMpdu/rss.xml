@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Prasad Uplenchwar on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/IAMpdu</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Ensuring Compliance: New Entitlement Alerting in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/ensuring-compliance-new-entitlement-alerting-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/ensuring-compliance-new-entitlement-alerting-in-identity-security-cloud</guid>
+      <pubDate>Tue, 29 Oct 2024 21:12:32 GMT</pubDate>
+      <dc:creator>Prasad Uplenchwar</dc:creator>
+      <description>Maintaining strict adherence to access management protocols is essential in many organizations, especially those in regulated industries or with strict security policies. The administration of user…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Integrate CrowdStrike Endpoint Security Solution with Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/integrate-crowdstrike-endpoint-security-solution-with-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/integrate-crowdstrike-endpoint-security-solution-with-identity-security-cloud</guid>
+      <pubDate>Fri, 30 Aug 2024 15:34:02 GMT</pubDate>
+      <dc:creator>Prasad Uplenchwar</dc:creator>
+      <description>In numerous modern work environments, there’s a prevalent trend of employees carrying out their tasks remotely, often from the comfort of their homes. In such setups, it’s not uncommon for situations…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

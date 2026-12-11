@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Pieter De Loos on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/pdeloos</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Develop Your IdentityIQ Task Definition Like a Pro!</title>
+      <link>https://developer.sailpoint.com/blog/develop-your-identityiq-task-definition-like-a-pro</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/develop-your-identityiq-task-definition-like-a-pro</guid>
+      <pubDate>Tue, 29 Apr 2025 16:23:52 GMT</pubDate>
+      <dc:creator>Pieter De Loos</dc:creator>
+      <description>I often joke that IdentityIQ is so extensible that you could even use it to control your coffee machine. In reality, we must always consider whether extending the standard functionality of IIQ is a…</description>
+      <category>tasks</category>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,70 @@
+type: object
+title: Human Account Create Status
+description: Status of a human account create request, read from its tracking task.
+properties:
+  accountRequestId:
+    type: string
+    description: Id of the human account create request.
+    example: 2d81808474683da6017468693c260196
+  requestType:
+    type: string
+    description: Kind of account request. Human account creation is CREATE_HUMAN_ACCOUNT.
+    example: CREATE_HUMAN_ACCOUNT
+  createdAt:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Date and time the request was created.
+    example: '2026-11-01T10:15:30Z'
+  completedAt:
+    type: string
+    format: date-time
+    readOnly: true
+    nullable: true
+    description: Date and time the request completed. Null while the request is still in progress.
+    example: '2026-11-01T11:05:01Z'
+  overallStatus:
+    type: string
+    description: >-
+      Overall status of the request. PENDING while provisioning has not finished. Otherwise the tracking task
+      completion status: SUCCESS, WARNING, ERROR, TERMINATED, or TEMPERROR.
+    enum:
+      - PENDING
+      - SUCCESS
+      - WARNING
+      - ERROR
+      - TERMINATED
+      - TEMPERROR
+    example: SUCCESS
+  requester:
+    allOf:
+    - $ref: ../../shared/schemas/basereferencedto.yaml
+    - description: The identity who submitted the request.
+      example:
+        type: IDENTITY
+        id: 2c91808568c529c60168cca6f90c1313
+        name: William Wilson
+  approvalRequestId:
+    type: string
+    nullable: true
+    description: Id of the approval request. Null when the request has no approval.
+    example: 90a7b947-578b-4285-98dc-5d5d01c7b736
+  accountRequestPhases:
+    type: array
+    description: Approval and provisioning phases of the request, in that order.
+    items:
+      $ref: ./humanaccountrequestphase.yaml
+    example:
+    - name: APPROVAL_PHASE
+      state: APPROVED
+      started: '2026-11-01T10:16:00Z'
+      finished: '2026-11-01T11:00:00Z'
+    - name: PROVISIONING_PHASE
+      state: PASSED
+      started: '2026-11-01T11:01:00Z'
+      finished: '2026-11-01T11:05:00Z'
+  errorDetails:
+    type: string
+    nullable: true
+    description: Error recorded on the request. Null when the request has no error.
+    example: Provisioning failed for source 6d0458373bec4b4b80460992b76016da

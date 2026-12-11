@@ -1,0 +1,14 @@
+type: object
+title: Identity Exception Report Reference
+nullable: true
+properties:
+  taskResultId:
+    type: string
+    default: ""
+    description: Task result ID.
+    example: 2b838de9db9babcfe646d4f274ad4238
+  reportName:
+    type: string
+    default: ""
+    example: My annual report
+    description: Report name.

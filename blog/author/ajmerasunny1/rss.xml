@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Sunny Ajmera on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/ajmerasunny1</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Tackling Nested AD Group Certifications in SailPoint ISC Using Role Composition</title>
+      <link>https://developer.sailpoint.com/blog/tackling-nested-ad-group-certifications-in-sailpoint-isc-using-role-composition</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/tackling-nested-ad-group-certifications-in-sailpoint-isc-using-role-composition</guid>
+      <pubDate>Wed, 22 Jul 2026 00:55:17 GMT</pubDate>
+      <dc:creator>Sunny Ajmera</dc:creator>
+      <description>Reviewing nested Active Directory groups and their memberships is one of the most common and challenging problems organizations face during access certifications. Despite the industry’s steady move…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

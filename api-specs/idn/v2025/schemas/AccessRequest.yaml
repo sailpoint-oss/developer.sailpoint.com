@@ -1,0 +1,61 @@
+type : object
+title: Access Request
+properties:
+  requestedFor:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. It is sent only with the flat requestedFor / requestedItems shape, so a default would conflict with requestedForWithRequestedItems (Rule 316).
+      schema-array-names-should-be-plural: >-
+        requestedFor is the existing wire name. Renaming it would be a breaking change (Rule 120).
+    description: A list of Identity IDs for whom the Access is requested. If it's a Revoke request, there can only be one Identity ID.
+    type: array
+    items:
+      type: string
+    example: 2c918084660f45d6016617daa9210584
+  requestType:
+    $ref: 'AccessRequestType.yaml'
+  requestedItems:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. It is sent only with the flat requestedFor / requestedItems shape, so a default would conflict with requestedForWithRequestedItems (Rule 316).
+    type: array
+    items:
+      $ref: 'AccessRequestItem.yaml'
+    minItems: 1
+  clientMetadata:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Slack integration sends clientMetadata as null when it is unset. A default would make generated SDKs send this object on every request (Rule 316).
+    type: object
+    nullable: true
+    additionalProperties:
+      type: string
+      example: test-app
+    example:
+      requestedAppId: 2c91808f7892918f0178b78da4a305a1
+      requestedAppName: test-app
+    description: >-
+      Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on
+      associated APIs such as /account-activities.
+  requestedForWithRequestedItems:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional request property. It is sent only when requestedFor and requestedItems are omitted, so a default would conflict with the flat shape (Rule 316).
+      schema-arrays-must-not-be-nullable: >-
+        Existing public API contract. Clients send null when they use the flat requestedFor / requestedItems shape, and an empty array is not equivalent (Rule 124).
+    description: |
+      Additional submit data structure with requestedFor containing requestedItems allowing distinction for each request item and Identity.
+      * Can only be used when 'requestedFor' and 'requestedItems' are not separately provided
+      * Adds ability to specify which account the user wants the access on, in case they have multiple accounts on a source
+      * Allows the ability to request items with different start dates
+      * Allows the ability to request items with different remove dates
+      * Also allows different combinations of request items and identities in the same request
+      * Only for use in GRANT_ACCESS type requests
+    type: array
+    items:
+      $ref: './access-requests/RequestedForDtoRef.yaml'
+    nullable: true
+
+oneOf:
+  - required: ["requestedFor", "requestedItems"]
+  - required: ["requestedForWithRequestedItems"]

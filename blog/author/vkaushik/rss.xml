@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Vishmaksh Kaushik on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/vkaushik</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Streamlining Workgroup Management in IIQ: Handling Inactive Users and Ownership Transfer</title>
+      <link>https://developer.sailpoint.com/blog/streamlining-workgroup-management-in-iiq-handling-inactive-users-and-ownership-transfer</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/streamlining-workgroup-management-in-iiq-handling-inactive-users-and-ownership-transfer</guid>
+      <pubDate>Mon, 09 Dec 2024 22:11:34 GMT</pubDate>
+      <dc:creator>Vishmaksh Kaushik</dc:creator>
+      <description>In today’s dynamic business environment, managing user access and permissions is crucial for maintaining security and operational efficiency. One common challenge organizations face is handling…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

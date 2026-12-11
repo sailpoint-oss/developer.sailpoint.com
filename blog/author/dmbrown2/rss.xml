@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Derek Brown on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/dmbrown2</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Monitoring for Deleted Sources in Lifecycle States</title>
+      <link>https://developer.sailpoint.com/blog/monitoring-for-deleted-sources-in-lifecycle-states</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/monitoring-for-deleted-sources-in-lifecycle-states</guid>
+      <pubDate>Thu, 06 Jul 2023 00:00:15 GMT</pubDate>
+      <dc:creator>Derek Brown</dc:creator>
+      <description>If this story sounds familiar then stick around and I’m going to save you from a lot of frustration and, more importantly, wasted time. And if this story doesn’t sound familiar, stick around anyway.</description>
+      <category>apis</category>
+      <category>sources</category>
+      <category>identity-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

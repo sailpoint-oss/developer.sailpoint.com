@@ -1,0 +1,43 @@
+type: object
+title: JIT Activation Effective Duration Response
+description: |
+  Effective activation and extension duration limits for a JIT entitlement connection.
+  Durations are in minutes and are between 30 and 2880.
+required:
+  - maxActivationPeriodMins
+  - maxActivationPeriodExtensionMins
+  - defaultMaxActivationPeriodMins
+  - defaultMaxActivationPeriodExtensionMins
+properties:
+  maxActivationPeriodMins:
+    type: integer
+    format: int32
+    minimum: 30
+    maximum: 2880
+    description: Maximum activation duration in minutes allowed for the connection.
+    example: 1440
+  maxActivationPeriodExtensionMins:
+    type: integer
+    format: int32
+    minimum: 30
+    maximum: 2880
+    description: Maximum extension duration in minutes allowed for the connection.
+    example: 720
+  defaultMaxActivationPeriodMins:
+    type: integer
+    format: int32
+    minimum: 30
+    maximum: 2880
+    description: |
+      Default activation duration in minutes for the connection.
+      This value does not exceed `maxActivationPeriodMins`.
+    example: 480
+  defaultMaxActivationPeriodExtensionMins:
+    type: integer
+    format: int32
+    minimum: 30
+    maximum: 2880
+    description: |
+      Default extension duration in minutes for the connection.
+      This value does not exceed `maxActivationPeriodExtensionMins`.
+    example: 240

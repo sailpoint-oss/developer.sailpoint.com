@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Moisés Estevão on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/moisesesttevao</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Implementing Granular Authorization for REST API Workflow Executions in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/implementing-granular-authorization-for-rest-api-workflow-executions-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-granular-authorization-for-rest-api-workflow-executions-in-iiq</guid>
+      <pubDate>Mon, 31 Mar 2025 14:39:22 GMT</pubDate>
+      <dc:creator>Moisés Estevão</dc:creator>
+      <description>SailPoint IdentityIQ provides a REST API for executing workflows, but by default, it does not enforce fine-grained authorization controls on who can trigger specific workflows. The only authorization…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

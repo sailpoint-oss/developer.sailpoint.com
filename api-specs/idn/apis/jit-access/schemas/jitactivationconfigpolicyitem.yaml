@@ -1,0 +1,18 @@
+type: object
+title: JIT Activation Config Policy Item
+description: Policy entry in the JIT activation config list. config is the policy object, not an array.
+required:
+  - type
+  - config
+properties:
+  type:
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: The wrapper field name is type. Clients use it to tell this entry from a ticket or notification entry.
+      schema-enum-values-must-be-upper-snake-case: The stored value is policy. The tenant-settings UI matches that string.
+    type: string
+    description: Config kind. This entry is the policy configuration.
+    enum:
+      - policy
+    example: policy
+  config:
+    $ref: ./jitactivationconfigresponse.yaml

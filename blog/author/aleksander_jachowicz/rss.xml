@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Aleksander Jachowicz on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/aleksander_jachowicz</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>IdentityIQ workItem reminders and escalation explained</title>
+      <link>https://developer.sailpoint.com/blog/identityiq-workitem-reminders-and-escalation-explained</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identityiq-workitem-reminders-and-escalation-explained</guid>
+      <pubDate>Wed, 25 Jun 2025 16:26:40 GMT</pubDate>
+      <dc:creator>Aleksander Jachowicz</dc:creator>
+      <description>In IdentityIQ, work items can sit idle in a user’s inbox. To prevent these from going stale, IIQ provides mechanisms for reminders and escalations—so your approvals don’t go unnoticed or unresolved.…</description>
+      <category>work-items</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Enterprise Reporting for IdentityIQ in Azure</title>
+      <link>https://developer.sailpoint.com/blog/enterprise-reporting-for-identityiq-in-azure</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/enterprise-reporting-for-identityiq-in-azure</guid>
+      <pubDate>Fri, 11 Oct 2024 20:42:33 GMT</pubDate>
+      <dc:creator>Aleksander Jachowicz</dc:creator>
+      <description>IdentityIQ (IIQ) provides a built-in reporting module that is suitable for basic reporting needs. However, for enterprise-scale reporting, it can present several challenges. Below are the key…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Better BeanShell Debugging in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/better-beanshell-debugging-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/better-beanshell-debugging-in-identityiq</guid>
+      <pubDate>Thu, 15 Aug 2024 18:02:28 GMT</pubDate>
+      <dc:creator>Aleksander Jachowicz</dc:creator>
+      <description>This blog post is intended for IdentityIQ developers—engineers who are writing BeanShell and Java code to customize IdentityIQ. You should know how to compile and decompile Java and create jar files.…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

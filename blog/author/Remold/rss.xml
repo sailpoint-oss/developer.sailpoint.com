@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Remold Krol on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/Remold</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>IdentityIQ Custom Code Debugging</title>
+      <link>https://developer.sailpoint.com/blog/identityiq-custom-code-debugging</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identityiq-custom-code-debugging</guid>
+      <pubDate>Thu, 23 May 2024 13:46:11 GMT</pubDate>
+      <dc:creator>Remold Krol</dc:creator>
+      <description>This blogpost explores debugging custom Java code within IdentityIQ, a crucial skill for (experienced) developers.</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

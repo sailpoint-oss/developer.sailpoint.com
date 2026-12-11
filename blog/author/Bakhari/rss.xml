@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Bakhari Burrell on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/Bakhari</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Writing SQL Queries for JDBC Connectors</title>
+      <link>https://developer.sailpoint.com/blog/writing-sql-queries-for-jdbc-connectors</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/writing-sql-queries-for-jdbc-connectors</guid>
+      <pubDate>Tue, 29 Aug 2023 15:30:38 GMT</pubDate>
+      <dc:creator>Bakhari Burrell</dc:creator>
+      <description>The purpose of this blog is to demonstrate SQL queries that can be used to aggregate accounts and entitlements in a JDBC source connector. Finishing the setup of your JDBC database connector will…</description>
+      <category>jdbc-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

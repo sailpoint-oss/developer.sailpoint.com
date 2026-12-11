@@ -1,6 +1,6 @@
 # Community components
 
-These components show forum content on developer.sailpoint.com pages. Discourse stores the content, but readers stay on our pages. The blog at `/blog` and the video library at `/videos` use them.
+These components show forum content on developer.sailpoint.com pages. Discourse stores the content, but readers stay on our pages. The blog at `/blog`, the video library at `/videos` and the release notes at `/release-notes/saas` and `/release-notes/va` use them.
 
 ## Components
 
@@ -56,6 +56,37 @@ A product tag is a forum tag whose name ends in `-blog` or `-video`, for example
 The blog and video landing pages show the product tags as a row of filters above the search, with a Subscribe button for the chosen product. Cards and article pages show product tags in a stronger color. `src/components/shared/productTags.ts` finds them and makes their names: `sailpoint-identity-security-blog` shows as "SailPoint Identity Security".
 
 To add a product, create the forum tags. The site needs no code change. If a word in the name needs a special spelling, such as an acronym, add it to `SPELLING` in `productTags.ts`.
+
+## Release notes
+
+The site has two release notes feeds. Each feed shows the topics of one forum category:
+
+| Feed | Pages | Forum category |
+| --- | --- | --- |
+| SaaS | `/release-notes/saas` | SaaS Release Notes (`182`) |
+| VA | `/release-notes/va` | VA Release Notes (`222`) |
+
+`RELEASE_FEEDS` in `src/components/release-notes/types.ts` holds the route, the category and the page text of each feed. Both feeds use the same pages and the same parser. The pinned topic of each category is not a release note, so the site leaves it out, as it leaves out the pinned topic of every category.
+
+To add a feed:
+
+1. Add an entry to `RELEASE_FEEDS`.
+2. Add a line for the feed to `LOAD_CHANGES` in `release-notes/ReleaseNotesLandingPage.tsx`.
+3. Add a link to `navbar.ts`.
+
+The build splits each note into changes: one change for each row of the "New features", "Enhancements" and "Fixes" tables (`src/components/release-notes/parse.ts`). Each change has its kind, its products, its issue ID and its description. Readers can search the changes of every release and filter them by kind, product, product area and year. Each change has its own link, for example `/release-notes/saas/<slug>#fix-conetn-5809`.
+
+Release notes do not take comments. The Subscribe button (`release-notes/SubscribeButton.tsx`) offers only "New release notes" and "Off". The release notes have no RSS feed.
+
+Readers must log in to see the release notes (`release-notes/LoginGate.tsx`). A logged-out reader sees a "Log in" button. After the login, the reader returns to the same page.
+
+The gate does not protect the notes. The notes are public on the forum. The page data is also in the files that the browser loads. The gate keeps the notes out of search engines:
+
+- The static HTML of the pages has no notes.
+- Each page has a `noindex, nofollow` robots meta tag.
+- The sitemap leaves out `/release-notes/**` (`docusaurus.config.ts`).
+
+If the forum changes the table layout of the notes, the parser can fail to find the changes. A note without known section headings shows its forum content as it is.
 
 ## Links
 

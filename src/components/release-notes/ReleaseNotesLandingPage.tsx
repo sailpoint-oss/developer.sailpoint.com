@@ -11,18 +11,20 @@ import LoginGate from './LoginGate';
 import SubscribeButton from './SubscribeButton';
 import {matchesWords, searchWords, useSearchHighlight} from './search';
 import type {ChangeKind, IndexedChange, ReleaseFeed, ReleaseFeedKey, ReleaseSummary} from './types';
-import {formatReleaseDate, KIND_LABELS, KINDS} from './types';
+import {formatReleaseDate, KIND_LABELS, KINDS, versionsText} from './types';
+import Versions from './Versions';
 import shared from '../shared/styles.module.css';
 import landing from '../shared/landing.module.css';
 import styles from './releaseNotes.module.css';
 
 /**
  * The landing page of a release notes feed, for example /release-notes/saas
- * or /release-notes/va. The discourse-content plugin splits every note into
+ * or /release-notes/virtual-appliance. The discourse-content plugin splits every note into
  * changes (one table row each). This page searches and filters the changes
  * of all releases:
  *
- *   - a text search in the products, issue IDs and descriptions,
+ *   - a text search in the products, issue IDs and descriptions, and in
+ *     the versions of the release (VA notes: "ccg 1354", "va 2.41"),
  *   - the kind of change (new feature, enhancement, fix),
  *   - the product and the product area,
  *   - the year.
@@ -164,6 +166,7 @@ function ReleaseGroup({
         <h2 className={styles.releaseTitle} id={`release-${release.id}`}>
           <Link to={release.path}>{formatReleaseDate(release.date)}</Link>
         </h2>
+        <Versions versions={release.versions} />
         <Counts release={release} />
         <Link to={release.path} className={styles.releaseLink}>
           {total !== undefined && total < all ? `${total} of ${all} changes` : 'Release note'}{' '}
@@ -208,6 +211,7 @@ function ReleaseArchive({releases}: {releases: ReleaseSummary[]}) {
               <li key={release.id}>
                 <Link to={release.path} className={styles.archiveRow}>
                   <span className={styles.archiveDate}>{formatReleaseDate(release.date, 'short')}</span>
+                  <Versions versions={release.versions} />
                   <Counts release={release} />
                 </Link>
               </li>
@@ -231,6 +235,8 @@ function ReleaseNotesLanding({feed, releases, latest}: LandingProps): JSX.Elemen
   const {changes, complete} = useAllChanges(feed, latest);
   const newer = useNewerReleases(feed, releases);
   const releaseById = useMemo(() => new Map(releases.map((r) => [r.id, r])), [releases]);
+  // The search also matches the versions of each release (VA notes).
+  const releaseText = useMemo(() => new Map(releases.map((r) => [r.id, versionsText(r.versions)])), [releases]);
   const loadedReleases = useMemo(() => new Set(changes.map((c) => c.release)), [changes]);
 
   // The static HTML has no query string. Read it after the first render, so
@@ -310,7 +316,7 @@ function ReleaseNotesLanding({feed, releases, latest}: LandingProps): JSX.Elemen
 
   // Each filter counts the changes that the other filters leave.
   const {results, kindCounts, families, allFamilies, areas} = useMemo(() => {
-    const searched = changes.filter((c) => inYear(c) && matchesWords(c, words));
+    const searched = changes.filter((c) => inYear(c) && matchesWords(c, words, releaseText.get(c.release)));
     const forKinds = searched.filter(inProduct);
     const forProducts = searched.filter(ofKind);
     const counted = countBy(forProducts.flatMap((c) => [...new Set(c.products.map((p) => p.family))]));
@@ -326,7 +332,7 @@ function ReleaseNotesLanding({feed, releases, latest}: LandingProps): JSX.Elemen
     };
     // The filter functions read these values.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [changes, words.join(' '), kinds.join(','), product, area, year, releaseById, feed.products]);
+  }, [changes, words.join(' '), kinds.join(','), product, area, year, releaseById, releaseText, feed.products]);
   const kindCount = (kind: ChangeKind) => kindCounts.find(([k]) => k === kind)?.[1] ?? 0;
   const years = useMemo(() => [...new Set(releases.map((r) => r.date.slice(0, 4)))], [releases]);
 
@@ -384,6 +390,7 @@ function ReleaseNotesLanding({feed, releases, latest}: LandingProps): JSX.Elemen
               <div className={landing.featuredBody}>
                 <p className={styles.latestLabel}>Latest release</p>
                 <h2 className={landing.featuredTitle}>{formatReleaseDate(latestRelease.date)}</h2>
+                <Versions versions={latestRelease.versions} className={styles.latestVersions} />
                 <Counts release={latestRelease} />
                 <span className={styles.latestLink}>
                   Read the release note <i className="fa-solid fa-arrow-right" aria-hidden="true" />

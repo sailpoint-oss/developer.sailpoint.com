@@ -14,7 +14,7 @@
  * no React and no site imports, so the plugin can load it.
  */
 import type {BodyNode} from '../community/types';
-import type {ChangeKind, ParsedRelease, ReleaseChange, ReleaseProduct, ReleaseSection} from './types';
+import type {ChangeKind, ParsedRelease, ReleaseChange, ReleaseProduct, ReleaseSection, ReleaseVersions} from './types';
 
 type ElementNode = Exclude<BodyNode, string>;
 
@@ -225,6 +225,37 @@ function withoutSubscribeSentence(nodes: BodyNode[]): BodyNode[] {
   });
 }
 
+/** "2026.12.10 - Version 2.41". The build, then the VA software version. */
+const VERSION_LINE = /(\d{4}\.\d{1,2}\.\d{1,2})\s*[-–—]\s*Version\s+(\d+(?:\.\d+)*)/i;
+/** ", CCG 1354" or " charon 3076": one component after the version. */
+const COMPONENT = /^\s*,?\s*([A-Za-z][\w-]*)\s+(\d{3,})\b/;
+
+/**
+ * The software versions of a VA note, from the line under the "SailPoint
+ * Software" heading of the intro: "2026.12.10 - Version 2.41, CCG 1354,
+ * charon 3076". Null when the intro has no such line (SaaS notes). The
+ * components end at the first text that is not a name and a number, for
+ * example " - Upgraded dependencies" in "Version 1.0 CCG 1032 - Upgraded…".
+ */
+export function versionsOf(intro: BodyNode[]): ReleaseVersions | null {
+  const text = clean(intro.map(textOf).join(' '));
+  const match = text.match(VERSION_LINE);
+  if (!match) return null;
+  let rest = text.slice((match.index ?? 0) + match[0].length);
+  const components: {name: string; version: string}[] = [];
+  for (let part = rest.match(COMPONENT); part; part = rest.match(COMPONENT)) {
+    components.push({name: part[1], version: part[2]});
+    rest = rest.slice(part[0].length);
+  }
+  const ccg = components.find((c) => c.name.toUpperCase() === 'CCG');
+  return {
+    build: match[1],
+    va: match[2],
+    ccg: ccg?.version ?? null,
+    components: components.filter((c) => c !== ccg),
+  };
+}
+
 /**
  * Splits a note body into sections. A note without a known section heading
  * keeps all its content in `intro`, and the page shows it as it is.
@@ -278,7 +309,17 @@ export function parseReleaseNote(title: string, createdAt: string, body: BodyNod
   }
 
   if (!sections.some((s) => s.kind !== 'other')) {
-    return {date: dateFromTitle(title) ?? createdAt.slice(0, 10), intro: withoutSubscribeSentence(body), sections: []};
+    return {
+      date: dateFromTitle(title) ?? createdAt.slice(0, 10),
+      versions: versionsOf(body),
+      intro: withoutSubscribeSentence(body),
+      sections: [],
+    };
   }
-  return {date: dateFromTitle(title) ?? createdAt.slice(0, 10), intro: withoutSubscribeSentence(intro), sections};
+  return {
+    date: dateFromTitle(title) ?? createdAt.slice(0, 10),
+    versions: versionsOf(intro),
+    intro: withoutSubscribeSentence(intro),
+    sections,
+  };
 }

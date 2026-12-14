@@ -16,7 +16,8 @@ import LoginGate from './LoginGate';
 import SubscribeButton from './SubscribeButton';
 import {matchesWords, searchWords, useSearchHighlight} from './search';
 import type {ReleaseFeed, ReleaseNoteData, ReleaseSummary} from './types';
-import {formatReleaseDate, KINDS} from './types';
+import {formatReleaseDate, KINDS, versionsText} from './types';
+import Versions from './Versions';
 import shared from '../shared/styles.module.css';
 import styles from './releaseNotes.module.css';
 
@@ -68,7 +69,7 @@ function ReleaseNote({feed, note, releases, posts, videos}: NoteProps): JSX.Elem
   const words = searchWords(query);
   const sections = release.sections.map((section) => ({
     ...section,
-    shown: section.changes.filter((change) => matchesWords(change, words)),
+    shown: section.changes.filter((change) => matchesWords(change, words, versionsText(release.versions))),
   }));
   const total = sections.reduce((sum, s) => sum + s.changes.length, 0);
   const shown = sections.reduce((sum, s) => sum + s.shown.length, 0);
@@ -96,6 +97,7 @@ function ReleaseNote({feed, note, releases, posts, videos}: NoteProps): JSX.Elem
               </h1>
               <div className={shared.meta}>
                 <time dateTime={release.date}>{formatReleaseDate(release.date)}</time>
+                <Versions versions={release.versions} all />
                 {summary && (
                   <span className={styles.counts}>
                     {KINDS.filter((kind) => summary.counts[kind] > 0).map((kind) => (

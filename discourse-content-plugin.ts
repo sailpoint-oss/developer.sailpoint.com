@@ -390,6 +390,7 @@ export default function discourseContentPlugin(context: LoadContext): Plugin<Con
                 date: release.date,
                 url: topic.url,
                 counts,
+                versions: release.versions,
               },
             };
           });

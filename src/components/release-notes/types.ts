@@ -83,7 +83,7 @@ export const RELEASE_FEEDS: Record<ReleaseFeedKey, ReleaseFeed> = {
   },
   va: {
     key: 'va',
-    path: '/release-notes/va',
+    path: '/release-notes/virtual-appliance',
     categoryId: 222,
     categoryPath: 'announcements/va-release-notes/222',
     title: 'VA Release Notes',
@@ -93,7 +93,7 @@ export const RELEASE_FEEDS: Record<ReleaseFeedKey, ReleaseFeed> = {
     description:
       'New features, enhancements and fixes in every SailPoint Virtual Appliance release. Search by connector, issue ID or keyword.',
     noteDescription: 'New features, enhancements and fixes in the SailPoint Virtual Appliance release of {date}.',
-    searchPlaceholder: 'Search by connector, issue ID or keyword, for example Entra ID or SAASVA',
+    searchPlaceholder: 'Search by connector, issue ID, CCG version or keyword, for example Entra ID or CCG 1354',
   },
 };
 
@@ -151,9 +151,26 @@ export interface ReleaseSection {
 }
 
 /** A release note, split into its parts. */
+/**
+ * The software versions of a VA release, from the "SailPoint Software" line
+ * of the note: "2026.12.10 - Version 2.41, CCG 1354, charon 3076".
+ */
+export interface ReleaseVersions {
+  /** The build, "2026.12.10". */
+  build: string;
+  /** The Virtual Appliance software version, "2.41". */
+  va: string;
+  /** The Cloud Connector Gateway (CCG) version, "1354". Null when the note names none. */
+  ccg: string | null;
+  /** The other components that the note names, for example charon 3076. */
+  components: {name: string; version: string}[];
+}
+
 export interface ParsedRelease {
   /** The release date from the title, "2026-12-04". */
   date: string;
+  /** The software versions. Null when the note has no versions line (SaaS notes). */
+  versions: ReleaseVersions | null;
   /**
    * The paragraphs before the first section. A note without sections ("No new
    * features, enhancements, or fixes released this week.") has all its
@@ -174,6 +191,23 @@ export interface ReleaseSummary {
   /** The forum topic. */
   url: string;
   counts: Record<ChangeKind, number>;
+  versions: ReleaseVersions | null;
+}
+
+/**
+ * The words that a search for a version matches: "va 2.41 version 2.41 ccg
+ * 1354 build 2026.12.10 charon 3076". Empty when the release has no versions.
+ */
+export function versionsText(versions: ReleaseVersions | null): string {
+  if (!versions) return '';
+  return [
+    `va ${versions.va} version ${versions.va}`,
+    versions.ccg ? `ccg ${versions.ccg}` : '',
+    `build ${versions.build}`,
+    ...versions.components.map((c) => `${c.name} ${c.version}`),
+  ]
+    .join(' ')
+    .toLowerCase();
 }
 
 /** The page data of one release note. */

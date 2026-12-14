@@ -1,6 +1,6 @@
 # Community components
 
-These components show forum content on developer.sailpoint.com pages. Discourse stores the content, but readers stay on our pages. The blog at `/blog`, the video library at `/videos` and the release notes at `/release-notes/saas` and `/release-notes/va` use them.
+These components show forum content on developer.sailpoint.com pages. Discourse stores the content, but readers stay on our pages. The blog at `/blog`, the video library at `/videos` and the release notes at `/release-notes/saas` and `/release-notes/virtual-appliance` use them.
 
 ## Components
 
@@ -64,7 +64,7 @@ The site has two release notes feeds. Each feed shows the topics of one forum ca
 | Feed | Pages | Forum category |
 | --- | --- | --- |
 | SaaS | `/release-notes/saas` | SaaS Release Notes (`182`) |
-| VA | `/release-notes/va` | VA Release Notes (`222`) |
+| VA | `/release-notes/virtual-appliance` | VA Release Notes (`222`) |
 
 `RELEASE_FEEDS` in `src/components/release-notes/types.ts` holds the route, the category and the page text of each feed. Both feeds use the same pages and the same parser. The pinned topic of each category is not a release note, so the site leaves it out, as it leaves out the pinned topic of every category.
 
@@ -75,6 +75,8 @@ To add a feed:
 3. Add a link to `navbar.ts`.
 
 The build splits each note into changes: one change for each row of the "New features", "Enhancements" and "Fixes" tables (`src/components/release-notes/parse.ts`). Each change has its kind, its products, its issue ID and its description. Readers can search the changes of every release and filter them by kind, product, product area and year. Each change has its own link, for example `/release-notes/saas/<slug>#fix-conetn-5809`.
+
+Each VA note names its software versions under "SailPoint Software", for example `2026.12.10 - Version 2.41, CCG 1354`. The parser reads them into `versions` (`versionsOf` in `parse.ts`). The pages show them as chips ("VA 2.41", "CCG 1354"), and the search matches them. A search for `ccg 1212` shows every release with CCG 1212, and `ccg 1212 entra` shows only the Entra changes of those releases. SaaS notes have no versions line, so their `versions` is `null`.
 
 Release notes do not take comments. The Subscribe button (`release-notes/SubscribeButton.tsx`) offers only "New release notes" and "Off". The release notes have no RSS feed.
 

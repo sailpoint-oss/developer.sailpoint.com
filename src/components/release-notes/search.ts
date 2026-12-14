@@ -28,9 +28,13 @@ function haystack(change: ReleaseChange): string {
   return text;
 }
 
-/** True when the change holds every word. */
-export const matchesWords = (change: ReleaseChange, words: string[]) =>
-  words.length === 0 || words.every((word) => haystack(change).includes(word));
+/**
+ * True when every word is in the change or in `release`: the text of its
+ * release, for example its versions (versionsText). So "ccg 1212 workday"
+ * finds the Workday changes of the releases with CCG 1212.
+ */
+export const matchesWords = (change: ReleaseChange, words: string[], release = '') =>
+  words.length === 0 || words.every((word) => haystack(change).includes(word) || release.includes(word));
 
 /** The name of the highlight in releaseNotes.module.css (::highlight). */
 const HIGHLIGHT = 'release-notes-match';

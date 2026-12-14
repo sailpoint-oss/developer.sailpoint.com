@@ -130,6 +130,44 @@
 }
 
 /* ------------------------------------------------------------------------ */
+/* Versions (Versions.tsx, VA notes)                                         */
+/* ------------------------------------------------------------------------ */
+
+.versions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.version {
+  padding: 1px 8px;
+  border: 1px solid var(--br-border);
+  border-radius: 6px;
+  color: var(--br-text);
+  font-family: var(--br-mono);
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.versionBuild {
+  color: var(--br-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* The latest release card is on the hero, with white text. */
+.latestVersions {
+  margin: 4px 0 8px;
+}
+
+.latestVersions .version {
+  border-color: rgb(255 255 255 / 45%);
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------------ */
 /* Toolbar                                                                   */
 /* ------------------------------------------------------------------------ */
 
@@ -470,6 +508,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* The versions follow the date. The counts stay at the right. */
+.page .archiveRow .versions {
+  margin-right: auto;
 }
 
 .page .archiveRow {

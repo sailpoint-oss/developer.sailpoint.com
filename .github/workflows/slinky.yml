@@ -22,14 +22,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.head_ref }}
+          # head.sha also works for PRs from forks. head_ref names a branch
+          # that exists only in the fork.
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
           
       - name: Run Slinky
         uses: sailpoint-oss/slinky@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          comment_pr: "true"
+          # The token is read-only for fork PRs, so it cannot comment.
+          comment_pr: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'true' || 'false' }}
           fail_on_failures: "true"
         
       - name: Upload artifacts

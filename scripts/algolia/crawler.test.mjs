@@ -162,18 +162,45 @@ test('every custom attribute is retrieved by searches', () => {
   }
 });
 
+function extract(path, html) {
+  const $ = load(html);
+  let props = null;
+  const out = action('Docs').recordExtractor({
+    url: new URL(`https://developer.sailpoint.com${path}`),
+    $,
+    helpers: {docsearch: ({recordProps}) => ((props = recordProps), [{type: 'lvl1', content: 'x'.repeat(30)}])},
+  });
+  return {$, props, out, title: $(props.lvl1).first().text()};
+}
+
 test('the title is the h1, not the browser title', () => {
   const html =
     '<html><head><title>list-sources-v-1 | SailPoint Developer Community</title>' +
     '<meta name="keywords" content="sources, connectors"></head>' +
     '<body><article><h1 class="openapi__heading">List sources</h1><p>Text</p></article></body></html>';
-  const {out, props} = run('Docs', '/docs/api/list-sources-v-1', html);
-  assert.equal(props.lvl1.defaultValue, 'List sources');
+  const {title, out} = extract('/docs/api/list-sources-v-1', html);
+  assert.equal(title, 'List sources');
   assert.deepEqual(out[0].keywords, ['sources', 'connectors']);
 
   // Without an h1, the browser title is used without the site name.
   const noH1 = '<html><head><title>Hack Day | SailPoint Developer Community</title></head><body><p>x</p></body></html>';
-  assert.equal(run('Docs', '/hack-day', noH1).props.lvl1.defaultValue, 'Hack Day');
+  assert.equal(extract('/hack-day', noH1).title, 'Hack Day');
+});
+
+// The Crawler's types allow the { selectors, defaultValue } form only for
+// lvl0. Any other form made the helper throw on every page.
+test('lvl1 to lvl6 and content are plain selectors', () => {
+  const pages = [
+    ['/docs/api/list-sources-v-1', '<html><body><article><h1>T</h1></article></body></html>'],
+    ['/blog/a-post', '<html><body><header><h1>T</h1></header><div class="search-post-body"><p>x</p></div></body></html>'],
+  ];
+  for (const [path, html] of pages) {
+    const {props} = extract(path, html);
+    for (const key of ['lvl1', 'lvl2', 'lvl3', 'lvl4', 'lvl5', 'lvl6', 'content']) {
+      const value = props[key];
+      assert.ok(typeof value === 'string' || Array.isArray(value), `${path} ${key}`);
+    }
+  }
 });
 
 test('author, keywords and api_method are searchable', () => {

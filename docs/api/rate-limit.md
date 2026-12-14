@@ -30,6 +30,12 @@ Specific APIs may have different rate limiting. Refer to their specifications fo
 
 :::
 
+:::note
+
+SailPoint may throttle, suspend, or otherwise restrict API requests, including below the default rate limits described on this page, if it detects unusual or suspicious activity, such as suspected abuse, potential security threats, or activity that may violate your agreement with SailPoint.
+
+:::
+
 :::tip What changed
 
 Gateway rate limiting now keys off **`client_id`** and API version (still **100 requests per 10 seconds** by default). 

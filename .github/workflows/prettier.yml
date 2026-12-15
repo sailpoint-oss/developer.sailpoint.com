@@ -12,7 +12,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          # Make sure the actual branch is checked out when running on pull requests
+          # Make sure the actual branch is checked out when running on pull requests.
+          # For a PR from a fork, the branch is in the fork.
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.head_ref }}
 
       - name: Prettify code
@@ -22,3 +24,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prettier_options: --write **/*.{js,jsx,ts,tsx,json,css,scss,md}
           only_changed: true
+          # The token cannot push to a fork. For a fork PR, fail on unformatted
+          # files instead of committing the fix.
+          dry: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}

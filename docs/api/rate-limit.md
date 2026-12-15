@@ -32,7 +32,7 @@ Specific APIs may have different rate limiting. Refer to their specifications fo
 
 :::note
 
-SailPoint may throttle, suspend, or otherwise restrict API requests, including below the default rate limits described on this page, if it detects unusual or suspicious activity, such as suspected abuse, potential security threats, or activity that may violate your agreement with SailPoint.
+SailPoint may throttle, suspend, or otherwise restrict API requests, including below the default rate limit described on this page or the rate limit shown on a specific API's page, if it detects unusual or suspicious activity, such as suspected abuse, potential security threats, or activity that may violate your agreement with SailPoint.
 
 :::
 

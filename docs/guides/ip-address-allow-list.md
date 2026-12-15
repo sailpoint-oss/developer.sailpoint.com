@@ -13,7 +13,15 @@ tags: ['Connectivity', 'connectors', 'workflows', 'allowlist', 'ip address']
 
 ## Overview
 
-Some SaaS services like Workflows and SaaS Connectivity might need to reach out to internal resources to perform operations inside a customer environment. Instead of opening up those internal resources to the entire internet, you can create an IP Address Allow List so that you can be sure that all SaaS resources can access them while restricting the IP Address range to only allow what is required
+Some SaaS services like Workflows and SaaS Connectivity might need to reach out to internal resources to perform operations inside a customer environment. Instead of opening up those internal resources to the entire internet, you can create an IP Address Allow List so that you can be sure that all SaaS resources can access them while restricting the IP Address range to only allow what is required.
+
+:::info
+
+The IP addresses in this guide are the source IP addresses that SailPoint uses when your tenant sends requests to your systems. Add them to the allow list of your own network, for example your firewall, proxy, or the inbound rules of the internal resource. This allow list controls inbound traffic from SailPoint into your network.
+
+Do not add these IP addresses to the network restriction settings in your SailPoint tenant. Those settings control which of your company's IP addresses can access your tenant. To configure them, refer to [Troubleshooting](#troubleshooting).
+
+:::
 
 ## Finding your Tenant's Region
 
@@ -102,12 +110,14 @@ which will result in a file similar to the following:
   - '54.243.179.37/32'
 ```
 
-These IP Address ranges can now be used as an allow list to permit any call from your SailPoint Identity Security tenant to access your internal network.
+Add these IP Address ranges to the allow list on your internal network, for example your firewall or the inbound rules of the internal resource. This permits calls from your SailPoint Identity Security tenant to reach your internal network.
 
 ## Limitations
 
-These IP Address ranges can change at any time. The implementation will need to account for this by regularily updating the allow list.
+These IP Address ranges can change at any time. The implementation will need to account for this by regularly updating the allow list.
 
 ## Troubleshooting
 
-If you are still experiencing connection issues, you should double check your [network restriction settings](https://documentation.sailpoint.com/saas/help/access/restrict_access.html) in your tenant to ensure that your company's IP addresses are included.
+If you are still experiencing connection issues, make sure that the IP addresses for your region are in the allow list on your internal network, not in your tenant.
+
+Also check the [network restriction settings](https://documentation.sailpoint.com/saas/help/access/restrict_access.html) in your tenant. These settings are a different allow list. They control which of your company's IP addresses can access your tenant, so they must include your company's IP addresses.

@@ -1,0 +1,173 @@
+.panel {
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.35rem 0.25rem;
+  font-weight: 600;
+  color: var(--ifm-menu-color);
+  border-radius: 0.25rem;
+}
+
+.header:hover {
+  background: var(--ifm-menu-color-background-hover);
+}
+
+.caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid currentColor;
+  transition: transform 0.15s ease;
+}
+
+.caretOpen {
+  transform: rotate(90deg);
+}
+
+.title {
+  flex: 1;
+  text-align: left;
+}
+
+.countBadge {
+  min-width: 1.25rem;
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-align: center;
+  color: var(--ifm-color-white);
+  background: var(--ifm-color-primary);
+  border-radius: 999px;
+}
+
+.summary {
+  padding: 0 0.25rem;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.body {
+  padding: 0.25rem;
+}
+
+.group {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: none;
+}
+
+.groupTitle {
+  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.option input {
+  margin: 0;
+  accent-color: var(--ifm-color-primary);
+}
+
+.iconExperimental::before,
+.iconDeprecated::before {
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 0.85rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.iconExperimental::before {
+  content: '\f0c3';
+  color: var(--dev-icon-experimental);
+}
+
+.iconDeprecated::before {
+  content: '\f071';
+  color: var(--dev-icon-deprecated);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.resetLink {
+  font-size: 0.8rem;
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.resetLink:disabled {
+  color: var(--ifm-color-emphasis-500);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* Label pill colors. Text contrast: 10.9:1 (light), 8.0:1 (dark). */
+:root {
+  --api-label-pill-color: #00287f;
+  --api-label-pill-background: #e3ebfa;
+  --api-label-pill-border: #9db4e6;
+}
+
+:global([data-theme='dark']) {
+  --api-label-pill-color: #9fdcf3;
+  --api-label-pill-background: #1d3a47;
+  --api-label-pill-border: #3d7f99;
+}
+
+.labelPill {
+  display: inline-block;
+  flex-shrink: 0;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  color: var(--api-label-pill-color);
+  background: var(--api-label-pill-background);
+  border: 1px solid var(--api-label-pill-border);
+  border-radius: 0.25rem;
+}
+
+.option .labelPill {
+  margin-left: 0;
+}
+
+.filterNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--ifm-color-primary-lightest);
+  border-radius: 0.5rem;
+  background: var(--ifm-color-emphasis-100);
+}

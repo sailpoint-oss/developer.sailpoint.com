@@ -8,11 +8,18 @@ import IconExternalLink from '@theme/Icon/ExternalLink';
 import type {Props} from '@theme/DocSidebarItem/Link';
 
 import styles from './styles.module.css';
+import {
+  getApiFilterProps,
+  isItemVisible,
+  useApiFilters,
+} from '@site/src/components/ApiFilters/ApiFilterContext';
+import {ApiLabelPill} from '@site/src/components/ApiFilters/ApiFilterPanel';
 
-function LinkLabel({label}: {label: string}) {
+function LinkLabel({label, labels}: {label: string; labels?: string[]}) {
   return (
     <span title={label} className={styles.linkLabel}>
       {label}
+      {labels?.map((l) => <ApiLabelPill key={l} label={l} />)}
     </span>
   );
 }
@@ -28,6 +35,12 @@ export default function DocSidebarItemLink({
   const {href, label, className, autoAddBaseUrl} = item;
   const isActive = isActiveSidebarItem(item, activePath);
   const isInternalLink = isInternalUrl(href);
+  const {state} = useApiFilters();
+  const apiFilter = getApiFilterProps(item);
+  // Never hide the link of the page that is open.
+  if (apiFilter && !isActive && !isItemVisible(item, state)) {
+    return null;
+  }
   return (
     <li
       className={clsx(
@@ -58,7 +71,7 @@ export default function DocSidebarItemLink({
           onClick: onItemClick ? () => onItemClick(item) : undefined,
         })}
         {...props}>
-        <LinkLabel label={label} />
+        <LinkLabel label={label} labels={apiFilter?.labels} />
         {!isInternalLink && <IconExternalLink />}
       </Link>
     </li>

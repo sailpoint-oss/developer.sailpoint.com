@@ -4,6 +4,35 @@ import apiRedirectsPlugin from './api-redirects-plugin';
 import discourseContentPlugin from './discourse-content-plugin';
 import llmsGeneratedIndexPlugin from './llms-generated-index-plugin';
 
+/**
+ * Reads the filter metadata for the ISC API sidebar from one operation:
+ * the `x-sailpoint-labels` extension, `deprecated: true`, and the
+ * `X-SailPoint-Experimental` header parameter.
+ */
+function getApiFilterProps(api: any): {
+  labels: string[];
+  deprecated: boolean;
+  experimental: boolean;
+} {
+  const rawLabels = api?.['x-sailpoint-labels'];
+  const labels: string[] = Array.isArray(rawLabels)
+    ? rawLabels
+        .filter((label: unknown) => typeof label === 'string' && label.trim() !== '')
+        .map((label: string) => label.trim())
+    : [];
+  return {
+    labels,
+    deprecated: !!api?.deprecated,
+    experimental: !!api?.parameters?.find(
+      (param: any) => param?.name === 'X-SailPoint-Experimental',
+    ),
+  };
+}
+
+function labelSlug(label: string): string {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
 const pluginConfig = [
   [apiRedirectsPlugin, {}],
   [discourseContentPlugin, {}],
@@ -96,18 +125,21 @@ const pluginConfig = [
                 const versionClass = versionMatch
                   ? `menu__list-item--v${versionMatch[1]}`
                   : null;
+                const apiFilter =
+                  item.type === 'api' ? getApiFilterProps(item.api) : undefined;
                 const className =
                   item.type === 'api'
                     ? clsx(
                         {
-                          'menu__list-item--deprecated': item.api.deprecated,
+                          'menu__list-item--deprecated': apiFilter?.deprecated,
                           'menu__list-item--experimental':
-                            !!item.api.parameters?.find(
-                              (header) =>
-                                header.name === 'X-SailPoint-Experimental',
-                            ),
+                            apiFilter?.experimental,
                           'api-method': !!item.api.method,
                         },
+                        (apiFilter?.labels ?? []).map(
+                          (label) =>
+                            `menu__list-item--label-${labelSlug(label)}`,
+                        ),
                         item.api.method,
                         versionClass,
                       )
@@ -126,7 +158,9 @@ const pluginConfig = [
                       : `${basePath}/${id}`,
                   label: (sidebar_label as string) ?? title ?? id,
                   key: id + '-' + title.toLowerCase().replace(/ /g, '-'),
-                  customProps: customProps,
+                  customProps: apiFilter
+                    ? {...(customProps ?? {}), apiFilter}
+                    : customProps,
                   className: className ? className : undefined,
                 };
               },

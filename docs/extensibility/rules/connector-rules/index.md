@@ -46,6 +46,16 @@ Connector Rules are directly editable with the [Connector Rule REST APIs](https:
 | [Delete Connector Rule](/docs/api/delete-connector-rule-v-1) | `DELETE /beta/connector-rules/[id]` |
 | [Validate Connector Rule](/docs/api/test-connector-rule-v-1) | `POST /beta/connector-rules/validate` |
 
+:::info Rate limits
+
+Connector Rule write operations enforce tenant-level rate limits (exceeding them returns HTTP `429 Too Many Requests`):
+
+- **Create (`POST /connector-rules`) and Delete (`DELETE /connector-rules/{id}`):** 10 requests per 20 minutes per tenant
+- **Update (`PUT /connector-rules/{id}`):** 15 requests per 10 minutes per tenant
+- **Import (`POST /connector-rules/import`):** 5 requests per 20 minutes per tenant
+
+:::
+
 SailPoint architectural optimizations have added resiliency and protections against malformed or long-running rules. These APIs also offer built-in protection and checking against potentially harmful code. For more information, see [Rule Code Restrictions](../../rules/index.md#rule-code-restrictions).
 
 ## Connector Rule object model

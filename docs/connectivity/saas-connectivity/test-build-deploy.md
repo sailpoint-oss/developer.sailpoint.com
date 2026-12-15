@@ -102,6 +102,12 @@ $ sail conn tags list -c example-connector
 +--------------------------------------+----------+----------------+
 ```
 
+:::info Rate limit
+
+Uploading a SaaS connector version is rate-limited to **5 requests per 20 minutes** per tenant. Exceeding this limit returns an HTTP `429 Too Many Requests` response.
+
+:::
+
 :::caution Important
 
 Make sure that you implement a form of version control or regular backup process for your connectors. You cannot recover the source code from SailPoint Identity Security because it gets sent to the platform as a compiled and minified JavaScript (JS) bundle that cannot be easily expanded into its original source code structure.

@@ -61,3 +61,9 @@ sail conn customizers upload -c 7b968fab-0f40-49f0-b13b-8bf529fc0b82 -f .\dist\m
 ```
 
 Now the customizer is ready to be used!
+
+:::info Rate limit
+
+Uploading a connector customizer version is rate-limited to **5 requests per 20 minutes** per tenant. Exceeding this limit returns an HTTP `429 Too Many Requests` response.
+
+:::

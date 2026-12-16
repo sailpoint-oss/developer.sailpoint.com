@@ -7,6 +7,7 @@ import React, {
   useState,
   type ReactNode,
 } from 'react';
+import {useLocation} from '@docusaurus/router';
 import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
 
 /**
@@ -38,6 +39,14 @@ export const DEFAULT_API_FILTER_STATE: ApiFilterState = {
   collapsed: true,
 };
 
+const ALL_STATUSES: ApiStatus[] = ['stable', 'experimental', 'deprecated'];
+
+/** Query parameter names for a filter in the URL. */
+const LABELS_PARAM = 'labels';
+const STATUS_PARAM = 'status';
+/** `status=none` means that every status is hidden. */
+const STATUS_NONE = 'none';
+
 type ApiFilterContextValue = {
   state: ApiFilterState;
   isActive: boolean;
@@ -46,6 +55,8 @@ type ApiFilterContextValue = {
   toggleStatus: (status: ApiStatus) => void;
   setCollapsed: (collapsed: boolean) => void;
   reset: () => void;
+  /** Replaces the selected labels with the spelling from the spec and drops unknown labels. */
+  normalizeLabels: (knownLabels: string[]) => void;
 };
 
 const ApiFilterContext = createContext<ApiFilterContextValue | null>(null);
@@ -75,16 +86,119 @@ function readStoredState(): ApiFilterState {
   }
 }
 
+/**
+ * Reads a filter from the `labels` and `status` query parameters.
+ * Returns undefined if the URL has no valid filter parameter.
+ *
+ * Examples: `?labels=SAF`, `?status=experimental`,
+ * `?labels=SAF&status=stable,experimental`.
+ */
+export function parseFilterFromSearch(
+  search: string,
+): Pick<ApiFilterState, 'labels' | 'statuses'> | undefined {
+  const params = new URLSearchParams(search);
+  const splitParam = (name: string) =>
+    params
+      .getAll(name)
+      .flatMap((value) => value.split(','))
+      .map((value) => value.trim())
+      .filter((value) => value !== '');
+
+  const labels = [...new Set(splitParam(LABELS_PARAM))];
+
+  const rawStatuses = splitParam(STATUS_PARAM).map((s) => s.toLowerCase());
+  const validStatuses = rawStatuses.filter((s): s is ApiStatus =>
+    (ALL_STATUSES as string[]).includes(s),
+  );
+  const statusNone = rawStatuses.includes(STATUS_NONE);
+  const hasStatus = validStatuses.length > 0 || statusNone;
+
+  if (labels.length === 0 && !hasStatus) {
+    return undefined;
+  }
+  return {
+    labels,
+    statuses: hasStatus
+      ? {
+          stable: validStatuses.includes('stable'),
+          experimental: validStatuses.includes('experimental'),
+          deprecated: validStatuses.includes('deprecated'),
+        }
+      : {...DEFAULT_API_FILTER_STATE.statuses},
+  };
+}
+
+/**
+ * Returns `search` with the filter parameters set from `state`.
+ * Other query parameters stay as they are.
+ */
+export function buildSearchWithFilter(
+  state: ApiFilterState,
+  search: string,
+): string {
+  const params = new URLSearchParams(search);
+  params.delete(LABELS_PARAM);
+  params.delete(STATUS_PARAM);
+  if (state.labels.length > 0) {
+    params.set(LABELS_PARAM, state.labels.join(','));
+  }
+  const shown = ALL_STATUSES.filter((status) => state.statuses[status]);
+  if (shown.length < ALL_STATUSES.length) {
+    params.set(STATUS_PARAM, shown.length > 0 ? shown.join(',') : STATUS_NONE);
+  }
+  // Keep commas readable in the address bar.
+  const query = params.toString().replace(/%2C/gi, ',');
+  return query ? `?${query}` : '';
+}
+
+/**
+ * True for pages that use the ISC API sidebar. NERM, IIQ and ARM API docs
+ * live under /docs/api too, but they have no filter.
+ */
+export function isIscApiPath(pathname: string): boolean {
+  return (
+    /^\/docs\/api(\/|$)/.test(pathname) &&
+    !/^\/docs\/api\/(nerm|iiq|arm)(\/|$)/.test(pathname)
+  );
+}
+
+/** Full URL of the current page with the filter from `state`. */
+export function buildFilterUrl(state: ApiFilterState): string {
+  const {origin, pathname, search, hash} = window.location;
+  return `${origin}${pathname}${buildSearchWithFilter(state, search)}${hash}`;
+}
+
 export function ApiFilterProvider({children}: {children: ReactNode}) {
+  const location = useLocation();
   // The first render uses the default state on the server and in the browser.
   // The stored state loads after hydration, so the HTML from SSR stays valid.
   const [state, setState] = useState<ApiFilterState>(DEFAULT_API_FILTER_STATE);
   const [loaded, setLoaded] = useState(false);
 
+  // Load the saved filter once. A filter in the URL wins over the saved one,
+  // and the panel opens so that the reader sees why the list is short.
   useEffect(() => {
-    setState(readStoredState());
+    const fromUrl = parseFilterFromSearch(window.location.search);
+    setState(
+      fromUrl ? {...fromUrl, collapsed: false} : readStoredState(),
+    );
     setLoaded(true);
   }, []);
+
+  // Apply a filter link that the reader opens inside the site.
+  useEffect(() => {
+    if (!loaded) {
+      return;
+    }
+    const fromUrl = parseFilterFromSearch(location.search);
+    if (fromUrl) {
+      setState((prev) =>
+        sameFilter(prev, fromUrl) ? prev : {...fromUrl, collapsed: false},
+      );
+    }
+    // Only a new URL applies a filter. State changes must not re-apply it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search, location.pathname]);
 
   useEffect(() => {
     if (!loaded) {
@@ -96,6 +210,24 @@ export function ApiFilterProvider({children}: {children: ReactNode}) {
       // Storage can be full or blocked. The filter then works for this visit only.
     }
   }, [state, loaded]);
+
+  // Keep the address bar in step with the filter on ISC API pages, so that
+  // the URL can be shared as it is. replaceState does not add a history entry
+  // and does not make the router reload or scroll the page.
+  useEffect(() => {
+    if (!loaded || !isIscApiPath(window.location.pathname)) {
+      return;
+    }
+    const {pathname, search, hash} = window.location;
+    const nextSearch = buildSearchWithFilter(state, search);
+    if (nextSearch !== search) {
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${pathname}${nextSearch}${hash}`,
+      );
+    }
+  }, [state, loaded, location.pathname]);
 
   const toggleLabel = useCallback((label: string) => {
     setState((prev) => ({
@@ -124,6 +256,25 @@ export function ApiFilterProvider({children}: {children: ReactNode}) {
     }));
   }, []);
 
+  const normalizeLabels = useCallback((knownLabels: string[]) => {
+    setState((prev) => {
+      const byLowerCase = new Map(
+        knownLabels.map((label) => [label.toLowerCase(), label]),
+      );
+      const labels = [
+        ...new Set(
+          prev.labels
+            .map((label) => byLowerCase.get(label.toLowerCase()))
+            .filter((label): label is string => !!label),
+        ),
+      ];
+      const unchanged =
+        labels.length === prev.labels.length &&
+        labels.every((label, i) => label === prev.labels[i]);
+      return unchanged ? prev : {...prev, labels};
+    });
+  }, []);
+
   const value = useMemo<ApiFilterContextValue>(() => {
     const hiddenStatuses = Object.values(state.statuses).filter((v) => !v)
       .length;
@@ -136,13 +287,25 @@ export function ApiFilterProvider({children}: {children: ReactNode}) {
       toggleStatus,
       setCollapsed,
       reset,
+      normalizeLabels,
     };
-  }, [state, toggleLabel, toggleStatus, setCollapsed, reset]);
+  }, [state, toggleLabel, toggleStatus, setCollapsed, reset, normalizeLabels]);
 
   return (
     <ApiFilterContext.Provider value={value}>
       {children}
     </ApiFilterContext.Provider>
+  );
+}
+
+function sameFilter(
+  a: Pick<ApiFilterState, 'labels' | 'statuses'>,
+  b: Pick<ApiFilterState, 'labels' | 'statuses'>,
+): boolean {
+  return (
+    a.labels.length === b.labels.length &&
+    a.labels.every((label, i) => label.toLowerCase() === b.labels[i].toLowerCase()) &&
+    ALL_STATUSES.every((status) => a.statuses[status] === b.statuses[status])
   );
 }
 
@@ -190,7 +353,11 @@ export function isItemVisible(
     return false;
   }
   if (state.labels.length > 0) {
-    return props.labels.some((label) => state.labels.includes(label));
+    // Labels from a URL can have a different case than the spec.
+    const selected = state.labels.map((label) => label.toLowerCase());
+    return props.labels.some((label) =>
+      selected.includes(label.toLowerCase()),
+    );
   }
   return true;
 }

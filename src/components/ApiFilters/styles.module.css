@@ -1,6 +1,11 @@
+/*
+ * Sidebar links use `padding-left: 13%` (src/css/custom.css). The panel uses
+ * the same value, minus the 0.25rem inner padding of its rows, so that its
+ * content lines up with the link text below it.
+ */
 .panel {
   margin: 0 0 0.5rem;
-  padding: 0.25rem 0.5rem 0.5rem;
+  padding: 0.5rem 0.75rem 0.75rem calc(13% - 0.25rem);
   border-bottom: 1px solid var(--ifm-toc-border-color);
 }
 
@@ -9,7 +14,7 @@
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.35rem 0.25rem;
+  padding: 0.35rem 0.25rem 0.35rem 0.375rem;
   font-weight: 600;
   color: var(--ifm-menu-color);
   border-radius: 0.25rem;
@@ -67,6 +72,7 @@
 
 .groupTitle {
   margin-bottom: 0.25rem;
+  padding: 0;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -112,6 +118,20 @@
   align-items: center;
   font-size: 0.8rem;
   color: var(--ifm-color-emphasis-700);
+}
+
+.footerActions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .resetLink {

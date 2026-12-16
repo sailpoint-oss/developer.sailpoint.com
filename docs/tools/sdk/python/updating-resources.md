@@ -19,8 +19,8 @@ This example 'update WorkGroup' script updates the description for the work grou
 
 ```python
 from sailpoint import ApiClient, GovernanceGroupsApi
-from sailpoint.governance_groups.models.jsonpatchoperation import Jsonpatchoperation
-from sailpoint.governance_groups.models.jsonpatchoperation_value import JsonpatchoperationValue
+from sailpoint.governance_groups.models.json_patch_operation import JsonPatchOperation
+from sailpoint.governance_groups.models.json_patch_operation_value import JsonPatchOperationValue
 from sailpoint.configuration import Configuration
 
 configuration = Configuration()
@@ -31,10 +31,10 @@ workgroups_api_instance = GovernanceGroupsApi(api_client)
 
 workgroup = workgroups_api_instance.list_workgroups_v1(filters='name eq "DB Access Governance Group"')[0]
 
-json_patch_operation = [Jsonpatchoperation(op='replace', path='/description', value=JsonpatchoperationValue('This is an updated description for the workgroup.'))]
+json_patch_operation = [JsonPatchOperation(op='replace', path='/description', value=JsonPatchOperationValue('This is an updated description for the workgroup.'))]
 
 try:
-    workgroupResponse = workgroups_api_instance.patch_workgroup_v1(workgroup.id, jsonpatchoperation=json_patch_operation)
+    workgroupResponse = workgroups_api_instance.patch_workgroup_v1(workgroup.id, json_patch_operation=json_patch_operation)
     print("The response of GovernanceGroupsApi->patch_workgroup_v1:\n")
     print(workgroupResponse)
 except Exception as e:
@@ -59,7 +59,7 @@ name='DB Access Governance Group'
 description='This is an updated description for the workgroup.' 
 member_count=0 
 connection_count=0
-owner=WorkgroupdtoOwner(
+owner=WorkgroupDtoOwner(
     type='IDENTITY', 
     id='0003c25c365e492381d4e557b6159f9b', 
     name='Brian Mendoza')

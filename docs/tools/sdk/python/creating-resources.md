@@ -19,8 +19,8 @@ Copy this 'create WorkGroup' script into your Python project to try it out:
 
 ```python showLineNumbers
 from sailpoint import ApiClient, PublicIdentitiesApi, GovernanceGroupsApi
-from sailpoint.governance_groups.models.workgroupdto import Workgroupdto
-from sailpoint.governance_groups.models.workgroupdto_owner import WorkgroupdtoOwner
+from sailpoint.governance_groups.models.workgroup_dto import WorkgroupDto
+from sailpoint.governance_groups.models.workgroup_dto_owner import WorkgroupDtoOwner
 from sailpoint.configuration import Configuration
 
 configuration = Configuration()
@@ -32,9 +32,9 @@ workgroups_api_instance = GovernanceGroupsApi(api_client)
 
 identity = identities_api_instance.get_public_identities_v1(limit=1)[0]
 
-workgroup = Workgroupdto(name='DB Access Governance Group', 
+workgroup = WorkgroupDto(name='DB Access Governance Group', 
                          description='Description of the Governance Group', 
-                         owner=WorkgroupdtoOwner(id=identity.id, 
+                         owner=WorkgroupDtoOwner(id=identity.id, 
                                                  name=identity.name, 
                                                  type='IDENTITY'))
 
@@ -65,7 +65,7 @@ name='DB Access Governance Group'
 description='Description of the Governance Group' 
 member_count=0 
 connection_count=0
-owner=WorkgroupdtoOwner(type='IDENTITY', 
+owner=WorkgroupDtoOwner(type='IDENTITY', 
                         id='0003c25c365e492381d4e557b6159f9b', 
                         name='Brian Mendoza')
 ```

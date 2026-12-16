@@ -45,7 +45,7 @@ This example imports the Transforms API, which allows you to call the `v1` versi
 
 To run the code, run this command:
 
-```go
+```bash
 python sdk.py
 ```
 
@@ -81,7 +81,7 @@ with ApiClient(configuration) as api_client:
 
 To run the code, run this command:
 
-```go
+```bash
 python sdk.py
 ```
 

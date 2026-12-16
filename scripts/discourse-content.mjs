@@ -1,6 +1,6 @@
 /**
- * Reads Community Blog and Video Library topics from Discourse and turns them
- * into the snapshots that the blog and video pages render.
+ * Reads Community Blog, Video Library and release notes topics from
+ * Discourse and turns them into the snapshots that the site pages render.
  * discourse-content-plugin.ts calls it on every build and start.
  *
  * A snapshot turns the "cooked" HTML of every post into a small JSON tree

@@ -60,6 +60,12 @@ const config: Config = {
         // leaving it enabled makes it generate its own empty index page at the same
         // `/blog` route, which collides with the custom page under onDuplicateRoutes: 'throw'.
         blog: false,
+        // The release notes need a login and have a noindex robots tag
+        // (src/components/release-notes/LoginGate.tsx). Keep them out of the
+        // sitemap, so search engines do not get them as URLs to crawl.
+        sitemap: {
+          ignorePatterns: ['/release-notes/**'],
+        },
         theme: {
           customCss: [
             require.resolve('@fortawesome/fontawesome-free/css/all.min.css'),

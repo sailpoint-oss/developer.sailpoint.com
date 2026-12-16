@@ -20,14 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           # head.sha also works for PRs from forks. head_ref names a branch
           # that exists only in the fork.
           ref: ${{ github.event.pull_request.head.sha || github.ref }}
           
       - name: Run Slinky
-        uses: sailpoint-oss/slinky@v1
+        uses: sailpoint-oss/slinky@86740e111fca097b41b685da6e3b24cb14637721 # v1.0.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -37,7 +37,7 @@ jobs:
         
       - name: Upload artifacts
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: slinky-results
           path: |

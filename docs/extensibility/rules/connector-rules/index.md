@@ -13,7 +13,7 @@ tags: ['Rules']
 
 **Connector-Executed Rules** or **Connector Rules** are rules that are executed in the SailPoint Identity Security virtual appliance, and they are usually extensions of the connector itself. The rules are commonly used to perform complex connector-related functions, so they are specific to only certain connectors. Because these rules execute in the virtual appliance, they do not have access to query the SailPoint Identity Security data model or fetch information from the platform. They rely instead on contextual information sent from SailPoint Identity Security. Connector-executed rules may also have managed connections provided in their contexts to support querying end systems or sources. Though these managed connections may be used, making additional connections or call-outs is not allowed.
 
-Unlike cloud rules, connector rules do not have a rule review process. Instead, changes made with the [Connector Rule REST APIs](https://developer.sailpoint.com/docs/api/connector-rule-management) must be approved before they take effect. For more details, see [Configuration Process](#configuration-process) and [Connector Rule approval workflow](#connector-rule-approval-workflow).
+Unlike cloud rules, connector rules do not have a rule review process and are directly editable with the [Connector Rule REST APIs](https://developer.sailpoint.com/docs/api/connector-rule-management). For more details, see [Configuration Process](#configuration-process).
 
 ## Supported connector Rules
 
@@ -35,98 +35,26 @@ Unlike cloud rules, connector rules do not have a rule review process. Instead, 
 
 ## Configuration process
 
-Connector Rules are managed with the [Connector Rule REST APIs](https://developer.sailpoint.com/docs/api/connector-rule-management), which provide ability to interact with rules directly. Create and update requests are held for approval before they take effect. See [Connector Rule approval workflow](#connector-rule-approval-workflow).
+Connector Rules are directly editable with the [Connector Rule REST APIs](https://developer.sailpoint.com/docs/api/connector-rule-management), which provide ability to interact with rules directly.
 
 | Name | Path |
 | --- | --- |
-| [List Connector Rules](/docs/api/get-connector-rule-list-v-1) | `GET /connector-rules/v1/` |
-| [Get Connector Rule](/docs/api/get-connector-rule-v-1) | `GET /connector-rules/v1/[id]` |
-| Get Pending Connector Rule Change | `GET /connector-rules/v1/[id]/draft` |
-| [Create Connector Rule](/docs/api/create-connector-rule-v-1) | `POST /connector-rules/v1/` |
-| [Update Connector Rule](/docs/api/put-connector-rule-v-1) | `PUT /connector-rules/v1/[id]` |
-| [Delete Connector Rule](/docs/api/delete-connector-rule-v-1) | `DELETE /connector-rules/v1/[id]` |
-| [Validate Connector Rule](/docs/api/test-connector-rule-v-1) | `POST /connector-rules/v1/validate` |
+| [List Connector Rules](/docs/api/get-connector-rule-list-v-1) | `GET /beta/connector-rules/` |
+| [Get Connector Rule](/docs/api/get-connector-rule-v-1) | `GET /beta/connector-rules/[id]` |
+| [Create Connector Rule](/docs/api/create-connector-rule-v-1) | `POST /beta/connector-rules/` |
+| [Update Connector Rule](/docs/api/put-connector-rule-v-1) | `PUT /beta/connector-rules/[id]` |
+| [Delete Connector Rule](/docs/api/delete-connector-rule-v-1) | `DELETE /beta/connector-rules/[id]` |
+| [Validate Connector Rule](/docs/api/test-connector-rule-v-1) | `POST /beta/connector-rules/validate` |
 
-<!-- REVIEW: "Get Pending Connector Rule Change" has no docs link yet. Add it once the API reference page exists. -->
+:::info Rate limits
 
-## Connector Rule approval workflow
+Connector Rule write operations enforce tenant-level rate limits (exceeding them returns HTTP `429 Too Many Requests`):
 
-<!-- REVIEW: This section is new. Items marked TBD are unsettled in DEVREL-3774 and must be confirmed before publishing. -->
+- **Create (`POST /connector-rules`) and Delete (`DELETE /connector-rules/{id}`):** 10 requests per 20 minutes per tenant
+- **Update (`PUT /connector-rules/{id}`):** 15 requests per 10 minutes per tenant
+- **Import (`POST /connector-rules/import`):** 5 requests per 20 minutes per tenant
 
-Creating or updating a connector rule does not change the live rule right away. The change is saved as a draft and must be approved first.
-
-![Connector Rule Approval Lifecycle](../img/connector_rule_approval_lifecycle.png)
-
-1. **Submit:** `POST /connector-rules/v1` or `PUT /connector-rules/v1/[id]` returns `202 Accepted` with the change `id` and `status`. The live rule is not updated yet.
-2. **Automated review (if applicable):** The draft may be checked by automated review first (`PENDING_REVIEW`). <!-- REVIEW TBD: confirm when automated review applies. -->
-3. **Approval:** An authorized approver approves or rejects the change in **Approvals**, on the **Connector Rules** tab. By default, the requester can approve their own change. Administrators can turn off self-approval and select approvers instead. See [Who can approve](#who-can-approve).
-   The approver confirms with a one-time code (TOTP), also when the requester approves their own change. Organizations that use SSO sign in with their identity provider first.
-4. **Active:** After approval, the draft becomes the active version of the rule.
-
-A change that is not approved or rejected within 30 days expires and is deleted.
-
-### Who can approve
-
-Each tenant configures approvers for connector rules in **Approval Settings**, on the **Connector Rules** tab. <!-- REVIEW TBD: confirm the menu path to Approval Settings (for example, Admin > Approval Settings). -->
-
-- **Self-approval (default):** The requester approves their own change. This setting is the `REQUESTER` approver type. The requester must still confirm with TOTP.
-- **Configured approvers:** If you turn off self-approval, select approvers from Org Admins and from users with the `privileged-action-approver` capability (Privileged Action Approver). Org Admins can grant this capability to other users.
-
-Connector rules and [UI plugins](/docs/ui-plugins/approvals) have separate approval settings. You can use different approvers for each.
-
-Each approver needs a registered TOTP authenticator. If an approver has no authenticator, Identity Security Cloud prompts them to register one the first time they approve. Approvers can also register one in advance.
-
-After an approver authenticates with TOTP, the verification stays active for 15 minutes. After 15 minutes, the approver must authenticate again.
-
-Approvers do not need an additional UI right to see and act on connector rule requests in **Approvals**. <!-- REVIEW TBD: confirm that the sp:generic-approval-management right is not required in the release build. -->
-
-To check a pending change, call `GET /connector-rules/v1/[id]/draft`. The response contains the rule and its draft, including any approval decision and comments:
-
-```json
-{
-  "rule": {
-    "id": "2c91808674a2816a0174af21a6450009",
-    "name": "Example WebServices Rule"
-  },
-  "draft": {
-    "status": "APPROVAL_REJECTED",
-    "approval": {
-      "completed": true,
-      "decidedBy": "approver@example.com",
-      "comments": [
-        {
-          "author": "approver@example.com",
-          "comment": "Add error handling before the request is sent.",
-          "created": "2026-12-10T14:05:00.000Z"
-        }
-      ]
-    }
-  }
-}
-```
-
-### While a change is pending
-
-- A rule can have only one pending change at a time. <!-- REVIEW TBD: from the design doc; confirm with product. -->
-- `GET /connector-rules/v1/[id]` returns the active version of the rule until the change is approved.
-- A new rule that is still pending approval is not returned by List Connector Rules. <!-- REVIEW TBD: confirm the Get Connector Rule response for a new rule that is pending approval. -->
-- `PUT` and `DELETE` requests return `400 Bad Request` while a change is pending. <!-- REVIEW TBD: DEVREL-3774 lists 400 vs 409 for conflicts as unsettled. Confirm the code for a second update while pending. -->
-- When changes are disabled for a tenant, all create, update, and delete requests return `400 Bad Request`. <!-- REVIEW TBD: confirm the response code. -->
-
-### Draft statuses
-
-| Status | Blocks new changes | Description |
-| --- | --- | --- |
-| `PENDING_REVIEW` | Yes | The draft is in automated review. |
-| `PENDING_APPROVAL` | Yes | The draft is waiting for an approver. |
-| `REVIEW_REJECTED` | No | Automated review rejected the draft. It was not sent for approval. |
-| `APPROVAL_REJECTED` | No | An approver rejected the draft. See `decidedBy` and `comments`. |
-| `APPROVAL_CANCELLED` | No | The change was cancelled before it was approved. |
-| `APPROVAL_EXPIRED` | No | The change was not approved or rejected within 30 days and expired. |
-
-A non-blocking draft is replaced by the next create, update, or import. Deleting the rule removes its draft.
-
-For a step-by-step walkthrough, see [Connector Rule Approvals](../guides/connector_rule_approvals.md).
+:::
 
 SailPoint architectural optimizations have added resiliency and protections against malformed or long-running rules. These APIs also offer built-in protection and checking against potentially harmful code. For more information, see [Rule Code Restrictions](../../rules/index.md#rule-code-restrictions).
 
@@ -179,12 +107,6 @@ For the `PATCH` operations, you must provide an `op` key. For new configurations
 - `add` - Add a new value to the configuration. Use this operation if this is the first time you are setting the value, i.e. it has never been configured before.
 - `replace` - Use this operation to change the existing value. Use this operation if you are updating the value, i.e. you want to change the configuration.
 - `remove` - Removes a value from the configuration. Use this operation if you want to unset a value. **Caution: Removals can be destructive if the path is improperly configured. This can negatively alter your source config.**
-
-:::caution
-
-If a connector rule has a change pending approval, sources continue to use the active version of the rule until the change is approved. Connector rules that are already active continue to run until their next update.
-
-:::
 
 ## Example API calls by Rule type
 

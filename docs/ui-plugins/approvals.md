@@ -15,7 +15,7 @@ tags: ['ui-plugins']
 
 UI plugins run custom code in your SailPoint Identity Security tenant. For this reason, a new asset bundle does not take effect when you upload it. An authorized approver must approve the bundle first and confirm with a one-time code (TOTP).
 
-Connector rules use the same approval flow. For connector rules, see [Connector Rule approval workflow](/docs/extensibility/rules/connector-rules#connector-rule-approval-workflow).
+Connector rules use the same approval flow. <!-- REVIEW: link to the connector rule approval docs after that PR merges. -->
 
 ## How it works
 

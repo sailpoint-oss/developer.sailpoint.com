@@ -40,7 +40,7 @@ For more details, see [Cloud Rules](./cloud-rules/index.md).
 
 **Connector-Executed Rules** or **Connector Rules** are rules executed in the SailPoint Identity Security virtual appliance, and they are often an extension connector itself. The rules are commonly used for performing complex connector-related functions, so they are specific to only certain connectors. Because these rules execute in the virtual appliance, they do not have access to query the SailPoint Identity Security data model or fetch information from the platform. They rely instead on contextual information sent from SailPoint Identity Security. Connector-executed rules may also have managed connections supplied in their contexts to support querying end systems or sources. Though you may use these managed connections, you cannot make making additional connections or call-outs.
 
-For more details, see the [Connector Rules](./connector-rules/index.md).
+For more details, see the [Connector Rules](./connector-rules/index.md). Changes to connector rules made through the API must be approved before they take effect. See [Connector Rule approval workflow](./connector-rules/index.md#connector-rule-approval-workflow).
 
 ## Support considerations
 
@@ -53,6 +53,12 @@ From a SailPoint support perspective, rules are considered configurations. SailP
 SailPoint Identity Security deployments often require the deployment of rules to the client’s tenants. Because SailPoint Identity Security is a multi-tenant solution, rules that are poorly written can have negative performance implications on other tenants in the same cloud. As such, SailPoint requires all rules to be reviewed prior to deployment. The time to complete these reviews requires an expert services contract to leverage billable hours.
 
 This article covers common topics around this process including best practices, rule review expectations, and more.
+
+:::info
+
+The review process and SLAs in this section apply to Cloud Rules. Connector rules do not go through SailPoint rule review. They go through the approval workflow described in [Connector Rule approval workflow](./connector-rules/index.md#connector-rule-approval-workflow).
+
+:::
 
 ### SLAs for Rule review
 
@@ -79,6 +85,8 @@ In the case of rejection, we recommend submitting a new ticket to avoid a scenar
 A rule that has been approved in a sandbox tenant through the SailPoint rule review process, like an IdentityAttribute, Correlation or ManagerCorrelation rule or any other rule type, for example, can be migrated to the production SailPoint Identity Security tenant.
 
 This applies to all rule types, as the signature has been approved/verified during the SailPoint rule review process, the sp-config API allows you to import ANY ‘approved’ tenant rules. (this includes cloud rules!)
+
+A connector rule with a change pending approval blocks an sp-config import until the pending change is approved, rejected, cancelled, or expired.
 
 For more details on the sp-config API see [sp-config](/docs/api/export-sp-config-v-1)
 

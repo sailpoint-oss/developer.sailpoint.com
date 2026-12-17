@@ -63,7 +63,7 @@ jobs:
     runs-on: developer_site_runner
     steps:
       - name: Configure AWS credentials from Test account
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: arn:aws:iam::176038645705:role/github-action-role
           role-session-name: deploy-developer-site-infra-to-aws
@@ -72,7 +72,7 @@ jobs:
 
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - name: Check out repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           # pull_request_target checks out main by default. Build the exact
           # commit that the reviewer approved.
@@ -87,7 +87,7 @@ jobs:
       # into the portal workspace before the Docusaurus build runs.
       # ---------------------------------------------------------------------------
       - name: Check out golang-sdk
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: sailpoint-oss/golang-sdk
           path: golang-sdk
@@ -95,7 +95,7 @@ jobs:
           ref: main
 
       - name: Check out python-sdk
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: sailpoint-oss/python-sdk
           path: python-sdk
@@ -103,7 +103,7 @@ jobs:
           ref: main
 
       - name: Check out powershell-sdk
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: sailpoint-oss/powershell-sdk
           path: powershell-sdk
@@ -111,7 +111,7 @@ jobs:
           ref: main
 
       - name: Check out typescript-sdk
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: sailpoint-oss/typescript-sdk
           path: typescript-sdk
@@ -119,7 +119,7 @@ jobs:
           ref: main
 
       - name: Check out angular-sdk
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: sailpoint-oss/angular-sdk
           path: angular-sdk
@@ -129,7 +129,7 @@ jobs:
       # API specs are no longer committed to this repo — they are fetched here
       # and copied into static/api-specs by scripts/sync-sdk-docs-local.sh.
       - name: Check out api-specs
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: sailpoint-oss/api-specs
           path: api-specs
@@ -140,7 +140,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y rsync
 
       - name: Set up Java for openapi-generator-cli
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: '17'
@@ -149,7 +149,7 @@ jobs:
       # PRs, so that fork code cannot put files into the production build.
       - name: Cache SDK build outputs
         if: github.event_name != 'pull_request_target'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             golang-sdk/**/docs
@@ -161,7 +161,7 @@ jobs:
           restore-keys: sdk-docs-
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
 
@@ -178,7 +178,7 @@ jobs:
       # it. The key changes on every run, so each run saves its newer copy.
       - name: Cache Discourse content
         if: github.event_name != 'pull_request_target'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: node_modules/.cache/discourse-content
           key: discourse-content-${{ github.run_id }}-${{ github.run_attempt }}
@@ -193,12 +193,12 @@ jobs:
         run: SDK_ROOT=$GITHUB_WORKSPACE bash scripts/sync-sdk-docs-local.sh
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
           go-version: 1.21
 
       - name: setup SAM
-        uses: aws-actions/setup-sam@v2
+        uses: aws-actions/setup-sam@f84ec7d548307efafe33230528756de3c5841a17 # v2
       - name: set env vars
         run: |
           # Check for a PR first: for pull_request_target, github.ref is
@@ -253,7 +253,7 @@ jobs:
           aws s3 sync ./build "s3://$S3_BUCKET" --only-show-errors
       - name: Find Comment
         if: github.event.pull_request.number
-        uses: peter-evans/find-comment@v3
+        uses: peter-evans/find-comment@3eae4d37986fb5a8592848f6a574fdf654e61f9e # v3.1.0
         id: find-comment
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -261,7 +261,7 @@ jobs:
         continue-on-error: true
       - name: add cloudfront url to PR
         if: github.event.pull_request.number
-        uses: peter-evans/create-or-update-comment@v3
+        uses: peter-evans/create-or-update-comment@23ff15729ef2fc348714a3bb66d2f655ca9066f2 # v3.1.0
         with:
           comment-id: ${{ steps.find-comment.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}
@@ -273,7 +273,7 @@ jobs:
       - name: deploy to prod
         if: (github.event_name == 'push' || github.event_name == 'repository_dispatch') && github.ref == 'refs/heads/main'
         id: deploy_github_pages
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4.2.0
         with:
           target_branch: gh-pages
           build_dir: build

@@ -51,16 +51,21 @@ Connector Rules are managed with the [Connector Rule REST APIs](https://develope
 
 ## Connector Rule approval workflow
 
-<!-- REVIEW: This section is new. Items marked TBD are unsettled in DEVREL-3774 and must be confirmed before publishing. -->
-
 Creating or updating a connector rule does not change the live rule right away. The change is saved as a draft and must be approved first.
 
 ![Connector Rule Approval Lifecycle](../img/connector_rule_approval_lifecycle.png)
 
-1. **Submit:** `POST /connector-rules/v1` or `PUT /connector-rules/v1/[id]` returns `202 Accepted` with the change `id` and `status`. The live rule is not updated yet.
-2. **Automated review (if applicable):** The draft may be checked by automated review first (`PENDING_REVIEW`). <!-- REVIEW TBD: confirm when automated review applies. -->
-3. **Approval:** An approver in your tenant approves the change and re-authenticates with MFA. Approvers use a TOTP code. Organizations that use SAML also authenticate through SAML. <!-- REVIEW TBD: confirm the MFA method, any TOTP pre-registration requirement, approver role name, and Approvals UI path (e.g., Admin > Approvals) before publishing. -->
-4. **Active:** After approval, the draft becomes the active version of the rule.
+1. **Submit:** `POST /connector-rules/v1` or `PUT /connector-rules/v1/[id]` returns `202 Accepted` with the rule `id` and `status`. The live rule is not updated yet.
+2. **Automated review (if applicable):** If automated review applies to the change, the draft enters `PENDING_REVIEW` before it is sent for approval.
+3. **Approval:** One approval is required from an eligible approver — an individual identity who is an **Org Admin** or holds the **Privileged Action Approver** user level (governance groups are not supported). Approvers review and approve the change in **Approvals > Connector Rules** and must re-authenticate with a TOTP one-time code (organizations using SAML SSO also re-authenticate through their identity provider). Even if an organization opted out of org-wide forced TOTP, Org Admins and Privileged Action Approvers must have a TOTP authenticator registered before they can approve; inline TOTP registration is not available during approval. Reject, cancel, and reassign actions do not require TOTP.
+4. **Active:** After approval, the draft becomes the active version of the rule and the draft record is removed.
+
+### Self-approval and reviewer configuration
+
+- **Self Approval** is disabled by default. On an unconfigured tenant, requests are routed to all Org Admins and Privileged Action Approvers except the requester.
+- If a tenant has only one Org Admin and no Privileged Action Approvers and that admin submits a rule change while Self Approval is disabled, the request fails immediately (`APPROVAL_REJECTED` by `System Automation`). Add another Org Admin or assign the **Privileged Action Approver** user level, or enable **Self Approval**.
+- Admins can configure reviewers or enable **Self Approval** in **Admin > Global > System Settings > Feature Settings > Approval Settings > Connector Rules**.
+- When **Self Approval** is enabled, requests are assigned only to the requester (other reviewers are not assigned or notified, and reminders are turned off). Self-approval never auto-approves — the requester must still manually approve in **Approvals > Connector Rules** with an eligible role and TOTP re-authentication. Enabling Self Approval clears any previously saved reviewers; if you later disable it, you must re-add custom reviewers.
 
 To check a pending change, call `GET /connector-rules/v1/[id]/draft`. The response contains the rule and its draft, including any approval decision and comments:
 
@@ -71,9 +76,13 @@ To check a pending change, call `GET /connector-rules/v1/[id]/draft`. The respon
     "name": "Example WebServices Rule"
   },
   "draft": {
+    "requestType": "UPDATE",
     "status": "APPROVAL_REJECTED",
+    "authorId": "2c91808674a2816a0174af21a6450001",
+    "created": "2026-12-10T13:50:00.000Z",
+    "modified": "2026-12-10T14:05:00.000Z",
     "approval": {
-      "completed": true,
+      "completed": "2026-12-10T14:05:00.000Z",
       "decidedBy": "approver@example.com",
       "comments": [
         {
@@ -87,13 +96,16 @@ To check a pending change, call `GET /connector-rules/v1/[id]/draft`. The respon
 }
 ```
 
+Once a draft is approved, it is promoted to the active rule and deleted, so `GET /connector-rules/v1/[id]/draft` returns `404 Not Found`. Use `GET /connector-rules/v1/[id]` to verify the active rule.
+
 ### While a change is pending
 
-- A rule can have only one pending change at a time. <!-- REVIEW TBD: from the design doc; confirm with product. -->
-- `GET /connector-rules/v1/[id]` returns the active version of the rule until the change is approved.
-- A new rule that is still pending approval is not returned by List Connector Rules. <!-- REVIEW TBD: confirm the Get Connector Rule response for a new rule that is pending approval. -->
-- `PUT` and `DELETE` requests return `400 Bad Request` while a change is pending. <!-- REVIEW TBD: DEVREL-3774 lists 400 vs 409 for conflicts as unsettled. Confirm the code for a second update while pending. -->
-- When changes are disabled for a tenant, all create, update, and delete requests return `400 Bad Request`. <!-- REVIEW TBD: confirm the response code. -->
+- A rule can have only one pending change at a time.
+- `GET /connector-rules/v1/[id]` returns the active version of the rule until the change is approved, or `404 Not Found` for a newly created rule that is still pending approval.
+- A newly created rule that is still pending approval is not returned by List Connector Rules (`GET /connector-rules/v1` returns active rules only).
+- `PUT` and `DELETE` requests return `400 Bad Request` (`REFERENCE_CONFLICT`) while a change is pending.
+- Creating a rule with a name that already exists (active or pending) returns `400 Bad Request` (`REFERENCE_CONFLICT`).
+- When connector rule changes are disabled for a tenant, all create, update, and delete requests return `400 Bad Request`.
 
 ### Draft statuses
 
@@ -102,9 +114,9 @@ To check a pending change, call `GET /connector-rules/v1/[id]/draft`. The respon
 | `PENDING_REVIEW` | Yes | The draft is in automated review. |
 | `PENDING_APPROVAL` | Yes | The draft is waiting for an approver. |
 | `REVIEW_REJECTED` | No | Automated review rejected the draft. It was not sent for approval. |
-| `APPROVAL_REJECTED` | No | An approver rejected the draft. See `decidedBy` and `comments`. |
+| `APPROVAL_REJECTED` | No | An approver rejected the draft (or `System Automation` rejected it because no eligible approvers were available). See `decidedBy` and `comments`. |
 | `APPROVAL_CANCELLED` | No | The change was cancelled before it was approved. |
-| `APPROVAL_EXPIRED` | No | The change was not approved in time and expired. <!-- REVIEW TBD: confirm the 30-day expiry before publishing. --> |
+| `APPROVAL_EXPIRED` | No | The change was not approved within the 30-day timeout and expired. |
 
 A non-blocking draft is replaced by the next create, update, or import. Deleting the rule removes its draft.
 
@@ -164,7 +176,7 @@ For the `PATCH` operations, you must provide an `op` key. For new configurations
 
 :::caution
 
-If a connector rule has a change pending approval, sources continue to use the active version of the rule until the change is approved. <!-- REVIEW TBD: confirm source behavior with product. -->
+If a connector rule has a change pending approval, sources continue to use the active version of the rule until the change is approved.
 
 :::
 

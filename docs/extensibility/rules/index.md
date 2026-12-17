@@ -86,7 +86,7 @@ A rule that has been approved in a sandbox tenant through the SailPoint rule rev
 
 This applies to all rule types, as the signature has been approved/verified during the SailPoint rule review process, the sp-config API allows you to import ANY ‘approved’ tenant rules. (this includes cloud rules!)
 
-A connector rule with a change pending approval may block an sp-config import until the change is approved or cancelled. <!-- REVIEW TBD: sp-config import behavior for connector rules with pending approval is unsettled in DEVREL-3774. Confirm before publishing. -->
+A connector rule with a change pending approval blocks an sp-config import until the pending change is approved, rejected, cancelled, or expired.
 
 For more details on the sp-config API see [sp-config](/docs/api/export-sp-config-v-1)
 

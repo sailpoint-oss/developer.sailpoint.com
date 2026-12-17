@@ -11,8 +11,6 @@ slug: /extensibility/rules/guides/connector-rule-approvals
 tags: ['Rules', 'Guides', 'Connector', 'Approvals']
 ---
 
-<!-- REVIEW: This guide is new. Items marked TBD are unsettled and must be confirmed before publishing. -->
-
 ## Overview
 
 Changes to connector rules made with the [Connector Rule REST APIs](https://developer.sailpoint.com/docs/api/connector-rule-management) are held for approval before they take effect. In this guide you'll learn how to:
@@ -28,9 +26,10 @@ For the status definitions and the full endpoint list, see [Connector Rule appro
 
 ## Before you begin
 
-- You need an API token for a user who can create or update connector rules in your tenant. <!-- REVIEW TBD: confirm the required API scope or role. -->
-- Approvers need an approver role and must register TOTP (one-time code) before they can approve. <!-- REVIEW TBD: confirm the approver role name, TOTP registration steps, and the Approvals UI path (e.g., Admin > Approvals). -->
-- The requester can't approve their own change. <!-- REVIEW TBD: confirm with product. -->
+- You need an API token for a user with permission to create or update connector rules in your tenant (such as an Org Admin).
+- Eligible approvers are individual identities who are **Org Admins** or hold the **Privileged Action Approver** user level (governance groups are not supported). One approval is required.
+- Approvers must register a TOTP authenticator app before they can approve — even if your organization opted out of org-wide forced TOTP. Inline TOTP registration is not available during approval re-authentication.
+- **Self-approval is disabled by default.** On an unconfigured tenant, requests are routed to all Org Admins and Privileged Action Approvers except the requester. If your tenant has only one Org Admin and no Privileged Action Approvers and that admin submits a change while Self Approval is disabled, the request fails immediately (`APPROVAL_REJECTED` by `System Automation`). To allow requestors to approve their own changes (still requiring manual approval and TOTP re-authentication), an admin can enable **Self Approval** in **Admin > Global > System Settings > Feature Settings > Approval Settings > Connector Rules**.
 
 ## Step 1: Validate the rule
 
@@ -45,7 +44,7 @@ curl -X POST "https://{tenant}.api.identitynow.com/connector-rules/v1/validate" 
 
 ## Step 2: Submit the change
 
-Use `POST /connector-rules/v1` to create a rule, or `PUT /connector-rules/v1/{id}` to update one. A successful request returns `202 Accepted` with the change `id` and `status`. Save the `id` so you can track the change.
+Use `POST /connector-rules/v1` to create a rule, or `PUT /connector-rules/v1/{id}` to update one. A successful request returns `202 Accepted` with the rule `id` and `status` (`PENDING_REVIEW` or `PENDING_APPROVAL`). Save the `id` so you can track the change.
 
 The live rule is not changed yet. The change waits in review or approval first.
 
@@ -53,25 +52,27 @@ The live rule is not changed yet. The change waits in review or approval first.
 
 ![CI/CD Polling Pattern](../img/connector_rule_cicd_polling.png)
 
-Call `GET /connector-rules/v1/{id}/draft` to see the current status. Poll it until the status is no longer `PENDING_REVIEW` or `PENDING_APPROVAL`.
+Call `GET /connector-rules/v1/{id}/draft` to see the current status. Poll it until the status is no longer `PENDING_REVIEW` or `PENDING_APPROVAL`, or until the endpoint returns `404 Not Found`.
 
 ```bash
 curl "https://{tenant}.api.identitynow.com/connector-rules/v1/{id}/draft" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-Approval is a human step, so polling more often than needed doesn't speed it up. <!-- REVIEW TBD: confirm recommended polling interval and any rate limits. -->
+When a draft is approved, it is promoted to the active rule and the draft record is removed, so `GET /connector-rules/v1/{id}/draft` returns `404 Not Found`. When you receive `404`, call `GET /connector-rules/v1/{id}` to confirm that the rule is active.
+
+Approval is a human step, so poll at a modest interval (for example, every 30–60 seconds) rather than tight loops to avoid unnecessary API load and rate limiting.
 
 ## Step 4: Handle the outcome
 
 | Status | What it means | What to do |
 | --- | --- | --- |
 | `PENDING_REVIEW` or `PENDING_APPROVAL` | The change is still in progress. | Keep waiting. You can't submit another change for this rule until this one finishes. |
-| Approved (rule is active) | The draft is now the active version. | Continue to Step 5. |
+| `404 Not Found` from `/draft` (Approved) | The draft was approved, promoted to the active version, and removed. | Continue to Step 5 to verify the active rule with `GET /connector-rules/v1/{id}`. |
 | `REVIEW_REJECTED` | Automated review rejected the draft. It was not sent for approval. | Read `draft.approval`, fix the rule, and resubmit. |
-| `APPROVAL_REJECTED` | An approver rejected the change. | Read `draft.approval.decidedBy` and `draft.approval.comments`, fix the rule, and resubmit. |
+| `APPROVAL_REJECTED` | An approver rejected the change (or `System Automation` rejected it because no eligible approvers were available). | Read `draft.approval.decidedBy` and `draft.approval.comments`, fix the rule, and resubmit. |
 | `APPROVAL_CANCELLED` | The change was cancelled before approval. | Resubmit if you still need the change. |
-| `APPROVAL_EXPIRED` | The change was not approved in time. | Resubmit the change. <!-- REVIEW TBD: confirm the 30-day expiry. --> |
+| `APPROVAL_EXPIRED` | The change was not approved within the 30-day timeout. | Resubmit the change. |
 
 A resubmitted change replaces a draft in a non-blocking status (`REVIEW_REJECTED`, `APPROVAL_REJECTED`, `APPROVAL_CANCELLED`, or `APPROVAL_EXPIRED`).
 
@@ -84,7 +85,7 @@ curl "https://{tenant}.api.identitynow.com/connector-rules/v1/{id}" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-Check that the `sourceCode.version` matches your change. <!-- REVIEW TBD: confirm the version field to check. -->
+Check that `sourceCode.version` and `sourceCode.script` match your change.
 
 Then attach the rule to a source, as described in [Attaching connector-related Rules to sources](../connector-rules/index.md#attaching-connector-related-rules-to-sources).
 
@@ -94,18 +95,37 @@ Then attach the rule to a source, as described in [Attaching connector-related R
 
 If you approve changes in your tenant:
 
-1. Open the pending change in the Approvals area of the UI. <!-- REVIEW TBD: confirm the Approvals UI path. -->
-2. Review the rule code and the change. <!-- REVIEW TBD: confirm how the Approvals UI shows the change against the active version. -->
-3. Approve or reject with a comment. A rejection needs a comment so the requester knows what to fix.
-4. Re-authenticate when prompted. If your tenant uses SAML SSO, you sign in through your identity provider. Then enter your TOTP one-time code. <!-- REVIEW TBD: confirm the MFA flow for SAML and non-SAML tenants. -->
+1. Open **Approvals > Connector Rules** in the Identity Security Cloud UI.
+2. Review the pending rule code and change details.
+3. Choose **Approve**, **Reject**, **Cancel**, or **Reassign**. Reassignment is restricted to eligible approvers (Org Admins and Privileged Action Approvers). A rejection requires a comment so the requester knows what to fix.
+4. When approving, complete re-authentication when prompted:
+   - If your tenant uses SAML SSO, sign in through your identity provider first.
+   - Enter your TOTP one-time code.
+   - If time-bound TOTP is enabled for your tenant, a verified TOTP session is reused for subsequent approvals within the configured window (default 15 minutes, same user and login session; skipped prompts do not extend the window).
+   - Reject, cancel, and reassign actions do not require TOTP.
 
-If the TOTP code fails or TOTP isn't registered, the approval fails. Register TOTP and try again. <!-- REVIEW TBD: confirm the failure message and registration path. -->
+:::info
+
+If you have not registered a TOTP authenticator app, you are redirected to the **"Authenticator app not set up"** page (`/ui/mfa-not-registered`) and cannot complete approval inline. Register a TOTP authenticator app in a separate session and retry, or reassign the request to another eligible approver who has TOTP registered.
+
+:::
+
+### Self-approval configuration
+
+Admins can enable **Self Approval** in **Admin > Global > System Settings > Feature Settings > Approval Settings > Connector Rules**:
+
+- Requests are assigned only to the requester; other reviewers are not assigned or notified, and reminders are turned off.
+- Self-approval never auto-approves — the requester must still open **Approvals > Connector Rules** and manually approve with an eligible role and TOTP re-authentication.
+- Enabling Self Approval clears any previously saved reviewers; if you later disable it, you must re-add custom reviewers.
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `400 Bad Request` on `PUT` or `DELETE` | The rule already has a pending change. | Wait for the pending change to finish, then retry. <!-- REVIEW TBD: confirm the response code. --> |
-| `400 Bad Request` on `POST` | A rule with the same name already exists. | Use a different name, or update the existing rule. <!-- REVIEW TBD: 400 vs 409 for name conflicts is unsettled. --> |
-| All writes return `400 Bad Request` | Changes are disabled for the tenant. | Contact SailPoint support. <!-- REVIEW TBD: confirm the response code and support path. --> |
-| A new rule doesn't appear in the list | It is still pending approval. | Check its draft status with `GET /connector-rules/v1/{id}/draft`. <!-- REVIEW TBD: confirm behavior. --> |
+| `400 Bad Request` (`REFERENCE_CONFLICT`) on `PUT` or `DELETE` | The rule already has a pending change. | Wait for the pending change to finish (or cancel it), then retry. |
+| `400 Bad Request` (`REFERENCE_CONFLICT`) on `POST` | A rule with the same name already exists (active or pending). | Use a different name, or update the existing rule. |
+| All writes return `400 Bad Request` | Connector rule changes are disabled for the tenant. | Contact SailPoint support. |
+| A new rule doesn't appear in `GET /connector-rules/v1` and `GET /connector-rules/v1/{id}` returns `404` | The new rule is still pending approval. | Check its draft status with `GET /connector-rules/v1/{id}/draft`. |
+| `GET /connector-rules/v1/{id}/draft` returns `404` after being `PENDING_APPROVAL` | The draft was approved and promoted to the active rule (or the rule was deleted). | Call `GET /connector-rules/v1/{id}` to confirm the active rule. |
+| Request immediately becomes `APPROVAL_REJECTED` by `System Automation` | Self Approval is disabled and the tenant has no other eligible approvers (for example, a single-admin tenant). | Add another Org Admin or assign the **Privileged Action Approver** user level, or enable **Self Approval** in **Admin > Global > System Settings > Feature Settings > Approval Settings > Connector Rules**. |
+| Approver is redirected to **"Authenticator app not set up"** (`/ui/mfa-not-registered`) | The approver does not have a TOTP authenticator registered (inline registration is not offered during approval). | Register a TOTP authenticator app in a separate session and retry, or reassign the request to an eligible approver who has TOTP registered. |

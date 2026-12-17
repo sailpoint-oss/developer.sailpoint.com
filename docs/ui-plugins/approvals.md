@@ -40,7 +40,7 @@ Approve or reject the pending bundle, then upload again.
 
 ## Who can approve
 
-To configure approvers for UI plugins, go to **Admin > Global > System Settings > Tenant Settings > Feature Settings > Approval Settings** and select the **UI Plugins** tab.
+To configure approvers for UI plugins, go to **Admin > Global > System Settings > Feature Settings > Approval Settings** and select the **UI Plugins** tab.
 
 - **Self-approval (default):** The requester approves their own upload. This setting is the `REQUESTER` approver type. The requester must still confirm with TOTP.
 - **Configured approvers:** If you turn off self-approval, select approvers from Org Admins and from users with the `privileged-action-approver` capability (Privileged Action Approver). Org Admins can grant this capability to other users.

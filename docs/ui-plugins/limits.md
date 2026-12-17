@@ -3,7 +3,7 @@ id: ui-plugins-limits
 title: Limits and Supported Files
 pagination_label: Limits and Supported Files
 sidebar_label: Limits and Supported Files
-sidebar_position: 5
+sidebar_position: 6
 sidebar_class_name: uiPluginsLimits
 keywords: ['ui', 'plugins', 'ui-plugins', 'limits', 'quota', 'file size', 'file types', 'extensions', 'mime', 'upload', 'asset bundle']
 description: Size and count limits for UI plugins, and the file types an asset bundle can contain.

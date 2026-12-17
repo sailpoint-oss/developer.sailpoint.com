@@ -52,6 +52,12 @@ UI Plugins are an experimental, gated capability. To work with them, your tenant
 
 If the feature is not enabled for your tenant, backend calls return a "not enabled for this tenant" error. If you are missing a right, the CLI reports which right the operation requires.
 
+## Approvals
+
+Each uploaded asset bundle must be approved before it takes effect. To approve, you need a registered TOTP (one-time code) authenticator. If you have no authenticator, SailPoint Identity Security prompts you to register one the first time you approve.
+
+By default, you can approve your own uploads. If your administrator turned off self-approval, an Org Admin or a user with the `privileged-action-approver` capability must approve them. For details, see [UI plugin approvals](/docs/ui-plugins/approvals).
+
 ## Recommended knowledge
 
 The starter template is an Angular project, so familiarity with Angular, TypeScript, HTML, and CSS is helpful. You can also attach the SailPoint UI plugin SDK to an existing web application — see `sail ui-plugins init --path` in the [CLI command reference](/docs/ui-plugins/cli-command-reference).

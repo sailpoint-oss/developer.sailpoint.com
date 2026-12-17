@@ -54,7 +54,7 @@ If the feature is not enabled for your tenant, backend calls return a "not enabl
 
 ## Approvals
 
-Each uploaded asset bundle must be approved before it takes effect. To approve, you need a registered TOTP (one-time code) authenticator. If you have no authenticator, SailPoint Identity Security prompts you to register one the first time you approve.
+Each uploaded asset bundle must be approved before it takes effect. To approve, you need a registered TOTP (one-time code) authenticator. You can register a TOTP authenticator only when you sign in. If you try to approve without a registered authenticator, an error message tells you to sign out. Sign in again, and register a TOTP authenticator when SailPoint Identity Security prompts you.
 
 By default, you can approve your own uploads. If your administrator turned off self-approval, an Org Admin or a user with the `privileged-action-approver` capability must approve them. For details, see [UI plugin approvals](/docs/ui-plugins/approvals).
 

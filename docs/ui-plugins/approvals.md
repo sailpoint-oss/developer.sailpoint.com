@@ -21,7 +21,7 @@ Connector rules use the same approval flow. <!-- REVIEW: link to the connector r
 
 1. **Upload:** You upload a bundle with `sail ui-plugins upload`. The CLI returns a `202 Accepted` response. SailPoint Identity Security holds the bundle in quarantine (a pending state). The bundle does not take effect yet.
 2. **Approval:** An authorized approver approves or rejects the bundle in **Approvals**, on the **UI Plugins** tab.
-3. **Authentication:** The approver confirms with a TOTP code. This step applies also to a requester who approves their own upload. Organizations that use SSO sign in with their identity provider first.
+3. **Authentication:** The approver confirms the decision with a TOTP code. This step applies also to a requester who approves their own upload.
 4. **Active:** After approval, the bundle becomes the active asset bundle of the plugin instance.
 
 A bundle that is not approved or rejected within 30 days expires and is deleted.
@@ -40,18 +40,20 @@ Approve or reject the pending bundle, then upload again.
 
 ## Who can approve
 
-Each tenant configures approvers for UI plugins in **Approval Settings**, on the **UI Plugins** tab. <!-- REVIEW TBD: confirm the menu path to Approval Settings (for example, Admin > Approval Settings). -->
+To configure approvers for UI plugins, go to **Admin > Global > System Settings > Tenant Settings > Feature Settings > Approval Settings** and select the **UI Plugins** tab.
 
 - **Self-approval (default):** The requester approves their own upload. This setting is the `REQUESTER` approver type. The requester must still confirm with TOTP.
 - **Configured approvers:** If you turn off self-approval, select approvers from Org Admins and from users with the `privileged-action-approver` capability (Privileged Action Approver). Org Admins can grant this capability to other users.
 
 UI plugins and connector rules have separate approval settings. You can use different approvers for each.
 
-Approvers do not need an additional UI right to see and act on UI plugin requests in **Approvals**. <!-- REVIEW TBD: confirm that the sp:generic-approval-management right is not required in the release build. -->
+SailPoint Identity Security assigns the approvers to a request at upload time. If you change the approver settings later, pending requests keep their original approvers. Only new uploads get the new approvers.
+
+<!-- REVIEW TBD: confirm whether users with the privileged-action-approver capability must also be Org Admins to approve (open question on the PR). -->
 
 ## TOTP and time-bound access
 
-Each approver needs a registered TOTP authenticator. If an approver has no authenticator, SailPoint Identity Security prompts them to register one the first time they approve. Approvers can also register one in advance.
+Each approver needs a registered TOTP authenticator. You can register a TOTP authenticator only when you sign in. If you try to approve without a registered authenticator, an error message tells you to sign out. Sign in again, and register a TOTP authenticator when SailPoint Identity Security prompts you.
 
 After you authenticate with TOTP, the verification stays active for 15 minutes. After 15 minutes, you must authenticate again. This time limit applies to requesters and approvers.
 
@@ -61,8 +63,7 @@ After you authenticate with TOTP, the verification stays active for 15 minutes. 
 2. Find the request and open its details to see what is changing.
 3. Optional: Add a comment. If you reject a bundle, add a comment that tells the requester what to fix.
 4. Select approve or reject.
-5. If your tenant uses SSO, sign in with your identity provider.
-6. If you approve, enter your TOTP code.
+5. Enter your TOTP code. <!-- REVIEW TBD: confirm that reject also requires TOTP. -->
 
 After you review a request, it moves to your reviewed items.
 

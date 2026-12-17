@@ -273,8 +273,7 @@ A new bundle does not take effect until an authorized approver approves it. By d
 1. In your tenant, open **Approvals** and select the **UI Plugins** tab.
 2. Open the request for `test-plugin` and review the details.
 3. Approve the request.
-4. If your tenant uses SSO, sign in with your identity provider.
-5. Enter your one-time code (TOTP). If you have no TOTP authenticator, SailPoint Identity Security prompts you to register one.
+4. Enter your one-time code (TOTP). If you have no TOTP authenticator, an error message tells you to sign out. Sign in again and register an authenticator, then approve the request.
 
 After approval, the bundle becomes the active asset bundle. Your TOTP verification stays active for 15 minutes.
 

@@ -1,0 +1,14 @@
+allOf:
+  - type: object
+    properties:
+      definition:
+        description: The workflow definition for the workflow execution
+        $ref: ./workflowdefinition.yaml
+      history:
+        type: array
+        description: List of workflow execution events for the given workflow execution
+        items:
+          $ref: ./workflowexecutionevent.yaml
+      trigger:
+        description: The trigger that initiated the workflow execution
+        $ref: ./workflowtrigger.yaml

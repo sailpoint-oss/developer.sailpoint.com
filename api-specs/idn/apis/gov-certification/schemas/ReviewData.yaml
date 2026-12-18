@@ -1,0 +1,17 @@
+description: An object holding the entity that is being reviewed
+type: object
+properties:
+  targetReference:
+    $ref: './TargetReference.yaml'
+  entitlement:
+    nullable: true
+    anyOf:
+      - $ref: './Entitlement.yaml'
+  accessProfile:
+    nullable: true
+    anyOf:
+      - $ref: './AccessProfile.yaml'
+  role:
+    nullable: true
+    anyOf:
+      - $ref: './Role.yaml'

@@ -1,0 +1,53 @@
+post:
+  operationId: testJitTicketReferenceV1
+  tags:
+  - JIT Access
+  summary: Test JIT ticket reference
+  description: |
+    Checks a Parameter Storage parameter or reference before it is saved on a ticket configuration.
+
+    Requires **idn:jit-config:update**. 
+
+    HTTP 200 is returned for both accepted and rejected references. **valid** is false when
+    **spsParameterId** is blank, when **spsReferenceId** is already linked to a ticket config for
+    the tenant, or when Parameter Storage does not return parameter data. **message** is null when
+    **valid** is true.
+
+    **User level:** ORG_ADMIN.
+  security:
+  - userAuth:
+    - idn:jit-config:update
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../schemas/jitvalidatereferencerequest.yaml
+  responses:
+    '200':
+      description: Reference check result. Invalid references are still returned with HTTP 200.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitvalidatereferenceresponse.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml

@@ -1,0 +1,365 @@
+get:
+  summary: Get human subtype provisioning policy
+  description: |
+    Get the CREATE provisioning policy of a human account subtype. The policy lists the attributes a new account of
+    the subtype gets.
+
+    Returns **404** when the subtype is unknown or is not a human account subtype, when it has no policy, or when the
+    experimental header is missing or human account subtype management is not enabled for the tenant.
+
+    The caller needs `idn:source-subtypes:read`.
+  operationId: getHumanAccountSubtypeProvisioningPolicyV2
+  tags:
+  - Human Account Subtypes
+  parameters:
+  - in: path
+    name: subtypeId
+    description: ID of the human account subtype.
+    required: true
+    x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+    schema:
+      type: string
+    example: 38453251-6be2-5f8f-df93-5ce19e295838
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  responses:
+    '200':
+      description: CREATE provisioning policy of the human account subtype.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/humanaccountsubtypeprovisioningpolicy.yaml
+          examples:
+            Policy:
+              value:
+                id: 54f626b4-c9d8-4f7e-b768-046c20583abb
+                subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+                name: Create Contractor Account
+                description: Fields used when creating an account for this human account subtype
+                usageType: CREATE
+                fields:
+                - name: mail
+                  transform:
+                    type: identityAttribute
+                    attributes:
+                      name: email
+                  attributes: {}
+                  isRequired: false
+                  type: string
+                  isMultiValued: false
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:source-subtypes:read
+  - applicationAuth:
+    - idn:source-subtypes:read
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - SOURCE_SUBADMIN
+post:
+  summary: Create human subtype provisioning policy
+  description: |
+    Create the CREATE provisioning policy of a human account subtype. A subtype has at most one policy.
+
+    The body must not contain `id` or `subtypeId`, and `usageType` must be `CREATE` (**400** otherwise). A blank
+    `name` defaults to the subtype's display name.
+
+    Returns **409** when the subtype already has a policy, or when creating human accounts by subtype is not enabled
+    for the tenant. Returns **404** when the subtype is unknown or is not a human account subtype, or when the
+    experimental header is missing or human account subtype management is not enabled for the tenant.
+
+    The caller needs `idn:source-subtypes:update`.
+  operationId: createHumanAccountSubtypeProvisioningPolicyV2
+  tags:
+  - Human Account Subtypes
+  parameters:
+  - in: path
+    name: subtypeId
+    description: ID of the human account subtype.
+    required: true
+    x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+    schema:
+      type: string
+    example: 38453251-6be2-5f8f-df93-5ce19e295838
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../schemas/humanaccountsubtypeprovisioningpolicy.yaml
+        examples:
+          Policy:
+            value:
+              name: Create Contractor Account
+              description: Fields used when creating an account for this human account subtype
+              usageType: CREATE
+              fields:
+              - name: mail
+                transform:
+                  type: identityAttribute
+                  attributes:
+                    name: email
+                attributes: {}
+                isRequired: false
+                type: string
+                isMultiValued: false
+  responses:
+    '201':
+      description: Stored CREATE provisioning policy of the human account subtype.
+      headers:
+        location:
+          description: URL of the stored provisioning policy.
+          schema:
+            type: string
+            format: uri
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/humanaccountsubtypeprovisioningpolicy.yaml
+          examples:
+            Policy:
+              value:
+                id: 54f626b4-c9d8-4f7e-b768-046c20583abb
+                subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+                name: Create Contractor Account
+                description: Fields used when creating an account for this human account subtype
+                usageType: CREATE
+                fields:
+                - name: mail
+                  transform:
+                    type: identityAttribute
+                    attributes:
+                      name: email
+                  attributes: {}
+                  isRequired: false
+                  type: string
+                  isMultiValued: false
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '409':
+      description: >-
+        Conflict - the subtype already has a provisioning policy, or creating human accounts by subtype is not
+        enabled for the tenant.
+      content:
+        application/json:
+          schema:
+            $ref: ../../shared/schemas/errorresponsedto.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:source-subtypes:update
+  - applicationAuth:
+    - idn:source-subtypes:update
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - SOURCE_SUBADMIN
+patch:
+  summary: Update human subtype provisioning policy
+  description: |
+    Update the CREATE provisioning policy of a human account subtype with
+    [JSON Patch](https://tools.ietf.org/html/rfc6902) operations. Only `/name`, `/description` and `/fields` (and
+    paths under them) can be patched (**400** otherwise). The operations can be sent as
+    `application/json-patch+json` or `application/json`.
+
+    Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or
+    when the experimental header is missing or human account subtype management is not enabled for the tenant.
+    Returns **409** when creating human accounts by subtype is not enabled for the tenant.
+
+    The caller needs `idn:source-subtypes:update`.
+  operationId: updateHumanAccountSubtypeProvisioningPolicyV2
+  tags:
+  - Human Account Subtypes
+  parameters:
+  - in: path
+    name: subtypeId
+    description: ID of the human account subtype.
+    required: true
+    x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+    schema:
+      type: string
+    example: 38453251-6be2-5f8f-df93-5ce19e295838
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  requestBody:
+    required: true
+    description: JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).
+    content:
+      application/json-patch+json:
+        schema:
+          type: array
+          items:
+            $ref: ../../shared/schemas/jsonpatchoperation.yaml
+        examples:
+          ReplaceDescription:
+            value:
+            - op: replace
+              path: /description
+              value: Updated contractor account create fields
+      application/json:
+        schema:
+          type: array
+          items:
+            $ref: ../../shared/schemas/jsonpatchoperation.yaml
+        examples:
+          AddField:
+            value:
+            - op: add
+              path: /fields/-
+              value:
+                name: displayName
+                transform:
+                  type: identityAttribute
+                  attributes:
+                    name: displayName
+                attributes: {}
+                isRequired: false
+                type: string
+                isMultiValued: false
+  responses:
+    '200':
+      description: Updated CREATE provisioning policy of the human account subtype.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/humanaccountsubtypeprovisioningpolicy.yaml
+          examples:
+            Policy:
+              value:
+                id: 54f626b4-c9d8-4f7e-b768-046c20583abb
+                subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+                name: Create Contractor Account
+                description: Updated contractor account create fields
+                usageType: CREATE
+                fields:
+                - name: mail
+                  transform:
+                    type: identityAttribute
+                    attributes:
+                      name: email
+                  attributes: {}
+                  isRequired: false
+                  type: string
+                  isMultiValued: false
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '409':
+      description: Conflict - creating human accounts by subtype is not enabled for the tenant.
+      content:
+        application/json:
+          schema:
+            $ref: ../../shared/schemas/errorresponsedto.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:source-subtypes:update
+  - applicationAuth:
+    - idn:source-subtypes:update
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - SOURCE_SUBADMIN
+delete:
+  summary: Delete human subtype provisioning policy
+  description: |
+    Delete the CREATE provisioning policy of a human account subtype. New accounts of the subtype no longer get its
+    attributes. This works whether or not creating human accounts by subtype is enabled for the tenant.
+
+    Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or
+    when the experimental header is missing or human account subtype management is not enabled for the tenant.
+
+    The caller needs `idn:source-subtypes:delete`.
+  operationId: deleteHumanAccountSubtypeProvisioningPolicyV2
+  tags:
+  - Human Account Subtypes
+  parameters:
+  - in: path
+    name: subtypeId
+    description: ID of the human account subtype.
+    required: true
+    x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+    schema:
+      type: string
+    example: 38453251-6be2-5f8f-df93-5ce19e295838
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  responses:
+    '204':
+      $ref: ../../shared/responses/204.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:source-subtypes:delete
+  - applicationAuth:
+    - idn:source-subtypes:delete
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - SOURCE_SUBADMIN

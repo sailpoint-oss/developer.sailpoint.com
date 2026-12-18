@@ -1,0 +1,48 @@
+type: object
+nullable: true
+description: Access request configuration of the object.
+properties:
+  requestCommentsRequired:
+    type: boolean
+    default: false
+    description: Indicates whether the requester must enter a comment. Returned for access profiles.
+    example: false
+  denialCommentsRequired:
+    type: boolean
+    default: false
+    description: Indicates whether the reviewer must enter a comment to deny the request. Returned for access profiles.
+    example: false
+  requestCommentRequired:
+    type: boolean
+    default: false
+    description: Indicates whether the requester must enter a comment. Returned for entitlements.
+    example: false
+  denialCommentRequired:
+    type: boolean
+    default: false
+    description: Indicates whether the reviewer must enter a comment to deny the request. Returned for entitlements.
+    example: false
+  reauthorizationRequired:
+    type: boolean
+    default: false
+    description: Indicates whether the approver must authenticate again to approve the request.
+    example: false
+  requireEndDate:
+    type: boolean
+    default: false
+    description: Indicates whether the requester must give an end date for the access.
+    example: false
+  approvalSchemes:
+    type: array
+    description: Approval steps of the access request, in order.
+    items:
+      type: object
+      properties:
+        approverType:
+          type: string
+          description: Type of the approver.
+          example: GOVERNANCE_GROUP
+        approverId:
+          type: string
+          description: ID of the approver. Returned only for approver types that need one, such as GOVERNANCE_GROUP.
+          example: 7b7a4d82-fad4-46ec-8d5a-842843d09f0e

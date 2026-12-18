@@ -1,0 +1,30 @@
+type: object
+title: ProcessingDetails
+description: Details of the last processing failure of an identity.
+properties:
+  date:
+    type: string
+    format: date-time
+    description: When the processing failed.
+    example: '2018-06-25T20:22:28.104Z'
+    nullable: true
+  stage:
+    type: string
+    description: The processing stage in which the failure happened.
+    example: In Process
+    nullable: true
+  retryCount:
+    type: integer
+    format: int32
+    description: How many times processing was retried.
+    example: 0
+  stackTrace:
+    type: string
+    description: Stack trace of the processing error.
+    example: <stack trace>
+    nullable: true
+  message:
+    type: string
+    description: Message of the processing error.
+    example: <message>
+    nullable: true

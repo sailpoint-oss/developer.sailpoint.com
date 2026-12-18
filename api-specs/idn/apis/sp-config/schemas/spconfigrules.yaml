@@ -1,0 +1,21 @@
+type: object
+title: Config Object Rules
+description: Rules to be applied to the config object during the draft process.
+properties:
+  takeFromTargetRules:
+    type: array
+    nullable: true
+    description: Rules that take the value of a path from the target object instead of the source object. Null when the object type has no such rules.
+    items:
+      $ref: ./spconfigrule.yaml
+  defaultRules:
+    type: array
+    nullable: true
+    description: Rules that set a default value for a path in the object. Null when the object type has no default rules.
+    items:
+      $ref: ./spconfigrule.yaml
+  editable:
+    type: boolean
+    default: false
+    description: Indicates whether the object can be edited.
+    example: true

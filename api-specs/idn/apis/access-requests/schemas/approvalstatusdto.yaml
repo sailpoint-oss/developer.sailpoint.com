@@ -1,0 +1,163 @@
+type: object
+title: Approval Status Dto
+properties:
+  approvalId:
+    type: string
+    description: Unique identifier for the approval. May be null; use the `approvalIds` list on the item status to get the populated approval IDs.
+    example: 2c9180877b2b6ea4017b2c545f971429
+    nullable: true
+  forwarded:
+    type: boolean
+    default: false
+    description: True if the request for this item was forwarded from one owner to another.
+    example: false
+  forwardHistory:
+    type: array
+    nullable: true
+    items:
+      $ref: ./approvalforwardhistory.yaml
+    description: The history of approval forward action.
+  originalOwner:
+    nullable: true
+    description: Identity of original approval owner.
+    anyOf:
+      - $ref: ./identityreferencewithemail.yaml
+  currentOwner:
+    nullable: true
+    description: Identity of current approval owner.
+    anyOf:
+      - $ref: ./identityreferencewithemail.yaml
+  currentOwners:
+    type: array
+    nullable: true
+    description: Current owners of the work item, when it is assigned to several owners or owner groups.
+    items:
+      $ref: ./approvalownergroupref.yaml
+  reviewedBy:
+    nullable: true
+    description: Identity that reviewed the item. Null while the item is pending.
+    anyOf:
+      - $ref: ./identityreferencewithemail.yaml
+  reviewedByIdentities:
+    type: array
+    nullable: true
+    description: Identities or groups that reviewed the item, with their decisions.
+    items:
+      $ref: ./approvaldecisionref.yaml
+  modified:
+    type: string
+    format: date-time
+    description: Time at which item was modified.
+    example: '2019-08-23T18:52:57.398Z'
+    nullable: true
+  status:
+    $ref: ./manualworkitemstate.yaml
+  scheme:
+    $ref: ./approvalscheme.yaml
+  errorMessages:
+    type: array
+    items:
+      $ref: ../../shared/schemas/errormessagedto.yaml
+    description: If the request failed, includes any error messages that were generated.
+    nullable: true
+  comment:
+    type: string
+    description: Comment, if any, provided by the approver.
+    example: I approve this request
+    nullable: true
+  approverComments:
+    type: array
+    nullable: true
+    description: Comments added by approvers on this approval step.
+    items:
+      type: object
+      properties:
+        comment:
+          type: string
+          description: The comment text.
+          example: Approved for the Q3 project.
+        author:
+          type: object
+          description: Author of the comment.
+          properties:
+            identityID:
+              type: string
+              description: Identity ID of the author.
+              example: 2c3780a46faadee4016fb4e018c20652
+            name:
+              type: string
+              description: Display name of the author.
+              example: Allen Albertson
+        createdDate:
+          type: string
+          format: date-time
+          description: When the comment was added.
+          example: '2024-03-07T05:00:00.000Z'
+  startDate:
+    type: string
+    description: The date the access is scheduled to be provisioned (sunrise date), if one was requested.
+    format: date-time
+    example: '2020-07-01T00:00:00Z'
+    nullable: true
+  removeDate:
+    type: string
+    description: The date the role or access profile or entitlement is no longer assigned to the specified identity.
+    format: date-time
+    example: '2020-07-11T00:00:00Z'
+    nullable: true
+  timeoutConfig:
+    type: object
+    nullable: true
+    description: Timeout configuration of the approval step, when the approval is handled by the generic approvals service.
+    properties:
+      enabled:
+        type: boolean
+        description: Indicates if timeout is enabled.
+        default: false
+        example: true
+      daysUntilTimeout:
+        type: integer
+        format: int64
+        description: Number of days until the approval request times out.
+        example: 2
+      timeoutResult:
+        type: string
+        description: Result of the approval when it times out.
+        example: EXPIRED
+  approvalCriteria:
+    type: object
+    nullable: true
+    description: Criteria that decide when the approval step is approved or rejected, when the approval is handled by the generic approvals service.
+    properties:
+      type:
+        type: string
+        description: Type of the approval criteria.
+        example: SERIAL
+      approval:
+        type: object
+        nullable: true
+        description: Criteria for approval.
+        properties:
+          calculationType:
+            type: string
+            description: How the value is calculated.
+            example: COUNT
+          value:
+            type: integer
+            format: int64
+            description: Number or percentage of approvers needed.
+            example: 1
+      rejection:
+        type: object
+        nullable: true
+        description: Criteria for rejection.
+        properties:
+          calculationType:
+            type: string
+            description: How the value is calculated.
+            example: COUNT
+          value:
+            type: integer
+            format: int64
+            description: Number or percentage of rejecters needed.
+            example: 1

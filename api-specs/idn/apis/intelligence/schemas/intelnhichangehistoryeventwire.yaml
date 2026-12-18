@@ -1,0 +1,96 @@
+type: object
+required:
+  - id
+  - created
+  - action
+  - name
+  - operation
+  - status
+  - actor
+  - attributes
+description: |
+  One audit event recorded for a non-human identity, such as its creation, an update, an owner change,
+  a deletion, or a requested response action. Values the event does not carry are `null`.
+properties:
+  id:
+    type: string
+    description: Unique identifier of the audit event.
+    example: 647081bc-53e3-4150-9a29-69d223ed579e
+  created:
+    type: string
+    format: date-time
+    description: When the event happened.
+    example: '2026-12-03T20:18:32.106Z'
+  action:
+    type: string
+    description: Event type, for example `MACHINE_IDENTITY_CREATED`, `MACHINE_IDENTITY_UPDATED`, or `INTEL_NHI_RESPONSE_ACTION_REQUESTED`.
+    example: INTEL_NHI_RESPONSE_ACTION_REQUESTED
+  name:
+    type: string
+    nullable: true
+    description: Readable name of the event.
+    example: Request Response Action Submitted
+  operation:
+    type: string
+    nullable: true
+    description: Operation performed, for example `CREATE`, `UPDATE`, or `REQUEST`.
+    example: REQUEST
+  status:
+    type: string
+    nullable: true
+    description: Outcome of the operation, for example `PASSED` or `SUBMITTED`.
+    example: SUBMITTED
+  actor:
+    type: object
+    nullable: true
+    description: Who performed the change. `null` when the event has no actor.
+    required:
+      - name
+    properties:
+      name:
+        type: string
+        description: Name of the user or system that performed the change.
+        example: soc@example.com
+  attributes:
+    type: object
+    description: Event details. Always present. Each value is `null` when the event does not carry it.
+    required:
+      - ownerUpdateReason
+      - sourceName
+      - actionType
+      - reason
+      - externalAlertId
+      - requestId
+    properties:
+      ownerUpdateReason:
+        type: string
+        nullable: true
+        description: Why the owners changed. Set on owner changes only.
+        example: MANUAL_OWNER_UPDATE
+      sourceName:
+        type: string
+        nullable: true
+        description: |
+          On a response action, the security product that raised the alert, for example `CROWDSTRIKE`.
+          On an AI agent's creation, aggregation, or deletion, the name of the agent's source.
+        example: CROWDSTRIKE
+      actionType:
+        type: string
+        nullable: true
+        description: Response action that was requested. Set on response actions only.
+        example: DEACTIVATE_AGENT
+      reason:
+        type: string
+        nullable: true
+        description: Reason given for the response action. Set on response actions only.
+        example: Confirmed compromise, deactivate the agent.
+      externalAlertId:
+        type: string
+        nullable: true
+        description: Alert identifier in the security product that raised the alert. Set on response actions only.
+        example: CS-ALERT-12345
+      requestId:
+        type: string
+        nullable: true
+        description: Identifier of the response action request. Use it with the response action status endpoint. Set on response actions only.
+        example: 8fce8b75-115d-48b7-bca6-e1f6f3d87d44

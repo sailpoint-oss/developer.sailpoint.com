@@ -1,0 +1,23 @@
+description: Not Found - no identity attribute with this name exists.
+content:
+  application/json:
+    schema:
+      type: object
+      description: The error body that the identity attribute service returns when the identity attribute does not exist.
+      properties:
+        errorName:
+          type: string
+          description: The name of the error.
+          example: NotFoundException
+        errorMessage:
+          type: string
+          description: A description of the error.
+          example: Identity attribute [costCenter] not found
+        trackingId:
+          type: string
+          description: Unique tracking id for the error.
+          example: c41fcb8b9e8b40bcb30e9e61d49cad0d
+    example:
+      errorName: NotFoundException
+      errorMessage: Identity attribute [costCenter] not found
+      trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d

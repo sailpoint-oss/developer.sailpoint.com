@@ -1,0 +1,17 @@
+type: object
+description: This defines what access the segment is giving
+properties:
+  scope:
+    $ref: ./scopetype.yaml
+  visibility:
+    $ref: ./scopevisibilitytype.yaml
+  scopeFilter:
+    description: The filter that selects the objects of the scope. `null` when the visibility is not `FILTER`.
+    nullable: true
+    allOf:
+      - $ref: ./visibilitycriteria.yaml
+  scopeSelection:
+    description: The objects selected for the scope. `null` when the visibility is not `SELECTION`.
+    nullable: true
+    allOf:
+      - $ref: ./selection.yaml

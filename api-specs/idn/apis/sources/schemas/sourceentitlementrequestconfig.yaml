@@ -1,0 +1,14 @@
+type: object
+title: Source Entitlement Request Config
+description: Entitlement Request Configuration
+properties:
+  accessRequestConfig:
+    $ref: ./sourceentitlementaccessrequestconfig.yaml
+    description: Configuration for requesting access to entitlements
+  revocationRequestConfig:
+    description: >-
+      Configuration for revoking access to entitlements. This is null when no revocation request configuration is
+      set.
+    nullable: true
+    oneOf:
+      - $ref: ./sourceentitlementrevocationrequestconfig.yaml

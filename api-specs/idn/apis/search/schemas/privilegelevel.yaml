@@ -1,0 +1,20 @@
+type: object
+nullable: true
+description: Privilege level of the object.
+properties:
+  direct:
+    type: string
+    description: Privilege level that is set directly on the object.
+    example: HIGH
+  effective:
+    type: string
+    description: Privilege level that is in effect for the object.
+    example: HIGH
+  setBy:
+    type: string
+    description: Who or what set the privilege level.
+    example: SAILPOINT_MIGRATION
+  setByType:
+    type: string
+    description: How the privilege level was set.
+    example: OVERRIDE

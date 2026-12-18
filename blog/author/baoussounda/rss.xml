@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Ousmane N'DIAYE on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/baoussounda</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Using IdentityNow Workflows to Send a List of Uncorrelated Accounts After Aggregation</title>
+      <link>https://developer.sailpoint.com/blog/using-identitynow-workflows-to-send-a-list-of-uncorrelated-accounts-after-aggregation</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-identitynow-workflows-to-send-a-list-of-uncorrelated-accounts-after-aggregation</guid>
+      <pubDate>Thu, 11 Jan 2024 14:19:06 GMT</pubDate>
+      <dc:creator>Ousmane N'DIAYE</dc:creator>
+      <description>The goal of this blog is to show how create a workflow that will send an email with a list of uncorrelated accounts to a source owner after each aggregation. This workflow can keep the source owner…</description>
+      <category>workflows</category>
+      <category>aggregation</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

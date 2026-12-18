@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Mark Cheek on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/mcheek</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Updating Object Ownership in Bulk Using the Powershell SDK</title>
+      <link>https://developer.sailpoint.com/blog/updating-object-ownership-in-bulk-using-the-powershell-sdk</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/updating-object-ownership-in-bulk-using-the-powershell-sdk</guid>
+      <pubDate>Wed, 17 May 2023 16:42:36 GMT</pubDate>
+      <dc:creator>Mark Cheek</dc:creator>
+      <description>If the mover/leaver in question owns a lot of these objects, manually updating those in the UI can be frustrating and time-consuming. Thankfully, the API has operations to partially update (PATCH)…</description>
+      <category>entitlements</category>
+      <category>roles</category>
+      <category>sources</category>
+      <category>access-profiles</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>powershell-sdk</category>
+    </item>
+  </channel>
+</rss>

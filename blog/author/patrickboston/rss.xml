@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Patrick Boston on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/patrickboston</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Email Testing in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/email-testing-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/email-testing-in-identityiq</guid>
+      <pubDate>Sat, 06 May 2023 08:47:41 GMT</pubDate>
+      <dc:creator>Patrick Boston</dc:creator>
+      <description>IdentityIQ (IIQ) sends out a large number of emails to end users. These emails include everything from access request approvals, forwarded work items, certification notices, reminders, and more. It is…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

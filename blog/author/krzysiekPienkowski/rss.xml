@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Krzysztof Pienkowski on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/krzysiekPienkowski</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Introduction to IntelliJ Plugin for IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/introduction-to-intellij-plugin-for-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/introduction-to-intellij-plugin-for-identityiq</guid>
+      <pubDate>Fri, 27 Sep 2024 19:43:26 GMT</pubDate>
+      <dc:creator>Krzysztof Pienkowski</dc:creator>
+      <description>In this post, I’d like to introduce a small side project I’ve recently embarked on. As a experienced Java developer stepping into the world of IdentityIQ (IIQ), I quickly realized that our community…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

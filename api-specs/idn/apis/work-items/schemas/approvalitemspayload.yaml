@@ -1,0 +1,12 @@
+type: object
+title: Approval Items Payload
+description: The approval items of the work item to decide.
+properties:
+  approvalItemIds:
+    type: array
+    description: IDs of the approval items to approve or reject. The IDs must belong to the work item in the path.
+    items:
+      type: string
+    example:
+      - 1a453d4d756240ac8a68ee829899f083
+      - 2b564e5e867351bd9b79ff939900a194

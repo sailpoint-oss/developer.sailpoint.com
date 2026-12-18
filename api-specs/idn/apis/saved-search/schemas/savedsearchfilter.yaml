@@ -1,0 +1,56 @@
+type: object
+description: A filter on one field of a saved search.
+properties:
+  type:
+    type: string
+    description: |-
+      Type of the filter.
+      Additional values may be added in the future without notice.
+    enum:
+      - OR
+      - EXISTS
+      - RANGE
+      - TERMS
+      - TEXT
+    example: RANGE
+  filters:
+    type: array
+    nullable: true
+    description: Filters that are combined by an `OR` filter. This is null for other filter types.
+    items:
+      $ref: ./savedsearchfilter.yaml
+    example: null
+  range:
+    type: object
+    nullable: true
+    description: The range of values to be filtered. This is null when the filter type is not `RANGE`.
+    properties:
+      lower:
+        description: The lower bound of the range. This is null when the range has no lower bound.
+        nullable: true
+        allOf:
+          - $ref: ../../shared/schemas/bound.yaml
+      upper:
+        description: The upper bound of the range. This is null when the range has no upper bound.
+        nullable: true
+        allOf:
+          - $ref: ../../shared/schemas/bound.yaml
+  terms:
+    type: array
+    nullable: true
+    description: The terms to be filtered. This is null when the filter type is not `TERMS`.
+    items:
+      type: string
+    example:
+      - HR Employees
+      - Corporate Active Directory
+  matchAny:
+    type: boolean
+    description: Indicates whether a document matches when it matches any of the terms.
+    default: false
+    example: false
+  exclude:
+    type: boolean
+    description: Indicates if the filter excludes results.
+    default: false
+    example: false

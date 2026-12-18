@@ -1,0 +1,24 @@
+title: Nested Transform
+type: object
+description: >-
+  A transform that is defined inline, inside the attributes of another transform. It has the same `type` and
+  `attributes` as a top-level transform, and an optional `name`.
+required:
+  - type
+properties:
+  name:
+    type: string
+    description: Optional name of the nested transform.
+    example: firstDate
+  type:
+    type: string
+    description: The type of transform operation, for example `accountAttribute`, `dateFormat` or `static`.
+    example: dateFormat
+  attributes:
+    type: object
+    nullable: true
+    additionalProperties: true
+    description: The configuration of the nested transform. Values are specific to the transform type.
+    example:
+      inputFormat: MM/dd/yyyy
+      outputFormat: ISO8601

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>ADITYA PATHAK on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/aditya_pathak</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Scheduled SailPoint IdentityIQ Workflow Execution Using PowerShell</title>
+      <link>https://developer.sailpoint.com/blog/scheduled-sailpoint-identityiq-workflow-execution-using-powershell</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/scheduled-sailpoint-identityiq-workflow-execution-using-powershell</guid>
+      <pubDate>Thu, 03 Aug 2023 13:53:52 GMT</pubDate>
+      <dc:creator>ADITYA PATHAK</dc:creator>
+      <description>Using an admin account in IIQ , create an API client using Global Settings → API Authentication. E.g.</description>
+
+    </item>
+  </channel>
+</rss>

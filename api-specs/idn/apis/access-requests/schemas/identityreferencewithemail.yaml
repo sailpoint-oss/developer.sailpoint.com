@@ -1,0 +1,24 @@
+type: object
+title: Identity Reference With Email
+description: Reference to an identity or governance group.
+properties:
+  type:
+    type: string
+    description: DTO type of the referenced object.
+    enum:
+      - IDENTITY
+      - GOVERNANCE_GROUP
+    example: IDENTITY
+  id:
+    type: string
+    description: ID of the referenced object.
+    example: 2c3780a46faadee4016fb4e018c20652
+  name:
+    type: string
+    description: Display name of the referenced object.
+    example: Allen Albertson
+  email:
+    type: string
+    nullable: true
+    description: Email address of the referenced identity. Null for governance groups or when the identity has no email address.
+    example: allen.albertson@example.com

@@ -1,0 +1,18 @@
+type: object
+title: Connector Error Response
+description: >-
+  Error body that the connector service returns for some errors, for example when the source does not exist or does
+  not support the operation.
+properties:
+  errorName:
+    type: string
+    description: Name of the error.
+    example: NotFoundException
+  errorMessage:
+    type: string
+    description: Description of the error.
+    example: Application with ID or name 2c9180835d191a86015d28455b4a2329 was not found.
+  trackingId:
+    type: string
+    description: Unique tracking ID of the error.
+    example: d74eaa19716442758a47acde73a244a8

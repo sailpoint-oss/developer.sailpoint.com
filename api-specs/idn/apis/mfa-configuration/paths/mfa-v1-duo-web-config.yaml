@@ -1,0 +1,87 @@
+get:
+  operationId: getMFADuoConfigV1
+  tags:
+  - MFA Configuration
+  summary: Configuration of duo mfa method
+  description: This API returns the configuration of an Duo MFA method.
+  security:
+  - userAuth:
+    - idn:mfa-configuration:read
+    - idn:mfa-configuration:manage
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  responses:
+    '200':
+      description: The configuration of an Duo MFA method.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/mfaduoconfig.yaml
+          example:
+            mfaMethod: duo-web
+            enabled: true
+            host: www.example.com
+            accessKey: d******Y
+            identityAttribute: email
+            secretKey: 6******B
+            integrationKey: DI1234567890ABCDEFGH
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+put:
+  operationId: setMFADuoConfigV1
+  tags:
+  - MFA Configuration
+  summary: Set duo mfa configuration
+  description: This API sets the configuration of an Duo MFA method.
+  security:
+  - userAuth:
+    - idn:mfa-configuration:manage
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../schemas/mfaduoconfig.yaml
+        example:
+          mfaMethod: duo-web
+          enabled: true
+          host: www.example.com
+          accessKey: q******y
+          identityAttribute: email
+          secretKey: 1******B
+          integrationKey: DI1234567890ABCDEFGH
+  responses:
+    '200':
+      description: MFA configuration of an Duo MFA method.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/mfaduoconfig.yaml
+          example:
+            mfaMethod: duo-web
+            enabled: true
+            host: www.example.com
+            accessKey: q******y
+            identityAttribute: email
+            secretKey: 1******B
+            integrationKey: DI1234567890ABCDEFGH
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml

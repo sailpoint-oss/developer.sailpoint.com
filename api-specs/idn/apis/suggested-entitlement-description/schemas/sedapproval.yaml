@@ -1,0 +1,28 @@
+description: >-
+  Sed Approval Request Body. The shape of **items** depends on the tenant: when SED admin approval validation is on,
+  **items** is a map of SED ID to the description being approved; otherwise it is a list of SED IDs.
+type: object
+title: Sed Approval
+required:
+  - items
+properties:
+  items:
+    description: >-
+      The SEDs to approve. Either a list of SED IDs, or (when SED admin approval validation is on) an object that maps
+      each SED ID to the description being approved.
+    oneOf:
+      - type: array
+        description: List of SED IDs
+        items:
+          type: string
+          format: uuid
+        example:
+          - 016629d1-1d25-463f-97f3-c66868466502
+      - type: object
+        description: Map of SED ID to the description being approved
+        additionalProperties:
+          type: string
+        example:
+          016629d1-1d25-463f-97f3-c66868466502: Provides access to the payroll module.
+    example:
+      - 016629d1-1d25-463f-97f3-c66868466502

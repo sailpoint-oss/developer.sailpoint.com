@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Sahil Mukhija on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/smukhija</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Automating First-Day Access and Password-less Registration with SailPoint ISC and Microsoft TAP</title>
+      <link>https://developer.sailpoint.com/blog/automating-first-day-access-and-password-less-registration-with-sailpoint-isc-and-microsoft-tap</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/automating-first-day-access-and-password-less-registration-with-sailpoint-isc-and-microsoft-tap</guid>
+      <pubDate>Tue, 07 Jul 2026 03:58:16 GMT</pubDate>
+      <dc:creator>Sahil Mukhija</dc:creator>
+      <description>A practical implementation guide for automating Microsoft Temporary Access Pass generation using SailPoint ISC Workflows and Microsoft Graph APIs.</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

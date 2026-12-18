@@ -1,0 +1,8 @@
+type: array
+description: Owners of the object.
+example:
+  - id: 2c9180a46faadee4016fb4e018c20639
+    type: IDENTITY
+    name: Support
+items:
+  $ref: ./ownerreference.yaml

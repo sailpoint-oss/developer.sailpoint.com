@@ -1,0 +1,49 @@
+type: object
+title: Manual Work Item Details
+properties:
+  forwarded:
+    type: boolean
+    default: false
+    description: True if the request for this item was forwarded from one owner to another.
+    example: true
+  originalOwner:
+    nullable: true
+    description: Identity of original work item owner, if the work item has been forwarded.
+    anyOf:
+      - $ref: ./identityreferencewithemail.yaml
+  currentOwner:
+    nullable: true
+    description: Identity of current work item owner.
+    anyOf:
+      - $ref: ./identityreferencewithemail.yaml
+  modified:
+    type: string
+    format: date-time
+    nullable: true
+    description: Time at which item was modified.
+    example: '2019-08-23T18:52:57.398Z'
+  status:
+    $ref: ./manualworkitemstate.yaml
+  forwardHistory:
+    type: array
+    nullable: true
+    items:
+      $ref: ./approvalforwardhistory.yaml
+    description: The history of approval forward action.
+  currentOwners:
+    type: array
+    nullable: true
+    description: Current owners of the work item, when it is assigned to several owners or owner groups.
+    items:
+      $ref: ./approvalownergroupref.yaml
+  reviewedBy:
+    nullable: true
+    description: Identity that reviewed the item. Null while the item is pending.
+    anyOf:
+      - $ref: ./identityreferencewithemail.yaml
+  reviewedByIdentities:
+    type: array
+    nullable: true
+    description: Identities or groups that reviewed the item, with their decisions.
+    items:
+      $ref: ./approvaldecisionref.yaml

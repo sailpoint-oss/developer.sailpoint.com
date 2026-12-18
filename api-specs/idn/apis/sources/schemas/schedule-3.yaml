@@ -1,0 +1,38 @@
+type: object
+required:
+  - type
+  - cronExpression
+properties:
+  type:
+    type: string
+    enum:
+      - ACCOUNT_AGGREGATION
+      - GROUP_AGGREGATION
+      - APP_DISCOVERY
+      - AI_AGENT_AGGREGATION
+      - APPLICATION_DISCOVERY
+      - MACHINE_IDENTITY_AGGREGATION
+    description: The type of the Schedule.
+    example: ACCOUNT_AGGREGATION
+  cronExpression:
+    type: string
+    description: The cron expression of the schedule.
+    example: 0 0 5,13,21 * * ?
+  config:
+    type: object
+    nullable: true
+    readOnly: true
+    description: >-
+      Extra settings of the schedule. `datasetIds` lists the IDs of the datasets that the scheduled aggregation
+      covers; it is empty when the aggregation covers the whole source.
+    properties:
+      datasetIds:
+        type: array
+        nullable: true
+        description: IDs of the datasets that the scheduled aggregation covers.
+        items:
+          type: string
+        example: []
+    additionalProperties: true
+    example:
+      datasetIds: []

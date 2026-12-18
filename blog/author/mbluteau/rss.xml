@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Michel Bluteau on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/mbluteau</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>SaaS Connector Tutorial for the Salesforce SCIM API</title>
+      <link>https://developer.sailpoint.com/blog/saas-connector-tutorial-for-the-salesforce-scim-api</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/saas-connector-tutorial-for-the-salesforce-scim-api</guid>
+      <pubDate>Tue, 12 Mar 2024 14:38:10 GMT</pubDate>
+      <dc:creator>Michel Bluteau</dc:creator>
+      <description>While the SaaS Connectivity documentation includes simple examples for Airtable and Discourse here, several questions need to be answered when it comes to building a real-world, customer-ready, SaaS…</description>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>The Ultimate Troubleshooting Tool : AWS Lambda + CloudWatch</title>
+      <link>https://developer.sailpoint.com/blog/the-ultimate-troubleshooting-tool-aws-lambda-cloudwatch</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/the-ultimate-troubleshooting-tool-aws-lambda-cloudwatch</guid>
+      <pubDate>Fri, 23 Feb 2024 12:35:54 GMT</pubDate>
+      <dc:creator>Michel Bluteau</dc:creator>
+      <description>As part of my role, I work with developers to help them improve SCIM APIs for SailPoint IdentityNow and IdentityIQ Sources and Applications. I am also involved with the creation and testing of SaaS…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

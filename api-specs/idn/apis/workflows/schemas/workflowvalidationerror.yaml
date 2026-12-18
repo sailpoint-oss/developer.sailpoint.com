@@ -1,0 +1,22 @@
+title: Workflow Validation Error
+type: object
+description: >-
+  Error body that the workflow service returns with status 400 when the workflow (its name, trigger or steps) is not
+  valid. It is different from the standard error body.
+properties:
+  message:
+    type: string
+    description: Summary of the validation error.
+    example: Workflow name already exists
+  details:
+    type: object
+    description: >-
+      More information about the error. The keys depend on the error; for errors in steps, each value describes the
+      step and its error.
+    additionalProperties: true
+    example:
+      name: Send Email
+  step:
+    type: string
+    description: Name of the workflow step that has the error, if the error is about one step.
+    example: Send Email

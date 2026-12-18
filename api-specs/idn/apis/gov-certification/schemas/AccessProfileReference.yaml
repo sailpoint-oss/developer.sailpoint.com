@@ -1,0 +1,15 @@
+type: object
+properties:
+  id:
+    type: string
+    description: The id of the Access Profile
+    example: 2c91808a7190d06e01719938fcd20792
+  name:
+    type: string
+    description: Name of the Access Profile
+    example: Employee-database-read-write
+  description:
+    type: string
+    nullable: true
+    description: Information about the Access Profile. It is null when the Access Profile has no description.
+    example: Collection of entitlements to read/write the employee database

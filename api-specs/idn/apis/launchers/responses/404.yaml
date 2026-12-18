@@ -1,0 +1,13 @@
+description: Not Found - Returned if no launcher exists for the given ID.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/launchererror.yaml
+    example:
+      detailCode: 'resource not found: Not Found'
+      trackingId: e7eab60924f64aa284175b9fa3309599
+      statusCode: 404
+      messages:
+        - locale: en-US
+          localeOrigin: DEFAULT
+          text: 'resource not found: launcher not found'

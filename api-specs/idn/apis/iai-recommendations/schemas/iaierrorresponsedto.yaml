@@ -1,0 +1,11 @@
+title: IAI Error Response Dto
+description: >-
+  The standard error response, with the extra `message` field that the IAI services add to their error bodies.
+allOf:
+  - $ref: ../../shared/schemas/errorresponsedto.yaml
+  - type: object
+    properties:
+      message:
+        allOf:
+          - $ref: ../../shared/schemas/errormessagedto.yaml
+        description: The localized message that describes the error.

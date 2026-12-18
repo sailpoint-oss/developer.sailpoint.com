@@ -1,0 +1,138 @@
+type: object
+title: Multi Host Integrations Create
+properties:
+  name:
+    type: string
+    description: Multi-Host Integration's human-readable name.
+    example: My Multi-Host Integration
+  description:
+    type: string
+    description: Multi-Host Integration's human-readable description.
+    example: This is the Multi-Host Integration.
+  owner:
+    description: Reference to identity object who owns the source.
+    type: object
+    properties:
+      type:
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: >-
+            Field of an object reference that the client sets. There is no meaningful default (Rule 316).
+          schema-property-names-must-not-be-type: >-
+            type is the existing wire name in object references. Renaming it would break existing clients (Rule 410).
+        description: Type of object being referenced.
+        type: string
+        enum:
+          - IDENTITY
+        example: IDENTITY
+      id:
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: >-
+            Field of an object reference that the client sets. There is no meaningful default (Rule 316).
+        type: string
+        description: Owner identity's ID.
+        example: 2c91808568c529c60168cca6f90c1313
+      name:
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: >-
+            Field of an object reference that the client sets. There is no meaningful default (Rule 316).
+        type: string
+        description: Owner identity's human-readable display name.
+        example: MyName
+  cluster:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Object reference. A default of null on an object property fails openapi-generator spec validation (Rule 316).
+    description: Reference to the source's associated cluster.
+    type: object
+    nullable: true
+    required:
+      - name
+      - id
+      - type
+    properties:
+      type:
+        x-sailpoint-lint-ignore:
+          schema-property-names-must-not-be-type: >-
+            type is the existing wire name in object references. Renaming it would break existing clients (Rule 410).
+        description: >-
+          Type of object being referenced. Accepts `CLUSTER` or the cluster's own type as returned by the managed clusters API, for example `idn` or `standard`.
+        type: string
+        example: CLUSTER
+      id:
+        type: string
+        description: Cluster ID.
+        example: 2c9180866166b5b0016167c32ef31a66
+      name:
+        type: string
+        description: Cluster's human-readable display name.
+        example: Corporate Cluster
+  connector:
+    type: string
+    description: Connector script name.
+    example: multihost-microsoft-sql-server
+  connectorAttributes:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Connector-specific map. An empty-object default would make generated SDKs send it on every request (Rule 316).
+    type: object
+    additionalProperties: true
+    description: >-
+      Multi-Host Integration specific configuration. User can add any number of additional attributes. e.g.
+      maxSourcesPerAggGroup, maxAllowedSources etc.
+    example:
+      maxSourcesPerAggGroup: 10
+      maxAllowedSources: 300
+  managementWorkgroup:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Object reference. A default of null on an object property fails openapi-generator spec validation (Rule 316).
+    description: Reference to management workgroup for the source.
+    type: object
+    nullable: true
+    properties:
+      type:
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: >-
+            Field of an object reference that the client sets. There is no meaningful default (Rule 316).
+          schema-property-names-must-not-be-type: >-
+            type is the existing wire name in object references. Renaming it would break existing clients (Rule 410).
+        description: Type of object being referenced.
+        type: string
+        enum:
+          - GOVERNANCE_GROUP
+        example: GOVERNANCE_GROUP
+      id:
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: >-
+            Field of an object reference that the client sets. There is no meaningful default (Rule 316).
+        type: string
+        description: Management workgroup ID.
+        example: 2c91808568c529c60168cca6f90c2222
+      name:
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: >-
+            Field of an object reference that the client sets. There is no meaningful default (Rule 316).
+        type: string
+        description: Management workgroup's human-readable display name.
+        example: My Management Workgroup
+  created:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Set by the server. Clients do not send it (Rule 316).
+    type: string
+    description: Date-time when the source was created
+    format: date-time
+    example: '2022-02-08T14:50:03.827Z'
+  modified:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Set by the server. Clients do not send it (Rule 316).
+    type: string
+    description: Date-time when the source was last modified.
+    format: date-time
+    example: '2024-01-23T18:08:50.897Z'
+required:
+  - name
+  - owner
+  - connector
+  - description

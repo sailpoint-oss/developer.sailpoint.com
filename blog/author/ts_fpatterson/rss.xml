@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Fred Patterson on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/ts_fpatterson</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Cloud Attribute Generator Rule - Flow Diagram</title>
+      <link>https://developer.sailpoint.com/blog/cloud-attribute-generator-rule-flow-diagram</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/cloud-attribute-generator-rule-flow-diagram</guid>
+      <pubDate>Wed, 20 May 2026 22:54:25 GMT</pubDate>
+      <dc:creator>Fred Patterson</dc:creator>
+      <description>When provisioning new accounts in SailPoint Identity Security Cloud (ISC), the platform does not query the target system in real time to determine whether a generated value—such as a sAMAccountName,…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Using Python Dash to View Role Configurations in ISC</title>
+      <link>https://developer.sailpoint.com/blog/using-python-dash-to-view-role-configurations-in-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-python-dash-to-view-role-configurations-in-isc</guid>
+      <pubDate>Tue, 04 Feb 2025 15:05:18 GMT</pubDate>
+      <dc:creator>Fred Patterson</dc:creator>
+      <description>A solution was required to display a list of all roles and their configurations in a given Identity Security Cloud tenant in a user-friendly web UI. This blog post will demonstrate how to do that by…</description>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

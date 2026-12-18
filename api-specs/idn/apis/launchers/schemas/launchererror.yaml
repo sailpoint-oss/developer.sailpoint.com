@@ -1,0 +1,22 @@
+type: object
+title: Launcher Error
+description: The error body that the launcher service returns.
+properties:
+  detailCode:
+    type: string
+    description: Fine-grained error code that gives more detail about the error.
+    example: 'request is invalid: Bad Request'
+  trackingId:
+    type: string
+    description: Unique tracking id for the error.
+    example: e7eab60924f64aa284175b9fa3309599
+  statusCode:
+    type: integer
+    format: int32
+    description: The HTTP status code of the response.
+    example: 400
+  messages:
+    type: array
+    description: Generic localized reason for the error.
+    items:
+      $ref: ../../shared/schemas/errormessagedto.yaml

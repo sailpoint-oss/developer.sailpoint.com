@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Amr Hamad on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/amrdodani</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Source Maintenance Mode — An out-of-the-box operational capability ISC still needs and how to build a safe version today</title>
+      <link>https://developer.sailpoint.com/blog/source-maintenance-mode-an-out-of-the-box-operational-capability-isc-still-needs-and-how-to-build-a-safe-version-today</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/source-maintenance-mode-an-out-of-the-box-operational-capability-isc-still-needs-and-how-to-build-a-safe-version-today</guid>
+      <pubDate>Thu, 08 Jan 2026 00:01:48 GMT</pubDate>
+      <dc:creator>Amr Hamad</dc:creator>
+      <description>Right now, the closest answers are workarounds (terminate a running aggregation, disable automated roles / LCS processing, intentionally break create-account policies, remove creds, etc.) — and even…</description>
+
+    </item>
+  </channel>
+</rss>

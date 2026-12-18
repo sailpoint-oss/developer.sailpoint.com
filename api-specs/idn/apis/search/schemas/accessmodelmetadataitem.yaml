@@ -1,0 +1,45 @@
+type: object
+description: Access model metadata value assigned to an access item.
+properties:
+  key:
+    type: string
+    description: Technical name of the metadata attribute.
+    example: iscFederalClassifications
+  name:
+    type: string
+    description: Display name of the metadata attribute.
+    example: Federal Classifications
+  type:
+    type: string
+    description: Type of the metadata attribute.
+    example: governance
+  multiselect:
+    type: boolean
+    default: false
+    description: Indicates whether the metadata attribute allows more than one value.
+    example: true
+  objectTypes:
+    type: array
+    description: Object types that the metadata attribute applies to.
+    items:
+      type: string
+    example:
+      - general
+  description:
+    type: string
+    description: Description of the metadata attribute.
+    example: Classification used by government organizations to specify the level of confidentiality for an access item.
+  value:
+    type: string
+    description: Technical name of the metadata value.
+    example: topSecret
+  valueName:
+    type: string
+    description: Display name of the metadata value.
+    example: Top Secret
+  accessType:
+    type: string
+    description: >-
+      Type of the access item that has the metadata value. This field is returned only in the `accessModelMetadata` list of
+      an identity document.
+    example: ROLE

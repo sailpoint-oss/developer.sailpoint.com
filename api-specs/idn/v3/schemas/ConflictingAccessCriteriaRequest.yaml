@@ -1,0 +1,8 @@
+type: object
+title: Conflicting Access Criteria Request
+nullable: true
+properties:
+  leftCriteria:
+    $ref: './AccessCriteriaRequest.yaml'
+  rightCriteria:
+    $ref: './AccessCriteriaRequest.yaml'

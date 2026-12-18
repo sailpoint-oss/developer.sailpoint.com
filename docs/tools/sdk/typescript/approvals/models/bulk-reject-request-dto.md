@@ -1,0 +1,11 @@
+# BulkRejectRequestDTO
+
+# BulkRejectRequestDTO
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**approvalIds** | `Array<string>` | Array of Approval IDs (UUIDs) to be bulk rejected. At least one ID is required (400 otherwise). | [default to undefined]
+**comment** | `string` | Comment to include with the bulk reject request. Required; an empty or blank comment is rejected with 400. | [default to undefined]
+

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Justin Haines on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/justinrhaines</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Correlating Accounts for Re-Hire Use Case</title>
+      <link>https://developer.sailpoint.com/blog/correlating-accounts-for-re-hire-use-case</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/correlating-accounts-for-re-hire-use-case</guid>
+      <pubDate>Thu, 12 Sep 2024 16:45:09 GMT</pubDate>
+      <dc:creator>Justin Haines</dc:creator>
+      <description>One of the most common use-cases that need to be solved for our clients is the Re-Hire use case. In the medical industry, this is especially prevalent due to the changes in the industry as a result of…</description>
+      <category>rules</category>
+      <category>correlation</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

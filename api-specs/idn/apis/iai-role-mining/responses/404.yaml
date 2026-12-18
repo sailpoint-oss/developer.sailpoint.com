@@ -1,0 +1,19 @@
+description: Not Found - returned if the request URL refers to a resource or object that does not exist
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/iaierrorresponsedto.yaml
+    examples:
+      '404':
+        summary: An example of a 404 response object
+        value:
+          detailCode: 404 Not found
+          trackingId: b21b1f7ce4da4d639f2c62a57171b427
+          messages:
+            - locale: en-US
+              localeOrigin: DEFAULT
+              text: The server did not find a current representation for the target resource.
+          message:
+            locale: en-US
+            localeOrigin: DEFAULT
+            text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb was not found.

@@ -1,0 +1,41 @@
+description: This represents a Service Desk Integration template type.
+required:
+  - type
+  - scriptName
+type: object
+title: Service Desk Integration Template Type
+properties:
+  name:
+    description: This is the name of the type.
+    example: aName
+    type: string
+  type:
+    description: This is the type value for the type.
+    example: aType
+    type: string
+  scriptName:
+    description: This is the scriptName attribute value for the type.
+    example: aScriptName
+    type: string
+  licenses:
+    description: >-
+      Licenses that the tenant needs to use this type. Each item maps a license category to a license name. An empty
+      list means that no license is needed.
+    type: array
+    items:
+      type: object
+      additionalProperties:
+        type: string
+    example:
+      - integrations: CONN_SERVICE_NOW_SDIM
+  connectorMetadata:
+    description: Metadata of the connector that implements this type.
+    type: object
+    additionalProperties:
+      type: string
+    example:
+      encrypted: client_secret,refresh_token,oauth_token_info
+      scope: '*:*'
+      category: ServiceDeskIntegration
+      supportedUI: ANGULAR
+      platform: ccg

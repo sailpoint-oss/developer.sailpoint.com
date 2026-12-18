@@ -1,0 +1,44 @@
+type: array
+title: JIT Activation Config List
+description: |
+  The tenant's JIT activation configuration as three entries in a fixed order: policy, ticket, then
+  notification. Each entry has a top-level **type** that identifies the kind and a **config** payload.
+  Policy **config** is a single object. Ticket and notification **config** are arrays of stored rows
+  and may be empty. When the policy configuration has not been stored, the service returns **404** with
+  an empty body.
+minItems: 3
+maxItems: 3
+items:
+  oneOf:
+    - $ref: ./jitactivationconfigpolicyitem.yaml
+    - $ref: ./jitactivationconfigticketitem.yaml
+    - $ref: ./jitactivationconfignotificationitem.yaml
+example:
+  - type: policy
+    config:
+      id: 6d38a587-302a-41d1-a3b1-ffae2c25c960
+      entitlementIds:
+        - ae735f40-4de9-4163-801d-4a1444e59d35
+      maxActivationPeriodMins: 120
+      applyToFutureAssignments: true
+  - type: ticket
+    config:
+      - id: 6d38a587-302a-41d1-a3b1-ffae2c25c961
+        type: TICKET
+        name: ServiceNow
+        authenticationType: OAUTH
+        integrationType: SERVICE_NOW_TICKET_LOOKUP
+        ticketType: incident
+        connectionType: SAAS
+        serviceNowUrl: https://acme.service-now.com
+        spsParameterId: param-1
+        enabled: true
+  - type: notification
+    config:
+      - id: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+        type: notification
+        subType: activationReady
+        sendTo:
+          - user
+          - userManager
+        enabled: true

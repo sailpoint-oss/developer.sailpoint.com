@@ -1,0 +1,32 @@
+type: object
+title: Access Request Context
+description: Context attributes of the requested-for identity that were used to evaluate the access request.
+properties:
+  contextAttributes:
+    type: array
+    description: List of context attributes.
+    items:
+      type: object
+      title: Context Attribute Dto
+      properties:
+        attribute:
+          type: string
+          description: The name of the attribute.
+          example: location
+        value:
+          oneOf:
+            - type: string
+              example: Austin
+            - type: array
+              items:
+                type: string
+              example:
+                - Austin
+                - Houston
+          description: The value of the attribute. This can be either a string or a multi-valued string.
+          example: Austin
+        derived:
+          type: boolean
+          description: True if the attribute was derived.
+          default: false
+          example: false

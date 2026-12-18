@@ -1,0 +1,30 @@
+allOf:
+- $ref: ../../shared/schemas/entitlement.yaml
+- type: object
+  title: Access Profile Entitlement
+  description: >-
+    Entitlement returned by the access profile entitlements endpoint. Superset of the standard entitlement, adding the
+    entitlement's tags and calculated privilege level.
+  properties:
+    tags:
+      type: array
+      description: List of tags assigned to the entitlement
+      items:
+        type: string
+      example:
+      - tag1
+      - tag2
+      nullable: true
+    privilegeLevel:
+      description: Privilege level of the entitlement. Read-only. It is null when no privilege level is set.
+      nullable: true
+      readOnly: true
+      allOf:
+      - $ref: ./entitlementprivilegelevel.yaml
+    jit:
+      type: boolean
+      default: false
+      description: >-
+        Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not
+        available.
+      example: false

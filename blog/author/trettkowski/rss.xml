@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Tyler Rettkowski on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/trettkowski</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Extending ISC: Building a Custom Campaign Email Reminder System</title>
+      <link>https://developer.sailpoint.com/blog/extending-isc-building-a-custom-campaign-email-reminder-system</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/extending-isc-building-a-custom-campaign-email-reminder-system</guid>
+      <pubDate>Fri, 02 Oct 2026 21:53:50 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>Because there is no native workflow action to trigger ad-hoc campaign reminders, this solution manages email generation and dispatch using PowerShell executed via PTA/PAG.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>certifications</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Taking Control of Aggregation Schedules with Workflows and PAG</title>
+      <link>https://developer.sailpoint.com/blog/taking-control-of-aggregation-schedules-with-workflows-and-pag</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/taking-control-of-aggregation-schedules-with-workflows-and-pag</guid>
+      <pubDate>Tue, 29 Sep 2026 20:55:16 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>A common question when designing workflow automations in SailPoint is whether to rely strictly on native workflow actions or extend capabilities using the Privileged Action Gateway (PAG):</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>aggregation</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Mastering Timezone &amp; Daylight Savings Management in ISC Transforms</title>
+      <link>https://developer.sailpoint.com/blog/mastering-timezone-daylight-savings-management-in-isc-transforms</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/mastering-timezone-daylight-savings-management-in-isc-transforms</guid>
+      <pubDate>Wed, 09 Sep 2026 20:40:50 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>Note: This post focuses specifically on Eastern Time (EST/EDT) to illustrate the concept, rather than general timezone management. If your tenant supports global users across multiple timezones, you…</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>transforms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Delegating Role Management in ISC Using Interactive Forms and Workflows</title>
+      <link>https://developer.sailpoint.com/blog/delegating-role-management-in-isc-using-interactive-forms-and-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/delegating-role-management-in-isc-using-interactive-forms-and-workflows</guid>
+      <pubDate>Tue, 25 Aug 2026 17:46:13 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>The user experience is split into two distinct forms to ensure clarity and provide dynamic context.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>entitlements</category>
+      <category>roles</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Targeted Role Refreshes: Building a Paginated Workflow Solution in ISC</title>
+      <link>https://developer.sailpoint.com/blog/targeted-role-refreshes-building-a-paginated-workflow-solution-in-isc</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/targeted-role-refreshes-building-a-paginated-workflow-solution-in-isc</guid>
+      <pubDate>Mon, 24 Aug 2026 20:28:29 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>Before implementing, it is important to understand the boundaries of this solution.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Building Custom Paginated Reports Natively in ISC Workflows</title>
+      <link>https://developer.sailpoint.com/blog/building-custom-paginated-reports-natively-in-isc-workflows</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/building-custom-paginated-reports-natively-in-isc-workflows</guid>
+      <pubDate>Sat, 01 Aug 2026 03:11:21 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>The process begins for the end user via an interactive form. Administrators can dynamically select the specific sources they want to audit, or quickly toggle an “All Sources” option.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>entitlements</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Implementing Dynamic Retry Workflows in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/implementing-dynamic-retry-workflows-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-dynamic-retry-workflows-in-identity-security-cloud</guid>
+      <pubDate>Fri, 24 Jul 2026 22:26:00 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>When calling these retry workflows, you must pass the exact expected JSON format. If you do not have the correct structure and naming, the workflow will fail to parameterize into the correct API or…</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Designing Beyond Default: The Ultimate Guide to SailPoint Form UI Customization</title>
+      <link>https://developer.sailpoint.com/blog/designing-beyond-default-the-ultimate-guide-to-sailpoint-form-ui-customization</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/designing-beyond-default-the-ultimate-guide-to-sailpoint-form-ui-customization</guid>
+      <pubDate>Wed, 15 Jul 2026 01:58:43 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>As IAM professionals, we spend weeks designing robust joiner mover leaver processes, automated workflows, and complex approvals. When it’s time to roll them out to the business, we deploy them using…</description>
+      <category>workflows</category>
+      <category>forms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Self-Service Certification Escalation: A Custom Workflows &amp; Interactive Forms Solution</title>
+      <link>https://developer.sailpoint.com/blog/self-service-certification-escalation-a-custom-workflows-interactive-forms-solution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/self-service-certification-escalation-a-custom-workflows-interactive-forms-solution</guid>
+      <pubDate>Tue, 07 Jul 2026 23:24:41 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>By leveraging ISC Interactive Forms, we can build a clean, guided experience.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>certifications</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Building a Custom Identity Timeline Report in ISC: Form, Workflow, and PTA Solution</title>
+      <link>https://developer.sailpoint.com/blog/building-a-custom-identity-timeline-report-in-isc-form-workflow-and-pta-solution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/building-a-custom-identity-timeline-report-in-isc-form-workflow-and-pta-solution</guid>
+      <pubDate>Tue, 30 Jun 2026 22:34:14 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>We use an interactive form in ISC to capture administrator inputs.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Implementing Recursive Governance: How to Govern SailPoint ISC PATs Using a Web Services Connector</title>
+      <link>https://developer.sailpoint.com/blog/implementing-recursive-governance-how-to-govern-sailpoint-isc-pats-using-a-web-services-connector</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/implementing-recursive-governance-how-to-govern-sailpoint-isc-pats-using-a-web-services-connector</guid>
+      <pubDate>Sat, 13 Jun 2026 02:46:26 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description>The After Account Aggregation rule is what allows us to save back an account object for a user even though we receive multiple entries of PATs in the GET /v2025/personal-access-tokens call. The rule…</description>
+      <category>apis</category>
+      <category>webservice-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Bringing IIQ Maintenance Mode to ISC: Custom Workflow &amp; Forms Solution</title>
+      <link>https://developer.sailpoint.com/blog/bringing-iiq-maintenance-mode-to-isc-custom-workflow-forms-solution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/bringing-iiq-maintenance-mode-to-isc-custom-workflow-forms-solution</guid>
+      <pubDate>Fri, 29 May 2026 02:18:19 GMT</pubDate>
+      <dc:creator>Tyler Rettkowski</dc:creator>
+      <description></description>
+      <category>provisioning</category>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

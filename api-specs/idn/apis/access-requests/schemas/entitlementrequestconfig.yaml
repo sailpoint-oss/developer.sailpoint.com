@@ -1,0 +1,33 @@
+type: object
+title: Entitlement Request Config
+description: Tenant-wide defaults for entitlement access requests and revocation requests.
+properties:
+  allowEntitlementRequest:
+    type: boolean
+    description: If this is true, users can request entitlements.
+    default: false
+    example: true
+  requestCommentsRequired:
+    type: boolean
+    description: If this is true, the requester must add a comment when requesting an entitlement.
+    default: false
+    example: false
+  deniedCommentsRequired:
+    type: boolean
+    description: If this is true, the reviewer must add a comment when denying an entitlement request.
+    default: false
+    example: false
+  grantRequestApprovalSchemes:
+    type: string
+    nullable: true
+    description: |-
+      Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`,
+      `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+    example: sourceOwner
+  revokeRequestApprovalSchemes:
+    type: string
+    nullable: true
+    description: |-
+      Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`,
+      `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+    example: sourceOwner

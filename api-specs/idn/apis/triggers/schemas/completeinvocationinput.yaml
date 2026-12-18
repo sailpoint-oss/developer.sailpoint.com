@@ -1,0 +1,26 @@
+type: object
+title: Complete Invocation Input
+properties:
+  localizedError:
+    type: object
+    nullable: true
+    description: >-
+      Localized error message that indicates a failed invocation. It is null when the invocation did not fail.
+    properties:
+      locale:
+        type: string
+        description: The locale for the message text, a BCP 47 language tag.
+        example: en-US
+        nullable: true
+      localeOrigin:
+        $ref: ../../shared/schemas/localeorigin.yaml
+      text:
+        type: string
+        description: Text of the error message in the indicated locale.
+        example: 'request failed with status: 405'
+  output:
+    type: object
+    nullable: true
+    example:
+      approved: false
+    description: Trigger output that completed the invocation. Its schema is defined in the trigger definition.

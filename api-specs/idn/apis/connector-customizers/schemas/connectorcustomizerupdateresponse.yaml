@@ -1,0 +1,14 @@
+description: ConnectorCustomizerUpdateResponse
+allOf:
+  - type: object
+    properties:
+      imageVersion:
+        type: integer
+        format: int64
+        description: Connector customizer image version. Omitted when the customizer has no version yet.
+        example: 1
+      imageId:
+        type: string
+        description: Connector customizer image ID. Omitted when the customizer has no version yet.
+        example: 2c91808568c529c60168cca6f90c1324
+  - $ref: ./connectorcustomizercreateresponse.yaml

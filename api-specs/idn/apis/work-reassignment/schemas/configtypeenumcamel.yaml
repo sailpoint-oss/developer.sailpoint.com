@@ -1,0 +1,10 @@
+type: string
+description: >-
+  Enum list of valid work types that can be selected for a Reassignment Configuration. `genericApprovals` is returned
+  only when generic approvals reassignment is enabled for the tenant.
+enum:
+  - accessRequests
+  - certifications
+  - manualTasks
+  - genericApprovals
+example: accessRequests

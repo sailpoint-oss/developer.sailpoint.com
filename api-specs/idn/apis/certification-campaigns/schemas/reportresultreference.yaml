@@ -1,0 +1,17 @@
+allOf:
+  - $ref: ./sodreportresultdto.yaml
+  - type: object
+    properties:
+      status:
+        type: string
+        description: >-
+          Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign.
+        enum:
+          - SUCCESS
+          - WARNING
+          - ERROR
+          - TERMINATED
+          - TEMP_ERROR
+          - PENDING
+          - NOT_GENERATED
+        example: PENDING

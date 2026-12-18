@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Kamil Jakubiak on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/kjakubiak</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Provisioning Simulator for IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/provisioning-simulator-for-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/provisioning-simulator-for-identityiq</guid>
+      <pubDate>Mon, 10 Jun 2024 17:51:55 GMT</pubDate>
+      <dc:creator>Kamil Jakubiak</dc:creator>
+      <description>In the realm of identity management, ensuring the integrity of provisioning processes during the critical go-live phases of applications or connectors is essential. The ProvisioningSimulator tool is…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Extending the IdentityIQ Object Model</title>
+      <link>https://developer.sailpoint.com/blog/extending-the-identityiq-object-model</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/extending-the-identityiq-object-model</guid>
+      <pubDate>Wed, 29 May 2024 17:42:11 GMT</pubDate>
+      <dc:creator>Kamil Jakubiak</dc:creator>
+      <description>In the context of SailPoint IdentityIQ, Object-Relational Mapping (ORM) is a crucial technique facilitated by Hibernate, a leading ORM framework. This process maps internal IdentityIQ objects to the…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

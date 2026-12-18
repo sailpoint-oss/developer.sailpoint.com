@@ -1,0 +1,24 @@
+description: >-
+  A process that is deployed on the Managed Client. The client reports these values; extra keys reported by the client
+  are returned as they are.
+type: object
+title: Deployed Process
+additionalProperties: true
+properties:
+  name:
+    description: Name of the deployed process.
+    type: string
+    example: ccg
+  version:
+    description: Version of the deployed process.
+    type: string
+    example: '1068'
+  status:
+    description: Status of the deployed process, as reported by the client.
+    type: string
+    example: RUNNING
+  updateVersion:
+    description: Version that the process is being updated to, if an update is pending.
+    type: string
+    nullable: true
+    example: '1069'

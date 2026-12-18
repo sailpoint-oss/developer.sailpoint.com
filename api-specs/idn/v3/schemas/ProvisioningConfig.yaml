@@ -1,0 +1,58 @@
+type: object
+title: Provisioning Config
+description: Specification of a Service Desk integration provisioning configuration.
+properties:
+  universalManager:
+    description: Specifies whether this configuration is used to manage provisioning requests for all sources from the org.  If true, no managedResourceRefs are allowed.
+    type: boolean
+    readOnly: true
+    default: false
+    example: true
+  managedResourceRefs:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        No default list. An empty-list default would make generated SDKs send this property on every request (Rule 316).
+    description: References to sources for the Service Desk integration template.  May only be specified if universalManager is false.
+    type: array
+    items:
+      allOf:
+        - $ref: '../../v3/schemas/ServiceDeskSource.yaml'
+    example:
+      - type: "SOURCE"
+        id: "2c9180855d191c59015d291ceb051111"
+        name: "My Source 1"
+      - type: "SOURCE"
+        id: "2c9180855d191c59015d291ceb052222"
+        name: "My Source 2"
+  planInitializerScript:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        The property is already nullable. A default of null on an object property fails openapi-generator spec validation (Rule 316).
+    description: This is a reference to a plan initializer script.
+    type: object
+    nullable: true
+    properties:
+      source:
+        description: This is a Rule that allows provisioning instruction changes.
+        type: string
+        nullable: true
+        default: null
+        example: |
+          <?xml version='1.0' encoding='UTF-8'?>\r\n<!DOCTYPE Rule PUBLIC \"sailpoint.dtd\" \"sailpoint.dtd\">\r\n<Rule name=\"Example Rule\" type=\"BeforeProvisioning\">\r\n  <Description>Before Provisioning Rule which changes disables and enables to a modify.</Description>\r\n  <Source><![CDATA[\r\nimport sailpoint.object.*;\r\nimport sailpoint.object.ProvisioningPlan.AccountRequest;\r\nimport sailpoint.object.ProvisioningPlan.AccountRequest.Operation;\r\nimport sailpoint.object.ProvisioningPlan.AttributeRequest;\r\nimport sailpoint.object.ProvisioningPlan;\r\nimport sailpoint.object.ProvisioningPlan.Operation;\r\n\r\nfor ( AccountRequest accountRequest : plan.getAccountRequests() ) {\r\n  if ( accountRequest.getOp().equals( ProvisioningPlan.ObjectOperation.Disable ) ) {\r\n    accountRequest.setOp( ProvisioningPlan.ObjectOperation.Modify );\r\n  }\r\n  if ( accountRequest.getOp().equals( ProvisioningPlan.ObjectOperation.Enable ) ) {\r\n    accountRequest.setOp( ProvisioningPlan.ObjectOperation.Modify );\r\n  }\r\n}\r\n\r\n  ]]></Source>
+  noProvisioningRequests:
+    x-sailpoint-lint-ignore:
+      schema-boolean-names-should-be-positive: >-
+        noProvisioningRequests is the existing wire name returned and accepted by the service. Renaming it would break existing clients (Rule 312).
+    description: Name of an attribute that when true disables the saving of ProvisioningRequest objects whenever plans are sent through this integration.
+    type: boolean
+    default: false
+    example: true
+  provisioningRequestExpiration:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        There is no fixed default number of hours to document for this setting (Rule 316).
+    description: When saving pending requests is enabled, this defines the number of hours the request is allowed to live before it is considered expired and no longer affects plan compilation.
+    type: integer
+    nullable: true
+    format: int32
+    example: 7

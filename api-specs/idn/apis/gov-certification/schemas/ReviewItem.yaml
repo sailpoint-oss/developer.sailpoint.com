@@ -1,0 +1,62 @@
+type: object
+properties:
+  id:
+    type: string
+    format: uuid
+    description: The review item's ID
+    example: ef38f943-47e9-4562-b5bb-8424a56397d8
+  type:
+    $ref: './CertificationItemType.yaml'
+  completed:
+    type: boolean
+    description: Indicates whether the review item is complete
+    example: false
+    default: false
+  newAccess:
+    type: boolean
+    description: Indicates whether the review item is for new access to a source
+    example: false
+    default: false
+  decision:
+    $ref: './CertificationDecision.yaml'
+  proposedEndDate:
+    nullable: true
+    type: string
+    format: date-time
+    description: The end date proposed as part of decision to sunset a user's access
+    example: '2021-12-25T00:00:00.000Z'
+  comments:
+    nullable: true
+    type: string
+    description: Comments for this review item
+    example: This user is still fulfulling this role
+  reviewData:
+    $ref: './ReviewData.yaml'
+  certificationSubjectSummary:
+    $ref: './CertificationSubjectSummary.yaml'
+  actor:
+    nullable: true
+    anyOf:
+      - $ref: './IdentityReference.yaml'
+  accountName:
+    type: string
+    nullable: true
+    description: The name of the account to which this access profile belongs. It can be null.
+    example: Alison Ferguson
+  sourceName:
+    type: string
+    nullable: true
+    description: The name of the source for which this access profile belongs. It can be null.
+    example: ODS-AD-Source
+  reauthRequired:
+    type: boolean
+    description: Indicates whether the review item requires a reauthentication for the approver
+    example: false
+    default: false
+  effectivePrivilege:
+    type: string
+    nullable: true
+    description: >-
+      The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE.
+      Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known.
+    example: HIGH

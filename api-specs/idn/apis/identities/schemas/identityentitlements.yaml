@@ -1,0 +1,19 @@
+type: object
+title: Identity Entitlements
+description: Reference to an entitlement that the identity has.
+properties:
+  type:
+    type: string
+    enum:
+      - ENTITLEMENT
+    description: DTO type. Always ENTITLEMENT.
+    example: ENTITLEMENT
+  id:
+    type: string
+    description: ID of the entitlement.
+    example: 2c918087682f9a86016839c050861ab1
+  name:
+    type: string
+    nullable: true
+    description: Name of the entitlement.
+    example: CN=Information Access,OU=test,OU=test-service,DC=TestAD,DC=local

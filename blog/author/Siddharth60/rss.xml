@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>SIDDHARTHA GOUD PALUSA on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/Siddharth60</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>CCG Not Installed After Virtual Appliance Pairing: Deployment Behavior and Resolution</title>
+      <link>https://developer.sailpoint.com/blog/ccg-not-installed-after-virtual-appliance-pairing-deployment-behavior-and-resolution</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/ccg-not-installed-after-virtual-appliance-pairing-deployment-behavior-and-resolution</guid>
+      <pubDate>Thu, 20 Aug 2026 23:18:04 GMT</pubDate>
+      <dc:creator>SIDDHARTHA GOUD PALUSA</dc:creator>
+      <description>The Cloud Connector Gateway (CCG) is the component responsible for processing source communication requests routed through the SailPoint Virtual Appliance (VA). If CCG is unavailable, source…</description>
+      <category>virtual-appliance</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

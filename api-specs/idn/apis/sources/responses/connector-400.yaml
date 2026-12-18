@@ -1,0 +1,13 @@
+description: >-
+  Client Error - Returned if the request is invalid, for example when the source type does not support this
+  operation. The body is either the standard error response or a connector error response.
+content:
+  application/json:
+    schema:
+      anyOf:
+        - $ref: ../../shared/schemas/errorresponsedto.yaml
+        - $ref: ../schemas/connectorerrorresponse.yaml
+    example:
+      errorName: IllegalArgumentException
+      errorMessage: Test connection not allowed for flat file sources
+      trackingId: d74eaa19716442758a47acde73a244a8

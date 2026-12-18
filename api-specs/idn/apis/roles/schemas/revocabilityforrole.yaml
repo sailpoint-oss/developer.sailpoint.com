@@ -1,0 +1,21 @@
+type: object
+properties:
+  commentsRequired:
+    type: boolean
+    description: Whether the requester of the containing object must provide comments justifying the request
+    example: false
+    nullable: true
+    default: false
+  denialCommentsRequired:
+    type: boolean
+    description: Whether an approver must provide comments when denying the request
+    example: false
+    nullable: true
+    default: false
+  approvalSchemes:
+    type: array
+    nullable: true
+    description: >-
+      List describing the steps in approving the revocation request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.
+    items:
+      $ref: ./approvalschemeforrole.yaml

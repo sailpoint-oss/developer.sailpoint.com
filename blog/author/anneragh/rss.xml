@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Raghunath Anne on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/anneragh</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Migrating from a Legacy IAM Solution to Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/migrating-from-a-legacy-iam-solution-to-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/migrating-from-a-legacy-iam-solution-to-identity-security-cloud</guid>
+      <pubDate>Tue, 30 Jul 2024 14:48:05 GMT</pubDate>
+      <dc:creator>Raghunath Anne</dc:creator>
+      <description>When migrating from one Identity and Access Management (IAM) solution to another, it’s important to provide a seamless experience for end users requesting access. Requiring users to utilize two…</description>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Centralized property store for transforms and rules</title>
+      <link>https://developer.sailpoint.com/blog/centralized-property-store-for-transforms-and-rules</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/centralized-property-store-for-transforms-and-rules</guid>
+      <pubDate>Wed, 10 Apr 2024 02:56:00 GMT</pubDate>
+      <dc:creator>Raghunath Anne</dc:creator>
+      <description>In the Identity Security Cloud, data transforms are designed to convert data from one different format to other. In certain cases, these transforms necessitate the inclusion of static values(hard…</description>
+      <category>rules</category>
+      <category>transforms</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Download, Version, and Update IdentityNow Cloud Rules</title>
+      <link>https://developer.sailpoint.com/blog/download-version-and-update-identitynow-cloud-rules</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/download-version-and-update-identitynow-cloud-rules</guid>
+      <pubDate>Mon, 10 Jul 2023 07:01:00 GMT</pubDate>
+      <dc:creator>Raghunath Anne</dc:creator>
+      <description>At the moment, SailPoint IdentityNow doesn’t offer a way to review or download cloud rules within the UI. This can be problematic as it makes it difficult to know what rules are running in your…</description>
+      <category>rules</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

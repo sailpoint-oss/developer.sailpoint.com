@@ -1,0 +1,37 @@
+type: object
+title: Aggregation File
+description: A file that was uploaded to a source for a delimited file aggregation.
+properties:
+  name:
+    type: string
+    nullable: true
+    description: Name of the uploaded file.
+    example: employees.csv
+  key:
+    type: string
+    nullable: true
+    description: Storage key of the uploaded file.
+    example: acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv
+  uploadTime:
+    type: string
+    format: date-time
+    nullable: true
+    description: Date-time when the file was uploaded.
+    example: '2025-12-11T15:54:48.272551Z'
+  expiry:
+    type: string
+    nullable: true
+    description: >-
+      Date-time when the stored file expires. This is null when the file does not expire. The value can have no
+      seconds, for example `2026-08-22T00:00Z`.
+    example: '2026-08-22T00:00Z'
+  expired:
+    type: boolean
+    default: false
+    description: True if the stored file has expired.
+    example: false
+  bucket:
+    type: string
+    nullable: true
+    description: Storage bucket of the file. This is null when the default bucket is used.
+    example: null

@@ -1,0 +1,22 @@
+type: object
+title: JIT Activation Config Ticket Item
+description: |
+  Ticket entry. config is the list of ticket rows for the tenant. An empty list is a successful read
+  when no ticket config has been stored. Create, get-by-id, and patch return a one-element list.
+required:
+  - type
+  - config
+properties:
+  type:
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: The wrapper field name is type. Clients use it to tell this entry from a notification or policy entry.
+      schema-enum-values-must-be-upper-snake-case: The stored value is ticket. The tenant-settings UI matches that string.
+    type: string
+    description: Config kind. This entry is the ticket configuration.
+    enum:
+      - ticket
+    example: ticket
+  config:
+    type: array
+    items:
+      $ref: ./jitticketconfigresponse.yaml

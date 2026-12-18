@@ -3,7 +3,7 @@ id: ui-plugins-cli-command-reference
 title: CLI Command Reference
 pagination_label: CLI Command Reference
 sidebar_label: CLI Command Reference
-sidebar_position: 3
+sidebar_position: 4
 sidebar_class_name: uiPluginsCliReference
 keywords: ['ui', 'plugins', 'ui-plugins', 'cli', 'commands', 'reference']
 description: Reference for every sail ui-plugins command.
@@ -21,7 +21,7 @@ All UI plugin workflows run through the `sail ui-plugins` command group in the [
 | [`create`](#create) | Register a plugin instance in the current tenant | Yes |
 | [`link`](#link) | Load your local dev server inside SailPoint Identity Security | Yes |
 | [`unlink`](#unlink) | Remove your local dev override | Yes |
-| [`upload`](#upload) | Deploy compiled assets as a new asset bundle | Yes |
+| [`upload`](#upload) | Submit compiled assets as a new asset bundle for approval | Yes |
 | [`list`](#list) | List plugin instances in the current tenant | Yes |
 | [`delete`](#delete) | Delete a plugin instance | Yes |
 | [`validate-manifest`](#validate-manifest) | Validate `sp-ui-plugin.json` structure offline | No |
@@ -119,7 +119,17 @@ sail ui-plugins unlink
 
 Uploads the compiled UI plugin assets from a workspace to its plugin instance. **Uploading is a deploy step, not a build step** — it uploads the assets already present in the build output directory and never runs your framework's build for you. Compile the project first (for example, `npm run build`), then upload.
 
-The output directory is resolved from `--out-dir`, then `build.outDir` in the manifest. If the resolved directory is missing or empty, the command fails fast. On success the assets become the plugin instance's active asset bundle, hosted immutably behind the CDN.
+The output directory is resolved from `--out-dir`, then `build.outDir` in the manifest. If the resolved directory is missing or empty, the command fails fast.
+
+On success, the backend returns `202 Accepted` and holds the bundle in quarantine (a pending state). The bundle does not take effect until an authorized approver approves it in **Approvals**, on the **UI Plugins** tab. After approval, the assets become the plugin instance's active asset bundle, hosted immutably behind the CDN. For details, see [UI plugin approvals](/docs/ui-plugins/approvals).
+
+A plugin instance can have only one pending bundle at a time. If you upload again while a bundle is pending, the command fails with this error:
+
+```text
+A bundle is already pending approval for this plugin. Approve or reject it before uploading another.
+```
+
+<!-- REVIEW TBD: the CLI does not yet say that the bundle is in quarantine. Update this section when the new CLI messaging ships. -->
 
 The bundle must stay within the plugin size limits and contain only supported file types. See [Limits and supported files](/docs/ui-plugins/limits).
 

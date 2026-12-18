@@ -31,7 +31,7 @@ import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
 - **Alias** — the tenant-unique, human-readable key for a plugin (for example, `access-request-plugin`). The alias is the deterministic lookup key the CLI uses to deploy to whichever tenant you are currently authenticated against, so the same commands can target staging and production without tracking environment-specific IDs.
 - **Slot** — a designated extension point in the SailPoint Identity Security UI that a plugin occupies. Plugins use the `full-page` slot, which renders the plugin as its own page. A plugin declares its slots in its [manifest](/docs/ui-plugins/manifest#slots).
 - **Manifest** — the `sp-ui-plugin.json` file in the workspace. It describes the plugin and declares the [security policies](/docs/ui-plugins/manifest#security-policies) it needs.
-- **Asset bundle** — a set of compiled assets uploaded to a plugin instance with `sail ui-plugins upload`. The most recently uploaded bundle becomes the instance's active deployment.
+- **Asset bundle** — a set of compiled assets uploaded to a plugin instance with `sail ui-plugins upload`. A new bundle is held for approval. After an authorized approver approves it, it becomes the instance's active deployment. See [UI plugin approvals](/docs/ui-plugins/approvals).
 - **Local dev link** — a per-developer override, created with `sail ui-plugins link`, that tells SailPoint Identity Security to load your locally running dev server instead of the deployed assets. It affects only your own session.
 
 ## Development workflow
@@ -46,7 +46,8 @@ npm run start             # Start the local dev server on port 4200
 sail ui-plugins link      # Tell SailPoint Identity Security to load your local code
 # Develop and iterate on your plugin here
 npm run build             # Compile the assets
-sail ui-plugins upload    # Deploy the asset bundle to your tenant
+sail ui-plugins upload    # Submit the asset bundle for approval
+# Approve the bundle in Approvals > UI Plugins
 ```
 
 The [Create a plugin instance](/docs/ui-plugins/create-a-plugin-instance) walkthrough steps through this workflow end to end.

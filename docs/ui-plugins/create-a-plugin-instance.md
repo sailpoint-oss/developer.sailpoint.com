@@ -11,7 +11,7 @@ slug: /ui-plugins/create-a-plugin-instance
 tags: ['ui-plugins']
 ---
 
-This walkthrough takes you from an empty directory to a UI plugin running in your SailPoint Identity Security tenant. You will scaffold a workspace, register a plugin instance, load your locally running code inside SailPoint Identity Security, deploy compiled assets, and add the plugin to the nav bar.
+This walkthrough takes you from an empty directory to a UI plugin running in your SailPoint Identity Security tenant. You will scaffold a workspace, register a plugin instance, load your locally running code inside SailPoint Identity Security, deploy compiled assets, approve the upload, and add the plugin to the nav bar.
 
 ## Step 1: Scaffold a workspace with `init`
 
@@ -234,7 +234,11 @@ The plugin can be viewed at:
 https://<tenant>/ui/plugin/033b32b5-280f-4d78-a856-05c2a34d15d1
 ```
 
-The uploaded assets become the plugin instance's **active asset bundle**, hosted immutably behind the CDN. Open the printed URL to see the deployed plugin — note that it renders without the **Local Dev** badge, because SailPoint Identity Security is now serving the uploaded assets rather than your local dev server.
+<!-- REVIEW TBD: replace this sample output when the CLI messaging for quarantined bundles ships. -->
+
+The upload returns `202 Accepted`. SailPoint Identity Security holds the bundle in quarantine (a pending state) until an authorized approver approves it. Continue to [Step 7](#step-7-approve-the-upload) to approve the bundle.
+
+After approval, the uploaded assets become the plugin instance's **active asset bundle**, hosted immutably behind the CDN. Open the printed URL to see the deployed plugin — note that it renders without the **Local Dev** badge, because SailPoint Identity Security is now serving the uploaded assets rather than your local dev server.
 
 ![The deployed plugin rendered in SailPoint Identity Security, served from the uploaded asset bundle](./img/upload-deployed-plugin.png)
 
@@ -258,11 +262,26 @@ Each file in the bundle can be up to 10 MB, and the whole bundle up to 100 MB ac
 
 :::tip Write once, deploy anywhere
 
-The workspace `alias` is the deterministic lookup key for the plugin instance, so `upload` deploys to whichever tenant your CLI is currently authenticated against. Run it while authenticated to staging to update the staging instance, then switch your CLI environment to production and run the identical command to update production — no environment-specific plugin IDs to track.
+The workspace `alias` is the deterministic lookup key for the plugin instance, so `upload` deploys to whichever tenant your CLI is currently authenticated against. Run it while authenticated to staging to update the staging instance, then switch your CLI environment to production and run the identical command to update production — no environment-specific plugin IDs to track. Each tenant approves its own uploads.
 
 :::
 
-## Step 7: Add the plugin to the nav bar
+## Step 7: Approve the upload
+
+A new bundle does not take effect until an authorized approver approves it. By default, you can approve your own upload.
+
+1. In your tenant, open **Approvals** and select the **UI Plugins** tab.
+2. Open the request for `test-plugin` and review the details.
+3. Approve the request.
+4. Enter your one-time code (TOTP). If you have no TOTP authenticator, an error message tells you to sign out. Sign in again and register an authenticator, then approve the request.
+
+After approval, the bundle becomes the active asset bundle. Your TOTP verification stays active for 15 minutes.
+
+If your administrator turned off self-approval, an Org Admin or a user with the `privileged-action-approver` capability must approve the upload. If nobody approves or rejects the bundle within 30 days, it expires and is deleted. For details, see [UI plugin approvals](/docs/ui-plugins/approvals).
+
+<a id="step-7-add-the-plugin-to-the-nav-bar" class="legacy-anchor"></a>
+
+## Step 8: Add the plugin to the nav bar
 
 After you upload the plugin, users can open it only from its URL. A nav bar item gives the plugin a permanent place in SailPoint Identity Security, next to the standard menus.
 
@@ -300,6 +319,7 @@ sail ui-plugins delete test-plugin
 
 ## Next steps
 
+- Learn who can approve uploads and how to configure approvers in [UI plugin approvals](/docs/ui-plugins/approvals).
 - Explore every command and its flags in the [CLI command reference](/docs/ui-plugins/cli-command-reference).
 - Review every field of the [`sp-ui-plugin.json` manifest](/docs/ui-plugins/manifest), including its security policies.
 - Check the [limits and supported file types](/docs/ui-plugins/limits) for plugins.

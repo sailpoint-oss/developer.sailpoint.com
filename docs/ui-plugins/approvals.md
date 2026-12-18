@@ -11,11 +11,7 @@ slug: /ui-plugins/approvals
 tags: ['ui-plugins']
 ---
 
-<!-- REVIEW: This page is new. Items marked TBD are unsettled and must be confirmed before publishing. -->
-
 UI plugins run custom code in your SailPoint Identity Security tenant. For this reason, a new asset bundle does not take effect when you upload it. An authorized approver must approve the bundle first and confirm with a one-time code (TOTP).
-
-Connector rules use the same approval flow. <!-- REVIEW: link to the connector rule approval docs after that PR merges. -->
 
 ## How it works
 
@@ -26,7 +22,7 @@ Connector rules use the same approval flow. <!-- REVIEW: link to the connector r
 
 A bundle that is not approved or rejected within 30 days expires and is deleted.
 
-Plugins that are already active continue to run. While a bundle is pending, the plugin instance continues to serve its current active bundle. <!-- REVIEW TBD: confirm that the previous active bundle keeps serving while a new bundle is pending. -->
+Plugins that are already active continue to run. While a bundle is pending, the plugin instance continues to serve its current active bundle.
 
 ## One pending bundle per plugin
 
@@ -49,7 +45,6 @@ UI plugins and connector rules have separate approval settings. You can use diff
 
 SailPoint Identity Security assigns the approvers to a request at upload time. If you change the approver settings later, pending requests keep their original approvers. Only new uploads get the new approvers.
 
-<!-- REVIEW TBD: confirm whether users with the privileged-action-approver capability must also be Org Admins to approve (open question on the PR). -->
 
 ## TOTP and time-bound access
 

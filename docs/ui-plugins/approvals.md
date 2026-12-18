@@ -21,7 +21,7 @@ Connector rules use the same approval flow. <!-- REVIEW: link to the connector r
 
 1. **Upload:** You upload a bundle with `sail ui-plugins upload`. The CLI returns a `202 Accepted` response. SailPoint Identity Security holds the bundle in quarantine (a pending state). The bundle does not take effect yet.
 2. **Approval:** An authorized approver approves or rejects the bundle in **Approvals**, on the **UI Plugins** tab.
-3. **Authentication:** The approver confirms the decision with a TOTP code. This step applies also to a requester who approves their own upload.
+3. **Authentication:** To approve, the approver confirms with a TOTP code. This step applies also to a requester who approves their own upload. A rejection does not require TOTP.
 4. **Active:** After approval, the bundle becomes the active asset bundle of the plugin instance.
 
 A bundle that is not approved or rejected within 30 days expires and is deleted.
@@ -63,10 +63,10 @@ After you authenticate with TOTP, the verification stays active for 15 minutes. 
 2. Find the request and open its details to see what is changing.
 3. Optional: Add a comment. If you reject a bundle, add a comment that tells the requester what to fix.
 4. Select approve or reject.
-5. Enter your TOTP code. <!-- REVIEW TBD: confirm that reject also requires TOTP. -->
+5. If you approve, enter your TOTP code. A rejection does not require TOTP.
 
 After you review a request, it moves to your reviewed items.
 
 ## Automation and CI/CD
 
-If a pipeline runs `sail ui-plugins upload`, the upload returns `202 Accepted`. The bundle then waits for approval, so the new bundle is not live at the end of the command. Plan an approval step after each upload. <!-- REVIEW TBD: confirm the direct API behavior for UI plugin bundle uploads (create-ui-plugin-asset-bundle-v-1) and any change for personal access tokens. -->
+If a pipeline runs `sail ui-plugins upload`, the upload returns `202 Accepted`. The bundle then waits for approval, so the new bundle is not live at the end of the command. Plan an approval step after each upload.

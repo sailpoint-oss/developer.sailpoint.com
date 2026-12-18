@@ -38,7 +38,9 @@
   display: flex;
   flex-direction: column;
   min-width: 13rem;
-  max-width: 18rem;
+  /* Wide enough for the longest link ("SailPoint Identity Security API
+   * Specifications") on one line, so the text stays inside the highlight. */
+  max-width: 21rem;
   --mn-col-accent: var(--mn-accent-a);
 }
 .megaColumn:nth-child(even) {

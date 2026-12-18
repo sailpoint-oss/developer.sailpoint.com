@@ -5,6 +5,7 @@
 
 import { useLocation } from '@docusaurus/router';
 import React, { useEffect } from 'react';
+import { ApiFilterProvider } from '@site/src/components/ApiFilters/ApiFilterContext';
 
 // Declare global dataLayer type
 declare global {
@@ -84,6 +85,6 @@ export default function Root({ children }: { children: React.ReactNode }) {
     }, 0);
   }, [location.pathname]);
 
-  return <>{children}</>;
+  return <ApiFilterProvider>{children}</ApiFilterProvider>;
 }
 

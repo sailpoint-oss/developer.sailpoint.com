@@ -30,6 +30,11 @@ import {
 } from '@docusaurus/theme-common';
 import {isSamePath, useLocalPathname} from '@docusaurus/theme-common/internal';
 import NavbarNavLink from '@theme/NavbarItem/NavbarNavLink';
+import {
+  isIscApiPath,
+  parseFilterFromSearch,
+  useApiFilters,
+} from '@site/src/components/ApiFilters/ApiFilterContext';
 import styles from './styles.module.css';
 
 // ── MegaNav style switcher ────────────────────────────────────────────────
@@ -40,8 +45,72 @@ import styles from './styles.module.css';
 //   'spotlight' – bold solid-color header block per column
 const MEGANAV_VARIANT = 'accent';
 
+// Path part of a `to` value. The query and hash do not change which page
+// the link opens, for example `/docs/api?labels=SAF` is still `/docs/api`.
+function toPathname(to) {
+  return typeof to === 'string' ? to.split(/[?#]/)[0] : to;
+}
+
+// Labels from the filter parameters in a `to` value, or undefined if the
+// link has no filter. For example `/docs/api?labels=SAF` gives ['saf'].
+function linkFilterLabels(to) {
+  if (typeof to !== 'string' || !to.includes('?')) {
+    return undefined;
+  }
+  const filter = parseFilterFromSearch(to.slice(to.indexOf('?')).split('#')[0]);
+  return filter?.labels.map((label) => label.toLowerCase());
+}
+
+function sameLabels(a, b) {
+  const lowerB = b.map((label) => label.toLowerCase());
+  return a.length === lowerB.length && a.every((label) => lowerB.includes(label));
+}
+
+// True if a link in `groups` other than `item` goes to a page path that is
+// longer than the path of `item` and contains the current page. For example,
+// on /docs/api/getting-started the "Getting Started" link wins over /docs/api.
+function hasMoreSpecificLink(groups, item, pathname) {
+  const ownPath = toPathname(item.to);
+  return groups.some((group) =>
+    (group.items ?? []).some((other) => {
+      const otherPath = toPathname(other.to);
+      return (
+        other !== item &&
+        typeof otherPath === 'string' &&
+        otherPath.length > ownPath.length &&
+        (pathname === otherPath || pathname.startsWith(`${otherPath}/`))
+      );
+    }),
+  );
+}
+
+// Several dropdown links can open the same ISC API page with a different
+// filter. Such a link is active only on ISC API pages, and only when the
+// selected labels are the labels in its URL. The status part of the filter
+// does not count. If a more specific link in the dropdown matches the page,
+// the filter link is not active. Other links keep the default NavLink behavior.
+function useNavLinkProps(item, groups) {
+  const {state} = useApiFilters();
+  const linkLabels = linkFilterLabels(item.to);
+  if (!linkLabels) {
+    return item;
+  }
+  return {
+    ...item,
+    isActive: (match, location) =>
+      !!match &&
+      isIscApiPath(location.pathname) &&
+      !hasMoreSpecificLink(groups, item, location.pathname) &&
+      sameLabels(linkLabels, state.labels),
+  };
+}
+
+function MegaNavLink({item, groups, ...props}) {
+  return <NavbarNavLink {...useNavLinkProps(item, groups)} {...props} />;
+}
+
 function isItemActive(item, localPathname) {
-  if (isSamePath(item.to, localPathname)) {
+  if (isSamePath(toPathname(item.to), localPathname)) {
     return true;
   }
   if (isRegexpStringMatch(item.activeBaseRegex, localPathname)) {
@@ -121,10 +190,11 @@ function MegaDropdownItemDesktop({groups = [], position, className, ...props}) {
               <ul className={styles.megaColumnList}>
                 {(group.items ?? []).map((item, itemIdx) => (
                   <li key={itemIdx}>
-                    <NavbarNavLink
+                    <MegaNavLink
+                      item={item}
+                      groups={groups}
                       className="dropdown__link"
                       activeClassName="dropdown__link--active"
-                      {...item}
                       onClick={() => setShowDropdown(false)}
                     />
                   </li>
@@ -184,10 +254,11 @@ function MegaDropdownItemMobile({
             )}
             {(group.items ?? []).map((item, itemIdx) => (
               <li className="menu__list-item" key={itemIdx}>
-                <NavbarNavLink
+                <MegaNavLink
+                  item={item}
+                  groups={groups}
                   className="menu__link"
                   activeClassName="menu__link--active"
-                  {...item}
                   onClick={onClick}
                 />
               </li>

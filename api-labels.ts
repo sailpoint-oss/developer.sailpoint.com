@@ -11,16 +11,20 @@
  * - `name`: the label as the site shows it. Spec values match this name
  *   without regard to case (for example, `saf` becomes `SAF`).
  * - `description`: what the label means, for reviewers of this file.
+ * - `pageTitle` (optional): the title of the /docs/api page when this label
+ *   is the only label in the filter.
  */
 export type ApiLabel = {
   name: string;
   description: string;
+  pageTitle?: string;
 };
 
 const apiLabels: ApiLabel[] = [
   {
     name: 'SAF',
     description: 'APIs that work with SailPoint Agentic Fabric agents.',
+    pageTitle: 'SailPoint Agentic Fabric APIs',
   },
 ];
 

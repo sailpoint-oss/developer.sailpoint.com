@@ -46,7 +46,9 @@ const navbarConfig = {
               { label: 'Authentication', to: '/docs/api/authentication' },
               { label: 'Authorization', to: '/docs/api/authorization' },
               { label: 'Postman Collections', to: '/docs/api/postman-collections' },
-              { label: 'SailPoint Identity Security API Specifications', to: '/docs/api' },
+              // The status list clears a saved API filter, so this link shows all APIs.
+              { label: 'SailPoint Identity Security API Specifications', to: '/docs/api?status=stable,experimental,deprecated' },
+              { label: 'SailPoint Agentic Fabric API Specifications', to: '/docs/api?labels=SAF' },
               { label: 'NERM API Specifications', to: '/docs/api/nerm/v1' },
               { label: 'Legacy Specifications', to: '/apis/legacy' },
 

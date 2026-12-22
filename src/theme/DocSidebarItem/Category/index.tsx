@@ -31,6 +31,11 @@ import type {
   PropSidebarItemLink,
 } from '@docusaurus/plugin-content-docs';
 import styles from './styles.module.css';
+import {
+  countVisibleItems,
+  hasFilterableItems,
+  useApiFilters,
+} from '@site/src/components/ApiFilters/ApiFilterContext';
 
 // If we navigate to a category and it becomes active, it should automatically
 // expand itself
@@ -127,12 +132,29 @@ function CollapseButton({
   );
 }
 
-function CategoryLinkLabel({label}: {label: string}) {
+function CategoryLinkLabel({label, count}: {label: string; count?: number}) {
   return (
     <span title={label} className={styles.categoryLinkLabel}>
       {label}
+      {count !== undefined && (
+        <span className={styles.filterCount}> ({count})</span>
+      )}
     </span>
   );
+}
+
+/**
+ * If the API filter is active and the category has ISC API endpoints,
+ * returns the number of visible endpoints. Otherwise returns undefined.
+ */
+function useFilteredCount(item: Props['item']): number | undefined {
+  const {state, isActive} = useApiFilters();
+  return useMemo(() => {
+    if (!isActive || !hasFilterableItems(item.items)) {
+      return undefined;
+    }
+    return countVisibleItems(item.items, state).visible;
+  }, [isActive, item.items, state]);
 }
 
 export default function DocSidebarItemCategory(props: Props): ReactNode {
@@ -140,6 +162,15 @@ export default function DocSidebarItemCategory(props: Props): ReactNode {
     props.item.items,
     props.activePath,
   );
+  const filteredCount = useFilteredCount(props.item);
+  // Hide a category with no endpoint that matches the API filter,
+  // but never the category of the page that is open.
+  if (
+    filteredCount === 0 &&
+    !isActiveSidebarItem(props.item, props.activePath)
+  ) {
+    return null;
+  }
   if (visibleChildren.length === 0) {
     return <DocSidebarItemCategoryEmpty {...props} />;
   } else {
@@ -191,6 +222,7 @@ function DocSidebarItemCategoryCollapsible({
     },
   } = useThemeConfig();
   const hrefWithSSRFallback = useCategoryHrefWithSSRFallback(item);
+  const filteredCount = useFilteredCount(item);
 
   const isActive = isActiveSidebarItem(item, activePath);
   const isCurrentPage = isSamePath(href, activePath);
@@ -279,7 +311,7 @@ function DocSidebarItemCategoryCollapsible({
           aria-expanded={collapsible && !href ? !collapsed : undefined}
           href={collapsible ? hrefWithSSRFallback ?? '#' : hrefWithSSRFallback}
           {...props}>
-          <CategoryLinkLabel label={label} />
+          <CategoryLinkLabel label={label} count={filteredCount} />
         </Link>
         {href && collapsible && (
           <CollapseButton

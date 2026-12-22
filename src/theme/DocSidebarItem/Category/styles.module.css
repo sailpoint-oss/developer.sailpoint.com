@@ -17,3 +17,8 @@ TODO merge this logic back in Infima?
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+
+.filterCount {
+  font-weight: 400;
+  color: var(--ifm-color-emphasis-600);
+}

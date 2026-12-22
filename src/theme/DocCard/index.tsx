@@ -17,6 +17,10 @@ import type {
 } from '@docusaurus/plugin-content-docs';
 
 import styles from './styles.module.css';
+import {
+  countVisibleItems,
+  useApiFilters,
+} from '@site/src/components/ApiFilters/ApiFilterContext';
 
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faFolderOpen, faBook, faArrowUpRightFromSquare} from '@fortawesome/free-solid-svg-icons';
@@ -91,6 +95,10 @@ function CardLayout({
 function CardCategory({item}: {item: PropSidebarItemCategory}): ReactNode {
   const href = findFirstSidebarItemLink(item);
   const categoryItemsPlural = useCategoryItemsPlural();
+  const {state, isActive} = useApiFilters();
+  const {visible, total} = countVisibleItems(item.items, state);
+  const filterDescription =
+    isActive && total > 0 ? `${visible} of ${total} endpoints` : undefined;
 
   // Unexpected: categories that don't have a link have been filtered upfront
   if (!href) {
@@ -103,7 +111,11 @@ function CardCategory({item}: {item: PropSidebarItemCategory}): ReactNode {
       href={href}
       icon={<FontAwesomeIcon style={{fontSize: '1.2rem'}} icon={faFolderOpen} className={styles.docCardIcon} />}
       title={item.label}
-      description={item.description ?? categoryItemsPlural(item.items.length)}
+      description={
+        filterDescription ??
+        item.description ??
+        categoryItemsPlural(item.items.length)
+      }
     />
   );
 }

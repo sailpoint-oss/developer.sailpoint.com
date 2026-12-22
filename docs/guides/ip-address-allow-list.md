@@ -29,9 +29,7 @@ In order to create an IP Address Allow list, you need to know what region your t
 
 ### Finding your tenant using the admin console
 
-Go to the admin console in SailPoint Identity Security and find the 'Org Details' section. You will find your tenant's host region there:
-
-![img](./img/idn-console.PNG)
+In the admin console of SailPoint Identity Security, go to **Admin > Global > System Setting > Product Licenses**. Your tenant's host region is listed under **REGION** (example us-east-1).
 
 <a id="finding-your-tenant-programatically-using-the-ip-address-returned-by-identity-security-cloud" class="legacy-anchor"></a>
 

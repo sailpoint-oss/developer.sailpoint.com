@@ -74,9 +74,8 @@ However, if your SailPoint Identity Security instance is using a vanity URL, you
 If you have admin access but don't know your tenant name, you can learn it by following these steps:
 
 1. Log into your SailPoint Identity Security instance.
-2. Select the 'Dashboard' dropdown.
-3. Select 'Overview'.
-4. Find the tenant name ('Org Name') in the dashboard's `Org Details` section.
+2. Go to **Admin > Global > System Setting > Product Licenses**.
+3. Find the tenant name ('Org Name') on that page.
 
 This is an example of the OAuth details of the tenant, `iga-acme-sb`, that does not use a vanity URL:
 ```json

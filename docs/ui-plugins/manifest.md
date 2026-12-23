@@ -3,7 +3,7 @@ id: ui-plugins-manifest
 title: The sp-ui-plugin.json Manifest
 pagination_label: Plugin Manifest
 sidebar_label: Plugin Manifest
-sidebar_position: 4
+sidebar_position: 5
 sidebar_class_name: uiPluginsManifest
 keywords: ['ui', 'plugins', 'ui-plugins', 'manifest', 'sp-ui-plugin.json', 'csp', 'content security policy', 'permissions-policy', 'iframe', 'allow', 'sandbox', 'slots', 'scopes']
 description: Reference for every field in the sp-ui-plugin.json manifest, including the plugin's security policies.
@@ -101,7 +101,7 @@ The places in the SailPoint Identity Security UI where the plugin appears. A plu
 | `requiredCapabilities` | No | The plugin is shown only to users who have **all** of these capabilities. Up to 10 values. |
 | `restrictToUsers` | No | The plugin is shown only to these identities. Up to 10 identity IDs, each a 32-character hexadecimal string. |
 
-The `full-page` slot renders the plugin as its own page at `https://<tenant>/ui/plugin/<plugin-instance-id>`. To give users a way to reach it, [add the plugin to the nav bar](/docs/ui-plugins/create-a-plugin-instance#step-7-add-the-plugin-to-the-nav-bar).
+The `full-page` slot renders the plugin as its own page at `https://<tenant>/ui/plugin/<plugin-instance-id>`. To give users a way to reach it, [add the plugin to the nav bar](/docs/ui-plugins/create-a-plugin-instance#step-8-add-the-plugin-to-the-nav-bar).
 
 ```json
 "slots": [

@@ -1,0 +1,95 @@
+type: object
+title: Load Entitlement Task
+properties:
+  id:
+    description: System-generated unique ID of the task this taskStatus represents
+    type: string
+    example: ef38f94347e94562b5bb8424a56397d8
+  type:
+    description: Type of task this task represents
+    type: string
+    example: QUARTZ
+  name:
+    description: The name of the task
+    type: string
+    example: Cloud Group Aggregation
+  description:
+    description: The description of the task
+    type: string
+    example: Aggregate from the specified application
+  launcher:
+    description: The user who initiated the task
+    type: string
+    example: John Doe
+  created:
+    description: The creation date of the task
+    type: string
+    format: date-time
+    example: '2020-07-11T21:23:15.000Z'
+  launched:
+    description: The date when the task was started. This is null when the task has not started.
+    type: string
+    format: date-time
+    nullable: true
+    example: '2020-07-11T21:23:15.200Z'
+  completed:
+    description: The date when the task completed. This is null when the task has not completed.
+    type: string
+    format: date-time
+    nullable: true
+    example: null
+  parentName:
+    description: Name of the parent task. This is null when the task has no parent.
+    type: string
+    nullable: true
+    example: null
+  progress:
+    description: Current state of the task. This is null when no progress is reported.
+    type: string
+    nullable: true
+    example: Initializing...
+  completionStatus:
+    description: Completion status of the task (for example SUCCESS or ERROR). This is null when the task has not completed.
+    type: string
+    nullable: true
+    example: null
+  messages:
+    description: Messages of the task, usually warnings or errors.
+    type: array
+    nullable: true
+    items:
+      type: object
+      additionalProperties: true
+    example: []
+  attributes:
+    description: Extra attributes of the task.
+    type: object
+    nullable: true
+    additionalProperties: true
+    example:
+      appId: c31386cb18bb403cbb6df4c86294ff82
+  returns:
+    description: Return values from the task
+    type: array
+    items:
+      type: object
+      properties:
+        displayLabel:
+          description: The display label for the return value
+          type: string
+          example: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_APPLICATIONS
+        attributeName:
+          description: The attribute name for the return value
+          type: string
+          example: applications
+    example:
+      - displayLabel: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_APPLICATIONS
+        attributeName: applications
+      - displayLabel: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_TOTAL
+        attributeName: total
+      - displayLabel: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_CREATED
+        attributeName: groupsCreated
+      - displayLabel: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_UPDATED
+        attributeName: groupsUpdated
+      - displayLabel: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_DELETED
+        attributeName: groupsDeleted

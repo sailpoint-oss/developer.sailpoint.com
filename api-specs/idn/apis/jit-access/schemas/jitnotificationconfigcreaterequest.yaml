@@ -1,0 +1,58 @@
+type: object
+title: JIT Notification Config Create Request
+description: Body for creating a notification configuration.
+properties:
+  subType:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: Omitted or null is stored as JITActivationEmail. That fallback is not one of the canonical subtypes, so it is not a schema default.
+    type: string
+    nullable: true
+    description: |
+      Notification kind. Canonical values are activationReady, activationExtended, activationFailed,
+      activationEndingSoon, and activationDeactivated. Other strings are stored. When this field is
+      omitted or null, the service stores JITActivationEmail.
+    example: activationReady
+  sendTo:
+    type: array
+    default: []
+    description: |
+      Recipient roles. Known values are user, userManager, policyOwner, entitlementOwner,
+      sourceOwner, identity, and governanceGroup. Omit the field or send an empty array. The
+      service stores an empty list.
+    items:
+      type: string
+      nullable: true
+    example:
+      - user
+      - userManager
+  identities:
+    x-sailpoint-lint-ignore:
+      schema-arrays-must-not-be-nullable: Omitted is stored as null. An empty array means the client sent no ids.
+      schema-optional-properties-must-have-default: Omitted is stored as null. There is no default identity list.
+    type: array
+    nullable: true
+    description: Identity ids used when sendTo contains identity. Omitted is stored as null.
+    items:
+      type: string
+      nullable: true
+    example:
+      - 2c9180837dfe6949017e208e25967b22
+  governanceGroups:
+    x-sailpoint-lint-ignore:
+      schema-arrays-must-not-be-nullable: Omitted is stored as null. An empty array means the client sent no ids.
+      schema-optional-properties-must-have-default: Omitted is stored as null. There is no default governance group list.
+    type: array
+    nullable: true
+    description: Governance group ids used when sendTo contains governanceGroup. Omitted is stored as null.
+    items:
+      type: string
+      nullable: true
+    example:
+      - 7c2e1b44-1d0a-4f6e-9b3c-5a8d0e1f2468
+  enabled:
+    type: boolean
+    default: true
+    description: |
+      Send toggle. Explicit false suppresses the notification. Omit the field to leave it active.
+      The service stores true when the field is omitted.
+    example: true

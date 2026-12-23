@@ -1,0 +1,34 @@
+type: object
+title: Common Access Item Access
+properties:
+  id:
+    type: string
+    description: Common access ID
+  type:
+    $ref: ./commonaccesstype.yaml
+    description: Common access type (ROLE or ACCESS_PROFILE)
+  commonAccessType:
+    type: string
+    description: How this access item was identified as common access.
+    enum:
+      - USER_LABELED
+      - ROLE_DISCOVERY
+      - EXISTING_NON_OUTLIER
+      - EXISTING_OUTLIER
+      - FUNCTIONAL_OUTLIER
+      - UNSET
+    nullable: true
+    example: UNSET
+  name:
+    type: string
+    description: Common access name
+  description:
+    type: string
+    description: Common access description
+    nullable: true
+  ownerName:
+    type: string
+    description: Common access owner name
+  ownerId:
+    type: string
+    description: Common access owner ID

@@ -1,0 +1,23 @@
+description: Not Found - the user level with the given ID does not exist.
+content:
+  application/json:
+    schema:
+      type: object
+      description: The error body that the user level service returns when the user level does not exist.
+      properties:
+        errorName:
+          type: string
+          description: The name of the error.
+          example: NotFoundException
+        errorMessage:
+          type: string
+          description: A description of the error.
+          example: Could not find user level [6e110911-5984-491b-be74-2707980a46a7]
+        trackingId:
+          type: string
+          description: Unique tracking id for the error.
+          example: c41fcb8b9e8b40bcb30e9e61d49cad0d
+    example:
+      errorName: NotFoundException
+      errorMessage: Could not find user level [6e110911-5984-491b-be74-2707980a46a7]
+      trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d

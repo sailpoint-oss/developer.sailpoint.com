@@ -1,0 +1,48 @@
+type: object
+title: Source Response Meta
+description: Information about how a source response was built.
+properties:
+  warnings:
+    type: array
+    nullable: true
+    description: Warnings that tell that optional data was not available, for example that the workgroup name could not be read.
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Stable identifier of the warning.
+          example: WORKGROUP_NOT_FOUND
+        type:
+          type: string
+          nullable: true
+          description: Type of the data that the warning is about.
+          example: GOVERNANCE_GROUP
+        statusCode:
+          type: integer
+          format: int32
+          description: HTTP-style status code of the problem.
+          example: 404
+        message:
+          type: string
+          nullable: true
+          description: Message that explains the warning.
+          example: The management workgroup was not found.
+  skippedFields:
+    type: array
+    nullable: true
+    description: Names of the fields that were skipped because of errors or warnings.
+    items:
+      type: string
+    example:
+      - managementWorkgroup
+  additionalFields:
+    type: array
+    nullable: true
+    description: >-
+      Names of the fields that are available with the full detail level but are left out of this (slim) response.
+    items:
+      type: string
+    example:
+      - schemas
+      - connectorAttributes

@@ -1,0 +1,28 @@
+type: object
+title: Argument
+nullable: true
+properties:
+  name:
+    type: string
+    description: the name of the argument
+    example: firstName
+  description:
+    type: string
+    nullable: true
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional field that the client sets. There is no meaningful default (Rule 316).
+    description: the description of the argument
+    example: the first name of the identity
+  type:
+    type: string
+    nullable: true
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional field that the client sets. There is no meaningful default (Rule 316).
+      schema-property-names-must-not-be-type: >-
+        type is the existing wire name. Renaming it would break existing clients (Rule 410).
+    description: the programmatic type of the argument
+    example: String
+required:
+  - name

@@ -1,0 +1,37 @@
+type: object
+title: Approval Decision Reference
+description: An identity or group that reviewed the approval step, with its decision.
+properties:
+  type:
+    type: string
+    description: Type of the reviewer.
+    example: IDENTITY
+  id:
+    type: string
+    description: ID of the reviewer.
+    example: 2c3780a46faadee4016fb4e018c20652
+  name:
+    type: string
+    description: Display name of the reviewer.
+    example: Allen Albertson
+  decision:
+    $ref: ./manualworkitemstate.yaml
+  members:
+    type: array
+    nullable: true
+    description: Members of the reviewer group that took part in the decision.
+    items:
+      type: object
+      properties:
+        type:
+          type: string
+          description: Type of the member.
+          example: IDENTITY
+        id:
+          type: string
+          description: ID of the member.
+          example: 2c3780a46faadee4016fb4e018c20652
+        name:
+          type: string
+          description: Display name of the member.
+          example: Allen Albertson

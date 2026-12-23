@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>moises roth on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/moises_proof</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Using Generic SDIM for Optimistic Provisioning on Flat File Sources</title>
+      <link>https://developer.sailpoint.com/blog/using-generic-sdim-for-optimistic-provisioning-on-flat-file-sources</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-generic-sdim-for-optimistic-provisioning-on-flat-file-sources</guid>
+      <pubDate>Thu, 24 Sep 2026 04:56:11 GMT</pubDate>
+      <dc:creator>moises roth</dc:creator>
+      <description>In some scenarios, a Flat File Source is used only to maintain logical account and entitlement information inside SailPoint ISC.</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>flat-file-connector</category>
+    </item>
+    <item>
+      <title>Delaying Birthright Role Assignment to Prevent Duplicate AD Accounts</title>
+      <link>https://developer.sailpoint.com/blog/delaying-birthright-role-assignment-to-prevent-duplicate-ad-accounts</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/delaying-birthright-role-assignment-to-prevent-duplicate-ad-accounts</guid>
+      <pubDate>Tue, 09 Jun 2026 03:35:23 GMT</pubDate>
+      <dc:creator>moises roth</dc:creator>
+      <description>In some SailPoint ISC environments, a user may already have an existing Active Directory account before the identity is created in ISC.</description>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Creating an Account Without Granting Real Access Using a Non-Persistent Entitlement</title>
+      <link>https://developer.sailpoint.com/blog/creating-an-account-without-granting-real-access-using-a-non-persistent-entitlement</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/creating-an-account-without-granting-real-access-using-a-non-persistent-entitlement</guid>
+      <pubDate>Fri, 24 Apr 2026 04:11:10 GMT</pubDate>
+      <dc:creator>moises roth</dc:creator>
+      <description>In some scenarios, the requirement is to create the account only, without granting any real access in the target system. We don’t want to add a real dummy group on the target system.</description>
+      <category>webservice-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

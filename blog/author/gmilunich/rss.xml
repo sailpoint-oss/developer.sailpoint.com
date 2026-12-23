@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Geoff Milunich on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/gmilunich</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Set up an IDN Virtual Appliance on Proxmox 7.4+</title>
+      <link>https://developer.sailpoint.com/blog/set-up-an-idn-virtual-appliance-on-proxmox-7-4</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/set-up-an-idn-virtual-appliance-on-proxmox-7-4</guid>
+      <pubDate>Thu, 27 Jul 2023 18:22:08 GMT</pubDate>
+      <dc:creator>Geoff Milunich</dc:creator>
+      <description>Proxmox is an Open Source Virtual Envrironment (VE), similar to VMWare’s ESXi/vSphere or Microsoft Hyper-V, that allows you to run Virtual Machines on a single system. The benefit is that it uses less…</description>
+      <category>virtual-appliance</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

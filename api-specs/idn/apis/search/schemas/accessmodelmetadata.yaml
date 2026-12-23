@@ -1,0 +1,15 @@
+type: array
+nullable: true
+description: Access model metadata values assigned to the object.
+example:
+  - key: iscFederalClassifications
+    name: Federal Classifications
+    type: governance
+    multiselect: false
+    objectTypes:
+      - general
+    description: Classification used by government organizations to specify the level of confidentiality for an access item.
+    value: topSecret
+    valueName: Top Secret
+items:
+  $ref: ./accessmodelmetadataitem.yaml

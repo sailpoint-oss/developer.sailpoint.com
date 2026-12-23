@@ -1,0 +1,38 @@
+description: The specification of one parameter type. A parameter's `type` is the `id` of its specification.
+type: object
+required:
+  - id
+  - label
+  - primaryField
+  - fields
+properties:
+  id:
+    type: string
+    description: The ID of the parameter type.
+    example: '1.1'
+  label:
+    type: string
+    description: The display name of the parameter type, in the language of the request.
+    example: Credential
+  primaryField:
+    type: string
+    description: The name of the public field that identifies a parameter of this type.
+    example: username
+  fields:
+    type: array
+    description: The fields that a parameter of this type stores.
+    items:
+      $ref: ./parameterstoragefieldspecification.yaml
+  needsLicense:
+    type: string
+    description: The license that the tenant needs to use this parameter type. Not present when no license is needed.
+    example: idn:machine-identity-security
+  needsFeatureFlag:
+    type: string
+    description: The feature flag that must be on to use this parameter type. Not present when no feature flag is needed.
+    example: PRVLGPAM-2117_PARAMETER_STORAGE_ENABLE_MIS_EXTENSION
+  managedByConsumer:
+    type: string
+    description: >-
+      The consumer that manages parameters of this type. Not present when users manage the parameters.
+    example: provisioner

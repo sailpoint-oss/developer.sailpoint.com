@@ -1,0 +1,120 @@
+get:
+  tags:
+  - Custom Forms
+  summary: List predefined select options.
+  description: No parameters required.
+  operationId: searchPreDefinedSelectOptionsV1
+  responses:
+    '200':
+      description: Returns a list of available predefined select options
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/listpredefinedselectoptionsresponse.yaml
+    '400':
+      description: An error with the request occurred
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detailCode:
+                type: string
+                x-go-name: DetailCode
+              messages:
+                type: array
+                items:
+                  $ref: ../schemas/errormessage.yaml
+                x-go-name: Messages
+              statusCode:
+                type: integer
+                format: int64
+                x-go-name: StatusCode
+              trackingId:
+                type: string
+                x-go-name: TrackingID
+    '401':
+      description: An error with the authorization occurred. The API gateway returns only `error` when the token is missing or not valid.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                description: A message describing the error. Returned by the API gateway.
+                example: 'JWT validation failed: JWT is expired'
+              detailCode:
+                type: string
+                x-go-name: DetailCode
+              messages:
+                type: array
+                items:
+                  $ref: ../schemas/errormessage.yaml
+                x-go-name: Messages
+              statusCode:
+                type: integer
+                format: int64
+                x-go-name: StatusCode
+              trackingId:
+                type: string
+                x-go-name: TrackingID
+    '403':
+      description: An error with the user permissions occurred
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detailCode:
+                type: string
+                x-go-name: DetailCode
+              messages:
+                type: array
+                items:
+                  $ref: ../schemas/errormessage.yaml
+                x-go-name: Messages
+              statusCode:
+                type: integer
+                format: int64
+                x-go-name: StatusCode
+              trackingId:
+                type: string
+                x-go-name: TrackingID
+    '429':
+      description: Too many requests
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/error.yaml
+    '500':
+      description: An internal server error occurred
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detailCode:
+                type: string
+                x-go-name: DetailCode
+              messages:
+                type: array
+                items:
+                  $ref: ../schemas/errormessage.yaml
+                x-go-name: Messages
+              statusCode:
+                type: integer
+                format: int64
+                x-go-name: StatusCode
+              trackingId:
+                type: string
+                x-go-name: TrackingID
+  security:
+  - userAuth:
+    - sp:forms:read
+    - sp:forms:manage
+  x-sailpoint-rate-limit:
+    limit: 200
+    intervalSeconds: 10
+    type: client
+    description: This endpoint has a rate limit of 200 requests per 10 seconds for each client ID.

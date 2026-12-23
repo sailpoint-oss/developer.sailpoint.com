@@ -1,0 +1,13 @@
+description: Client Error - Returned if the request body, a query parameter or the launcher ID is invalid.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/launchererror.yaml
+    example:
+      detailCode: 'request is invalid: Bad Request'
+      trackingId: e7eab60924f64aa284175b9fa3309599
+      statusCode: 400
+      messages:
+        - locale: en-US
+          localeOrigin: DEFAULT
+          text: 'request is invalid: launcher with the same name already exists'

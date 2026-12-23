@@ -1,0 +1,13 @@
+description: >-
+  Not Found - Returned if the source does not exist. The body is either the standard error response or a connector
+  error response.
+content:
+  application/json:
+    schema:
+      anyOf:
+        - $ref: ../../shared/schemas/errorresponsedto.yaml
+        - $ref: ../schemas/connectorerrorresponse.yaml
+    example:
+      errorName: NotFoundException
+      errorMessage: Application with ID or name 2c9180835d191a86015d28455b4a2329 was not found.
+      trackingId: d74eaa19716442758a47acde73a244a8

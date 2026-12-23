@@ -1,0 +1,60 @@
+description: The specification of one field of a parameter type.
+type: object
+required:
+  - name
+  - label
+  - type
+  - private
+properties:
+  name:
+    type: string
+    description: The name of the field in `publicFields` or `privateFields`.
+    example: password
+  label:
+    type: string
+    description: The display name of the field, in the language of the request.
+    example: Password
+  type:
+    type: string
+    description: The value type of the field.
+    enum:
+      - string
+      - string[]
+      - int
+      - enum
+    example: string
+  private:
+    type: boolean
+    description: True when the field is stored in the encrypted `privateFields`, false when it is in `publicFields`.
+    example: true
+  newLabel:
+    type: string
+    description: The display label for entering a new value of a private field. Present only for private fields.
+    example: New Password
+  updateLabel:
+    type: string
+    description: The display label for the action that updates a private field. Present only for private fields.
+    example: Update Password
+  updatedAtLabel:
+    type: string
+    description: The display label for the time a private field was last updated. Present only for private fields.
+    example: Password last updated
+  options:
+    type: array
+    description: The allowed values of an `enum` field.
+    items:
+      type: object
+      properties:
+        label:
+          type: string
+          description: The display name of the option, in the language of the request.
+          example: Header
+        value:
+          type: string
+          description: The value to store in the field.
+          example: HEADER
+  default:
+    type: integer
+    format: int32
+    description: The default value of the field, when it has one.
+    example: 389

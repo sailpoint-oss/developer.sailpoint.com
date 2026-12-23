@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Dylan Strickland on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/dopstrick</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Managing Persistent Entitlement Requests in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/managing-persistent-entitlement-requests-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/managing-persistent-entitlement-requests-in-identity-security-cloud</guid>
+      <pubDate>Mon, 14 Apr 2025 18:31:47 GMT</pubDate>
+      <dc:creator>Dylan Strickland</dc:creator>
+      <description>One of the features of Identity Security Cloud is the persistence of requested entitlement assignment, often referred to as ‘stickiness’.</description>
+      <category>provisioning</category>
+      <category>rules</category>
+      <category>entitlements</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+    <item>
+      <title>Pass Non-Provisioned Attributes from Before Provision rule to Connector Rules</title>
+      <link>https://developer.sailpoint.com/blog/pass-non-provisioned-attributes-from-before-provision-rule-to-connector-rules</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/pass-non-provisioned-attributes-from-before-provision-rule-to-connector-rules</guid>
+      <pubDate>Mon, 06 Nov 2023 14:22:28 GMT</pubDate>
+      <dc:creator>Dylan Strickland</dc:creator>
+      <description>A common use case when developing for provisioning is the need to provide information to a connector rule that is not available on the virtual appliance (VA). This can occur because you need identity…</description>
+      <category>provisioning</category>
+      <category>rules</category>
+      <category>webservice-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

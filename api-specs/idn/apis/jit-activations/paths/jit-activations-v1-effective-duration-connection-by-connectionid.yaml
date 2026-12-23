@@ -1,0 +1,67 @@
+get:
+  operationId: getJitActivationEffectiveDurationForConnectionV1
+  tags:
+  - JIT Activations
+  summary: Get effective activation durations
+  description: |
+    Returns the effective activation and extension duration limits for a JIT entitlement connection.
+    Use these values to show the allowed durations before you start or extend an activation.
+
+    Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies
+    are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant
+    global JIT duration settings are returned.
+
+    You can only read durations for connections you are allowed to activate.
+
+    Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.
+
+    Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not
+    authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT
+    activation policy configuration has not been stored.
+  security:
+  - userAuth:
+    - idn:jit-activation-workflow:activate
+    - idn:jit-activation-workflow:manage
+  x-sailpoint-userLevels:
+  - USER
+  parameters:
+  - in: path
+    name: connectionId
+    required: true
+    x-sailpoint-resource-operation-id: listEntitlementConnectionsV1
+    schema:
+      type: string
+    description: Identifier of the JIT entitlement connection.
+    example: 8c190e6787aa4ed9a90bd9d5344523fb
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: true
+    required: true
+  responses:
+    '200':
+      description: Effective activation and extension duration values for the connection.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/jitactivationeffectivedurationresponse.yaml
+          example:
+            maxActivationPeriodMins: 1440
+            maxActivationPeriodExtensionMins: 720
+            defaultMaxActivationPeriodMins: 480
+            defaultMaxActivationPeriodExtensionMins: 240
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml

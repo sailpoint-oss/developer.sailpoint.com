@@ -1,0 +1,15 @@
+type: object
+title: License
+properties:
+  licenseId:
+    type: string
+    description: Name of the license
+    example: idn:access-request
+  legacyFeatureName:
+    type: string
+    description: Legacy name of the license
+    example: ACCESS_REQUEST
+  tierId:
+    type: string
+    description: Identifier of the license tier. Present only for licenses that have a tier.
+    example: idn:saas-workflows-atlasent

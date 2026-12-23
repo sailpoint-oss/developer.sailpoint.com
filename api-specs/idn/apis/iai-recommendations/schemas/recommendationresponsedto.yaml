@@ -1,0 +1,8 @@
+type: object
+title: Recommendation Response Dto
+properties:
+  responses:
+    type: array
+    description: The recommendations, one for each item of the request.
+    items:
+      $ref: ./recommendationresponse.yaml

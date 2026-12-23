@@ -1,0 +1,10 @@
+type: string
+nullable: true
+description: Provision state
+enum:
+  - POTENTIAL
+  - PENDING
+  - COMPLETE
+  - FAILED
+  - null
+example: POTENTIAL

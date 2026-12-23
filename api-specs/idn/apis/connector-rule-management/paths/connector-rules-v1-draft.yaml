@@ -1,0 +1,46 @@
+get:
+  tags:
+  - Connector Rule Management
+  summary: Get pending connector rule change
+  operationId: getConnectorRuleDraftV1
+  description: >-
+    Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the
+    review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the
+    response includes how it ended and the approval's comments. This works for a new rule as well as for an update to
+    an existing rule. Returns `404` when the rule has no pending change.
+  parameters:
+  - name: id
+    in: path
+    description: ID of the connector rule, as returned when the change was submitted.
+    required: true
+    x-sailpoint-resource-operation-id: getConnectorRuleListV1
+    style: simple
+    explode: false
+    schema:
+      type: string
+    example: 8c190e6787aa4ed9a90bd9d5344523fb
+  responses:
+    '200':
+      description: Pending change to the connector rule.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/connectorruledraftresponse.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:rule-management-connector:read
+    - idn:rule-management-connector:manage
+  x-sailpoint-userLevels:
+  - ORG_ADMIN

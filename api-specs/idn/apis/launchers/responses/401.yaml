@@ -1,0 +1,29 @@
+description: >-
+  Unauthorized - Returned if there is no authorization header or the JWT token is expired (body with `error`),
+  or if the caller is not authorized to start this launcher (body in the launcher error format).
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
+          description: A message describing the error. Returned when the token is missing or not valid.
+          example: 'JWT validation failed: JWT is expired'
+        detailCode:
+          type: string
+          description: Fine-grained error code that gives more detail about the error.
+          example: 'unauthorized: Unauthorized'
+        trackingId:
+          type: string
+          description: Unique tracking id for the error.
+          example: e7eab60924f64aa284175b9fa3309599
+        statusCode:
+          type: integer
+          description: The HTTP status code of the response.
+          example: 401
+        messages:
+          type: array
+          description: Generic localized reason for the error.
+          items:
+            $ref: ../../shared/schemas/errormessagedto.yaml

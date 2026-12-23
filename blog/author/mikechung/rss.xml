@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Mike Chung on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/mikechung</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Generic Max Length Validation using Hibernate Metadata</title>
+      <link>https://developer.sailpoint.com/blog/generic-max-length-validation-using-hibernate-metadata</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/generic-max-length-validation-using-hibernate-metadata</guid>
+      <pubDate>Fri, 14 Jun 2024 12:55:23 GMT</pubDate>
+      <dc:creator>Mike Chung</dc:creator>
+      <description>Within IdentityIQ, it is common to validate the length of input values to ensure they do not exceed the defined maximum length in the corresponding database table. This validation applies to standard…</description>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Next-Auth (Auth.js) integration with ISC OAuth</title>
+      <link>https://developer.sailpoint.com/blog/next-auth-auth-js-integration-with-isc-oauth</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/next-auth-auth-js-integration-with-isc-oauth</guid>
+      <pubDate>Mon, 13 May 2024 12:55:01 GMT</pubDate>
+      <dc:creator>Mike Chung</dc:creator>
+      <description>Next-Auth is a complete open-source authentication solution for Next.js. For those who are unfamiliar with Next.js, it’s a React framework that enhances features such as routing, easy and fast…</description>
+      <category>sailpoint-identity-security-blog</category>
+      <category>authentication</category>
+    </item>
+  </channel>
+</rss>

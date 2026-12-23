@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Animesh Tarodia on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/atarodia</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Temporary Admin Access with Roles in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/temporary-admin-access-with-roles-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/temporary-admin-access-with-roles-in-identity-security-cloud</guid>
+      <pubDate>Wed, 06 Mar 2024 14:38:59 GMT</pubDate>
+      <dc:creator>Animesh Tarodia</dc:creator>
+      <description>In organizations, there are often scenarios where employees require temporary administrative access to systems or applications for a specific duration. This could be for maintenance activities, system…</description>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>authorization</category>
+    </item>
+    <item>
+      <title>Testing Workflows in IdentityNow Using Webhook.site</title>
+      <link>https://developer.sailpoint.com/blog/testing-workflows-in-identitynow-using-webhook-site</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/testing-workflows-in-identitynow-using-webhook-site</guid>
+      <pubDate>Thu, 29 Jun 2023 12:00:45 GMT</pubDate>
+      <dc:creator>Animesh Tarodia</dc:creator>
+      <description>In this blog post, I will be explaining how webhooks can be leveraged in IdentityNow to obtain and test workflow output. Testing workflow output is crucial for ensuring the smooth operation and…</description>
+      <category>workflows</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

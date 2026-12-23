@@ -1,0 +1,27 @@
+type: object
+title: Approval Owner Group Reference
+description: An owner of the approval step. For a governance group or owner group, `members` lists the identities in the group.
+properties:
+  type:
+    type: string
+    description: Type of the owner.
+    example: GOVERNANCE_GROUP
+  id:
+    type: string
+    description: ID of the owner.
+    example: 2c9180835d2e5168015d32f890ca1581
+  name:
+    type: string
+    description: Display name of the owner.
+    example: Finance Approvers
+  serialOrder:
+    type: integer
+    format: int32
+    description: Position of this owner in a serial approval chain.
+    example: 0
+  members:
+    type: array
+    nullable: true
+    description: Members of the owner group.
+    items:
+      $ref: ./identityreferencewithemail.yaml

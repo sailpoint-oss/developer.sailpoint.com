@@ -1,0 +1,93 @@
+get:
+  tags:
+  - Connector Rule Management
+  operationId: getConnectorRuleListV1
+  summary: List connector rules
+  description: List existing connector rules. New rules that are waiting for approval are not included.
+  responses:
+    '200':
+      description: List of connector rules.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../schemas/connectorruleresponse.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:rule-management-connector:read
+    - idn:rule-management-connector:manage
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  parameters:
+  - $ref: ../../shared/parameters/limit50.yaml
+  - $ref: ../../shared/parameters/offset.yaml
+  - $ref: ../../shared/parameters/count.yaml
+post:
+  x-sailpoint-lint-ignore:
+    path-201-responses-must-define-location-header: Pre-existing endpoint returns the created resource in the response body without a Location header.
+  tags:
+  - Connector Rule Management
+  operationId: createConnectorRuleV1
+  summary: Create connector rule
+  description: >-
+    Create a connector rule from the available types.
+
+
+    When connector rule changes require approval, the rule is saved as a pending change and the response is `202
+    Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`. Use the
+    returned `id` to get the pending change.
+
+
+    Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule
+    changes are disabled for the tenant.
+  requestBody:
+    required: true
+    description: Connector rule to create.
+    content:
+      application/json:
+        schema:
+          $ref: ../schemas/connectorrulecreaterequest.yaml
+  responses:
+    '201':
+      description: Created connector rule.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/connectorruleresponse.yaml
+    '202':
+      description: Connector rule saved as a pending change, waiting for approval.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/connectorruledraftsubmission.yaml
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:rule-management-connector:manage
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  x-sailpoint-rate-limit:
+    limit: 10
+    intervalSeconds: 1200
+    type: tenant
+    description: This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.

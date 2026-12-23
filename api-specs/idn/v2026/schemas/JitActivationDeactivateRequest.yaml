@@ -1,0 +1,16 @@
+type: object
+title: JIT Activation Deactivate Request
+required:
+  - connectionId
+properties:
+  connectionId:
+    type: string
+    description: Entitlement connection identifier for the activation to deactivate.
+    example: 8c190e6787aa4ed9a90bd9d5344523fb
+  requestOrigin:
+    type: string
+    description: Origin of the request.
+    default: api
+    example: slack
+  metaData:
+    $ref: ./JitActivationCallerMetadata.yaml

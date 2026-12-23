@@ -1,0 +1,55 @@
+description: ConnectorRuleDraftMetadata
+type: object
+title: Connector Rule Draft Metadata
+required:
+  - requestType
+  - status
+  - created
+properties:
+  requestType:
+    type: string
+    description: Whether the change creates a new rule or updates an existing one.
+    enum:
+      - CREATE
+      - UPDATE
+    example: UPDATE
+  status:
+    type: string
+    description: >-
+      Status of the change. `PENDING_REVIEW` means the rule is being reviewed automatically and has not been sent to
+      approvers yet. `PENDING_APPROVAL` means it is waiting for approvers. `REVIEW_REJECTED` means the automatic review
+      rejected the rule, so it was not sent to approvers. `APPROVAL_REJECTED`, `APPROVAL_CANCELLED` and
+      `APPROVAL_EXPIRED` mean the approval was rejected by an approver, cancelled, or expired before anyone approved it.
+      In those four statuses the change is not applied and does not block the rule: the next create or update of the
+      rule replaces it, and deleting the rule removes it.
+    enum:
+      - PENDING_REVIEW
+      - PENDING_APPROVAL
+      - REVIEW_REJECTED
+      - APPROVAL_REJECTED
+      - APPROVAL_CANCELLED
+      - APPROVAL_EXPIRED
+    example: PENDING_APPROVAL
+  authorId:
+    type: string
+    nullable: true
+    description: The ID of the identity that submitted the change.
+    example: 2c9180848186a61001818726beaa057c
+  created:
+    type: string
+    format: date-time
+    description: An ISO 8601 UTC timestamp when the change was submitted.
+    example: '2026-12-08T15:59:23Z'
+  modified:
+    type: string
+    format: date-time
+    nullable: true
+    description: An ISO 8601 UTC timestamp when the change was last modified.
+    example: '2026-12-08T15:59:23Z'
+  approval:
+    allOf:
+      - $ref: ./connectorruledraftapproval.yaml
+      - nullable: true
+    description: >-
+      How the approval ended. Only set when the status is `APPROVAL_REJECTED`, `APPROVAL_CANCELLED` or
+      `APPROVAL_EXPIRED`.

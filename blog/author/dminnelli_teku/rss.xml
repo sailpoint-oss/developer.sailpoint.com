@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>David Minnelli on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/dminnelli_teku</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Graphically Represent Role Membership Criteria in Identity Security Cloud</title>
+      <link>https://developer.sailpoint.com/blog/graphically-represent-role-membership-criteria-in-identity-security-cloud</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/graphically-represent-role-membership-criteria-in-identity-security-cloud</guid>
+      <pubDate>Mon, 10 Feb 2025 15:34:36 GMT</pubDate>
+      <dc:creator>David Minnelli</dc:creator>
+      <description>Documenting the modelling of birthright role assignments can take many forms, such as using a spreadsheet or table format in a document, and it typically relies on an individual or team to keep the…</description>
+      <category>apis</category>
+      <category>roles</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

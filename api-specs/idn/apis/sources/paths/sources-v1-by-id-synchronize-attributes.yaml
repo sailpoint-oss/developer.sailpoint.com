@@ -1,0 +1,69 @@
+post:
+  operationId: syncAttributesForSourceV1
+  tags:
+  - Sources
+  summary: Synchronize single source attributes.
+  security:
+  - userAuth:
+    - idn:attr-sync-source-config:manage
+  x-sailpoint-userLevels:
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  description: This end-point performs attribute synchronization for a selected source.
+  parameters:
+  - in: path
+    name: id
+    schema:
+      type: string
+    required: true
+    x-sailpoint-resource-operation-id: listSourcesV1
+    description: The Source id
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: true
+    schema:
+      type: string
+      default: true
+    required: true
+  responses:
+    '202':
+      description: >-
+        The synchronization started. When the feature flag GOV_ARSENAL_ENABLE_SOURCE_ACCOUNTS_EVENT_UPDATES is on, the
+        body is empty and the `X-Total-Count` header gives the number of accounts to synchronize (0 when the source has
+        no accounts). When the flag is off, the body is the Source Sync job.
+      headers:
+        X-Total-Count:
+          description: >-
+            The number of accounts that the synchronization processes. Returned only when the body is empty.
+          schema:
+            type: integer
+            format: int64
+          example: 42
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/sourcesyncjob.yaml
+          example:
+            id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
+            status: IN_PROGRESS
+            payload:
+              type: SYNCHRONIZE_SOURCE_ATTRIBUTES
+              dataJson: '{"sourceId":"2c918083746f642c01746f990884012a"}'
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  x-sailpoint-rate-limit:
+    limit: 3
+    intervalSeconds: 86400
+    type: url
+    description: This endpoint has a rate limit of 3 requests per day for each client ID and resource URL.

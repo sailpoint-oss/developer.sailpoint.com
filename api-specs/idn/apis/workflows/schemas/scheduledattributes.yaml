@@ -1,0 +1,132 @@
+title: Scheduled Trigger Attributes
+type: object
+description: Attributes related to a scheduled trigger
+additionalProperties: false
+required:
+  - frequency
+properties:
+  id:
+    type: string
+    description: The ID of the scheduled trigger. It is always `idn:cron-schedule` in responses.
+    example: idn:cron-schedule
+    nullable: true
+  integrationId:
+    type: string
+    description: >-
+      Vendor integration ID of the OAuth client of an external trigger. It is null for other triggers and for external
+      triggers that use a personal client. Always returned in responses.
+    example: null
+    nullable: true
+  frequency:
+    type: string
+    description: >-
+      Frequency of execution. It is required when you create or update a workflow with a scheduled trigger. For
+      `cronSchedule`, set `cronString`; for the other values, set the matching `dailyTimes`, `weekly*`, `monthly*` or
+      `yearly*` fields, and the API builds the cron expression.
+    example: daily
+    enum:
+      - daily
+      - weekly
+      - monthly
+      - yearly
+      - cronSchedule
+      - null
+    nullable: true
+  timeZone:
+    type: string
+    description: Time zone identifier
+    example: America/Chicago
+    nullable: true
+  cronString:
+    type: string
+    description: A valid CRON expression
+    externalDocs:
+      description: CRON expression editor
+      url: https://crontab.guru/
+    example: 0 9 * * 1
+    nullable: true
+  dailyTimes:
+    type: array
+    items:
+      type: string
+    description: Scheduled execution times of a daily schedule.
+    example: ['09:00']
+    nullable: true
+  weeklyDays:
+    type: array
+    items:
+      type: string
+    example: ['Monday', 'Thursday']
+    description: Scheduled days of the week for execution
+    nullable: true
+  weeklyTimes:
+    type: array
+    items:
+      type: string
+    example: ['09:00']
+    description: Scheduled execution times of a weekly schedule
+    nullable: true
+  monthlyScheduleType:
+    type: string
+    description: Type of a monthly schedule, such as specific dates or relative dates.
+    example: dates
+    nullable: true
+  monthlyDates:
+    type: array
+    items:
+      type: string
+    description: Days of the month of a monthly schedule.
+    example: ['1', '15']
+    nullable: true
+  monthlyTimes:
+    type: array
+    items:
+      type: string
+    description: Scheduled execution times of a monthly schedule.
+    example: ['09:00']
+    nullable: true
+  monthlyRelativeDates:
+    type: array
+    items: {}
+    description: Relative dates of a monthly schedule, such as the first Monday of the month.
+    example: []
+    nullable: true
+  yearlyScheduleType:
+    type: string
+    description: Type of a yearly schedule, such as specific dates or relative dates.
+    example: dates
+    nullable: true
+  yearlyMonths:
+    type: array
+    items:
+      type: string
+    description: Months of a yearly schedule.
+    example: ['January']
+    nullable: true
+  yearlyDates:
+    type: array
+    items:
+      type: string
+    description: Days of the month of a yearly schedule.
+    example: ['1']
+    nullable: true
+  yearlyTimes:
+    type: array
+    items:
+      type: string
+    example: ['1969-12-31T09:00:00.000Z']
+    description: Scheduled execution times
+    nullable: true
+  yearlyRelativeMonths:
+    type: array
+    items:
+      type: string
+    description: Months of a yearly schedule with relative dates.
+    example: ['January']
+    nullable: true
+  yearlyRelativeDates:
+    type: array
+    items: {}
+    description: Relative dates of a yearly schedule, such as the first Monday of the month.
+    example: []
+    nullable: true

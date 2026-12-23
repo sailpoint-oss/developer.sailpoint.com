@@ -1,0 +1,67 @@
+type: object
+title: Correlation Config
+description: Source configuration information that is used by correlation process.
+properties:
+  id:
+    type: string
+    nullable: true
+    description: The ID of the correlation configuration.
+    example: 2c9180835d191a86015d28455b4a2329
+  name:
+    type: string
+    nullable: true
+    description: The name of the correlation configuration.
+    example: Source [source] Account Correlation
+  attributeAssignments:
+    type: array
+    nullable: true
+    description: The list of attribute assignments of the correlation configuration.
+    items:
+      type: object
+      description: The attribute assignment of the correlation configuration.
+      properties:
+        property:
+          type: string
+          description: The property of the attribute assignment.
+          example: first_name
+        value:
+          type: string
+          description: The value of the attribute assignment.
+          example: firstName
+        operation:
+          type: string
+          description: The operation of the attribute assignment.
+          enum:
+            - EQ
+          example: EQ
+        complex:
+          type: boolean
+          description: Whether or not the it's a complex attribute assignment.
+          default: false
+          example: false
+        ignoreCase:
+          type: boolean
+          description: Whether or not the attribute assignment should ignore case.
+          default: false
+          example: false
+        matchMode:
+          type: string
+          nullable: true
+          description: The match mode of the attribute assignment. This is null when no match mode is set.
+          enum:
+            - ANYWHERE
+            - START
+            - END
+          example: ANYWHERE
+        filterString:
+          type: string
+          nullable: true
+          description: The filter string of the attribute assignment. This is null for a simple (not complex) assignment.
+          example: first_name == "John"
+        sequence:
+          type: integer
+          format: int32
+          nullable: true
+          readOnly: true
+          description: Position of the attribute assignment in the list, starting at 1.
+          example: 1

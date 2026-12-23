@@ -1,0 +1,5 @@
+description: Conflict - Returned if the launcher is disabled. Enable the launcher before you start it.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/launchererror.yaml

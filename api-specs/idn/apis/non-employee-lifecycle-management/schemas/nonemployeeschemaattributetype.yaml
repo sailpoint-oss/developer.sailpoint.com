@@ -1,0 +1,11 @@
+type: string
+enum:
+  - TEXT
+  - DATE
+  - IDENTITY
+  - EMAIL
+  - PHONE
+description: >-
+  Enum representing the type of data a schema attribute accepts. Custom attributes can only be TEXT; the system
+  attributes email and phone use EMAIL and PHONE.
+example: TEXT

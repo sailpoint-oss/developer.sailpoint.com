@@ -1,0 +1,82 @@
+description: ConnectorRuleCreateRequest
+type: object
+title: Connector Rule Create Request
+required:
+  - name
+  - type
+  - sourceCode
+properties:
+  name:
+    type: string
+    description: the name of the rule
+    example: WebServiceBeforeOperationRule
+    minLength: 1
+    maxLength: 128
+  description:
+    type: string
+    nullable: true
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional field that the client sets. There is no meaningful default (Rule 316).
+    description: a description of the rule's purpose
+    example: This rule does that
+  type:
+    type: string
+    x-sailpoint-lint-ignore:
+      schema-enum-values-must-be-upper-snake-case: >-
+        Existing rule type names are the wire values. Renaming them would break existing clients (Rule 240).
+      schema-property-names-must-not-be-type: >-
+        type is the existing wire name. Renaming it would break existing clients (Rule 410).
+    enum:
+      - BuildMap
+      - ConnectorAfterCreate
+      - ConnectorAfterDelete
+      - ConnectorAfterModify
+      - ConnectorBeforeCreate
+      - ConnectorBeforeDelete
+      - ConnectorBeforeModify
+      - JDBCBuildMap
+      - JDBCOperationProvisioning
+      - JDBCProvision
+      - PeopleSoftHRMSBuildMap
+      - PeopleSoftHRMSOperationProvisioning
+      - PeopleSoftHRMSProvision
+      - RACFPermissionCustomization
+      - SAPBuildMap
+      - SapHrManagerRule
+      - SapHrOperationProvisioning
+      - SapHrProvision
+      - SuccessFactorsOperationProvisioning
+      - WebServiceAfterOperationRule
+      - WebServiceBeforeOperationRule
+      - ResourceObjectCustomization
+    description: the type of rule
+    example: BuildMap
+  signature:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional field that the client sets. There is no meaningful default (Rule 316).
+    description: >-
+      The rule's function signature.
+      Describes the rule's input arguments and output (if any)
+    type: object
+    required:
+      - input
+    properties:
+      input:
+        type: array
+        items:
+          $ref: './Argument.yaml'
+      output:
+        $ref: './Argument.yaml'
+  sourceCode:
+    $ref: './SourceCode.yaml'
+  attributes:
+    x-sailpoint-lint-ignore:
+      schema-optional-properties-must-have-default: >-
+        Existing optional field that the client sets. There is no meaningful default (Rule 316).
+    type: object
+    nullable: true
+    description: a map of string to objects
+    example: {}
+

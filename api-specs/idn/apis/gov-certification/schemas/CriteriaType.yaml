@@ -1,0 +1,23 @@
+type: string
+enum:
+  - COMPOSITE
+  - ROLE
+  - IDENTITY
+  - IDENTITY_ATTRIBUTE
+  - ENTITLEMENT
+  - ACCESS_PROFILE
+  - SOURCE
+  - ACCOUNT
+  - ACCOUNT_ATTRIBUTE
+  - IDENTITY_PROFILE
+  - APP
+  - ACCESS
+  - ENTITLEMENT_METADATA
+  - ACCESS_PROFILE_METADATA
+  - ROLE_METADATA
+  - ACCESS_METADATA
+description: >-
+  Type of the criteria in the filter. For the Access Model Metadata types
+  (`ENTITLEMENT_METADATA`, `ACCESS_PROFILE_METADATA`, `ROLE_METADATA`, `ACCESS_METADATA`),
+  `criteriaProperty` is the attribute display name and `criteriaValue` is the value display name.
+example: IDENTITY_ATTRIBUTE

@@ -1,0 +1,34 @@
+type: object
+title: Identity Attribute Preview
+properties:
+  name:
+    type: string
+    description: Name of the attribute that is being previewed.
+    example: email
+  value:
+    description: >-
+      Value that was derived during the preview. A multi-valued attribute has a list of strings. Null when no value was
+      derived.
+    nullable: true
+    oneOf:
+      - type: string
+      - type: array
+        items:
+          type: string
+    example: email@mail.com
+  previousValue:
+    description: >-
+      The value of the attribute before the preview. A multi-valued attribute has a list of strings. Null when the
+      attribute had no value.
+    nullable: true
+    oneOf:
+      - type: string
+      - type: array
+        items:
+          type: string
+    example: oldEmail@mail.com
+  errorMessages:
+    description: A list of errors that may have been encountered. Null when there were no errors.
+    nullable: true
+    allOf:
+      - $ref: ../../shared/schemas/errormessagedtolist.yaml

@@ -1,0 +1,23 @@
+type: object
+title: JIT Activation Extend Request
+required:
+  - connectionId
+  - activationPeriodExtensionMins
+properties:
+  connectionId:
+    type: string
+    description: Entitlement connection identifier for the activation to extend.
+    example: 8c190e6787aa4ed9a90bd9d5344523fb
+  activationPeriodExtensionMins:
+    type: integer
+    format: int32
+    minimum: 1
+    description: Number of minutes to extend the activation period.
+    example: 120
+  requestOrigin:
+    type: string
+    description: Origin of the request.
+    default: api
+    example: slack
+  metaData:
+    $ref: ./jitactivationcallermetadata.yaml

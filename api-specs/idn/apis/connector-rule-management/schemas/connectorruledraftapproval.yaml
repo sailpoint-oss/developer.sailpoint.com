@@ -1,0 +1,20 @@
+description: ConnectorRuleDraftApproval
+type: object
+title: Connector Rule Draft Approval
+properties:
+  completed:
+    type: string
+    format: date-time
+    nullable: true
+    description: An ISO 8601 UTC timestamp when the approval ended.
+    example: '2026-12-09T10:12:45Z'
+  decidedBy:
+    type: string
+    nullable: true
+    description: Name of the approver who rejected the change. Only set when the status is `APPROVAL_REJECTED`.
+    example: Jane Doe
+  comments:
+    type: array
+    description: Comments made on the approval, oldest first.
+    items:
+      $ref: ./connectorruledraftcomment.yaml

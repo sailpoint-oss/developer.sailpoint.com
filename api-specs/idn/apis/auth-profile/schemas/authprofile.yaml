@@ -1,0 +1,100 @@
+type: object
+title: Auth Profile
+properties:
+  tenant:
+    type: string
+    description: Name of the tenant that the Authentication Profile belongs to.
+    example: test-tenant
+  id:
+    type: string
+    description: ID of the Authentication Profile.
+    example: 2c91808458ae7a4f0158b1bbf8af0628
+  name:
+    type: string
+    description: Authentication Profile name.
+    example: EndToEnd-Profile
+  offNetwork:
+    type: boolean
+    description: Use it to block access from off network.
+    default: false
+    example: true
+  untrustedGeography:
+    type: boolean
+    description: Use it to block access from untrusted geoographies.
+    default: false
+    example: true
+  applicationId:
+    type: string
+    nullable: true
+    description: Application ID.
+    example: 2c91808458ae7a4f0158b1bbf8af0628
+  applicationName:
+    type: string
+    nullable: true
+    description: Application name.
+    example: EndToEnd-Source
+  type:
+    type: string
+    enum:
+      - BLOCK
+      - MFA
+      - NON_PTA
+      - PTA
+    description: Type of the Authentication Profile.
+    example: PTA
+  strongAuthLogin:
+    type: boolean
+    description: Use it to enable strong authentication.
+    default: false
+    example: true
+  authConfigs:
+    type: array
+    description: >-
+      The authentication configurations of the Authentication Profile. Each item has a `type`. The other fields of an
+      item depend on its type. This field cannot be changed with PATCH.
+    items:
+      type: object
+      properties:
+        type:
+          type: string
+          readOnly: true
+          enum:
+            - BLOCK
+            - MFA
+            - NON_PTA
+            - PTA
+          description: Type of the authentication configuration.
+          example: PTA
+        offNetwork:
+          type: boolean
+          default: false
+          description: Only for type `BLOCK`. Blocks access from off network.
+          example: false
+        untrustedGeography:
+          type: boolean
+          default: false
+          description: Only for type `BLOCK`. Blocks access from untrusted geographies.
+          example: false
+        strongAuthLogin:
+          type: boolean
+          default: false
+          description: Only for type `MFA`. Enables strong authentication.
+          example: false
+        applicationId:
+          type: string
+          nullable: true
+          description: Only for type `PTA`. ID of the source that is used for pass-through authentication.
+          example: 2c91808458ae7a4f0158b1bbf8af0628
+        applicationName:
+          type: string
+          nullable: true
+          description: Only for type `PTA`. Name of the source that is used for pass-through authentication.
+          example: EndToEnd-Source
+        publicKey:
+          type: string
+          description: Only for type `PTA`. The public key of the pass-through authentication source, in PEM format. Present only when the source has a public key.
+          example: '-----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1w8cMgOCr3330mxZw7gO-----END PUBLIC KEY-----'
+    example:
+      - type: PTA
+        applicationId: 2c91808458ae7a4f0158b1bbf8af0628
+        applicationName: EndToEnd-Source

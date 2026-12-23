@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Devin Rosenbauer on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/drosenbauer</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Using Tomcat Rewrites to Customize the UI and Add Friendly URLs in IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/using-tomcat-rewrites-to-customize-the-ui-and-add-friendly-urls-in-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-tomcat-rewrites-to-customize-the-ui-and-add-friendly-urls-in-identityiq</guid>
+      <pubDate>Thu, 04 Jan 2024 15:03:19 GMT</pubDate>
+      <dc:creator>Devin Rosenbauer</dc:creator>
+      <description>Let’s say you’ve written a custom plugin that exposes a plugin page. By default, plugins in IIQ have a technical-looking URL, like this:…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

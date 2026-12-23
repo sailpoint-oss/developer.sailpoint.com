@@ -1,0 +1,10 @@
+description: Not Found - Returned when no object has the given ID.
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
+          description: A message describing the error.
+          example: resource not found

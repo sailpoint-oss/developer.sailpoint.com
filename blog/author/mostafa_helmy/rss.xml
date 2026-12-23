@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Mostafa Helmy on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/mostafa_helmy</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Identity Security Cloud Advanced Policy Management Framework</title>
+      <link>https://developer.sailpoint.com/blog/identity-security-cloud-advanced-policy-management-framework</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identity-security-cloud-advanced-policy-management-framework</guid>
+      <pubDate>Tue, 04 Jul 2023 12:38:59 GMT</pubDate>
+      <dc:creator>Mostafa Helmy</dc:creator>
+      <description>This tool is an example that combines the SaaS Connectivity Framework with the TypeScript SDK to implement dynamic search-based policies for Identity Security Cloud (ISC) and automate the…</description>
+      <category>apis</category>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+      <category>separation-of-duties</category>
+      <category>typescript-sdk</category>
+    </item>
+  </channel>
+</rss>

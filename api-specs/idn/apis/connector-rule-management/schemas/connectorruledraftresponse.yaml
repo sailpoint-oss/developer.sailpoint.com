@@ -1,0 +1,11 @@
+description: ConnectorRuleDraftResponse
+type: object
+title: Connector Rule Draft Response
+required:
+  - rule
+  - draft
+properties:
+  rule:
+    $ref: ./connectorruleresponse.yaml
+  draft:
+    $ref: ./connectorruledraftmetadata.yaml

@@ -1,0 +1,64 @@
+type: object
+title: JIT Activation Config Resource Patch Operation
+description: |
+  One replace operation for a ticket or notification config row.
+  Only replace is supported. When op is omitted, the service treats it as replace.
+
+  Ticket paths: /name, /authenticationType, /integrationType, /ticketType, /connectionType,
+  /serviceNowUrl, /enabled.
+  Ticket values: BASIC or OAUTH for /authenticationType, SERVICE_NOW_TICKET_LOOKUP for
+  /integrationType, SAAS or ON_PREM for /connectionType, a non-blank name of at most 128 characters,
+  a non-blank ticketType, and an absolute http(s) URL for /serviceNowUrl.
+  spsParameterId, spsParameterType, and spsReferenceId cannot be patched.
+
+  Notification paths: /sendTo, /identities, /governanceGroups, /enabled.
+  subType cannot be patched.
+required:
+  - path
+  - value
+properties:
+  op:
+    x-sailpoint-lint-ignore:
+      schema-enum-values-must-be-upper-snake-case: The service accepts replace, the JSON Patch operation name.
+    type: string
+    description: Operation type. Defaults to replace when omitted. Any other value is rejected.
+    default: replace
+    enum:
+      - replace
+    example: replace
+  path:
+    x-sailpoint-lint-ignore:
+      schema-enum-values-must-be-upper-snake-case: These values are JSON Pointer paths. The service matches them exactly.
+    type: string
+    description: |
+      JSON Pointer-style field to replace. Ticket and notification accept different paths.
+      A path for the other config type is rejected.
+    enum:
+      - /name
+      - /authenticationType
+      - /integrationType
+      - /ticketType
+      - /connectionType
+      - /serviceNowUrl
+      - /enabled
+      - /sendTo
+      - /identities
+      - /governanceGroups
+    example: /name
+  value:
+    description: |
+      New value. String for ticket text fields, boolean for /enabled, and an array of strings for
+      /sendTo, /identities, and /governanceGroups. A single string on those list paths is stored as
+      a one-element list.
+    oneOf:
+      - type: string
+        example: ServiceNow
+      - type: boolean
+        example: true
+      - type: array
+        items:
+          type: string
+          nullable: true
+        example:
+          - user
+          - userManager

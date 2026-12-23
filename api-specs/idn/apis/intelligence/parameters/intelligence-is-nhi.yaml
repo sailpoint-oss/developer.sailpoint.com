@@ -1,0 +1,12 @@
+x-sailpoint-lint-ignore:
+  path-query-parameters-must-be-camel-case: >-
+    isNHI is the existing wire name of this parameter. Renaming it would break existing clients.
+name: isNHI
+in: query
+required: false
+description: >
+  NHI accounts when `true` (bare array). Human accounts when omitted or `false` (slice object).
+schema:
+  type: boolean
+  default: false
+example: false

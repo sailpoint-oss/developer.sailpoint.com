@@ -1,0 +1,20 @@
+description: ConnectorRuleDraftComment
+type: object
+title: Connector Rule Draft Comment
+properties:
+  author:
+    type: string
+    nullable: true
+    description: Name of the person who made the comment.
+    example: Jane Doe
+  comment:
+    type: string
+    nullable: true
+    description: The comment text.
+    example: This rule calls an API that is not allowed in production.
+  created:
+    type: string
+    format: date-time
+    nullable: true
+    description: An ISO 8601 UTC timestamp when the comment was made.
+    example: '2026-12-09T10:12:40Z'

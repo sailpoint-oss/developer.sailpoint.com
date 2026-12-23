@@ -1,0 +1,29 @@
+type: object
+description: |
+  First page of audit events for a non-human identity, newest first. Either success fields
+  (`items`, optional `totalCount` and `next`) or failure fields (`message`, `reason`), never both.
+  Present on every NHI lookup and not returned for human identities. A failure here does not fail
+  the lookup.
+properties:
+  items:
+    type: array
+    description: First page of audit events, up to 10.
+    items:
+      $ref: ./intelnhichangehistoryeventwire.yaml
+  totalCount:
+    type: integer
+    format: int32
+    minimum: 1
+    description: Total number of audit events. Omitted when `items` is empty.
+    example: 25
+  next:
+    type: string
+    format: uri
+    description: URL for the next page of audit events. Omitted when everything fits on this page.
+    example: https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/change-history?limit=10&offset=10&count=true
+  message:
+    type: string
+    description: Set when audit events could not be loaded. `items`, `totalCount`, and `next` are omitted.
+    example: Data temporarily unavailable. Please try again later.
+  reason:
+    $ref: ./intelenrichmentfailurereason.yaml

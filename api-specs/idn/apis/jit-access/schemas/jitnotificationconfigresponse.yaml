@@ -1,0 +1,78 @@
+type: object
+title: JIT Notification Config
+description: One tenant notification configuration row.
+required:
+  - id
+  - type
+  - subType
+  - sendTo
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Notification configuration id.
+    example: 8a9b0c1d-2e3f-4a5b-6c7d-8e9f0a1b2c3d
+  type:
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-not-be-type: The stored field name is type. The tenant-settings UI reads it.
+    type: string
+    description: Record type stored on the notification config. New rows use notification.
+    example: notification
+  subType:
+    type: string
+    description: |
+      Notification kind. Canonical values are activationReady, activationExtended, activationFailed,
+      activationEndingSoon, and activationDeactivated. The service also persists other strings.
+    example: activationReady
+  sendTo:
+    type: array
+    description: |
+      Recipient roles. Known values are user, userManager, policyOwner, entitlementOwner,
+      sourceOwner, identity, and governanceGroup. Unknown values are stored and ignored when mail is sent.
+    items:
+      type: string
+      nullable: true
+    example:
+      - user
+      - userManager
+  identities:
+    x-sailpoint-lint-ignore:
+      schema-arrays-must-not-be-nullable: A missing identity list is stored and returned as null. An empty array means the client sent no ids.
+    type: array
+    nullable: true
+    description: Identity ids used when sendTo contains identity.
+    items:
+      type: string
+      nullable: true
+    example:
+      - 2c9180837dfe6949017e208e25967b22
+  governanceGroups:
+    x-sailpoint-lint-ignore:
+      schema-arrays-must-not-be-nullable: A missing governance group list is stored and returned as null. An empty array means the client sent no ids.
+    type: array
+    nullable: true
+    description: Governance group ids used when sendTo contains governanceGroup.
+    items:
+      type: string
+      nullable: true
+    example:
+      - 7c2e1b44-1d0a-4f6e-9b3c-5a8d0e1f2468
+  enabled:
+    type: boolean
+    default: true
+    description: |
+      Send toggle. Explicit false suppresses the notification. True means the notification is sent.
+      A stored row with no value is returned as true.
+    example: true
+  createdAt:
+    type: string
+    format: date-time
+    nullable: true
+    description: Time the row was created (ISO-8601).
+    example: '2026-01-15T18:30:00Z'
+  updatedAt:
+    type: string
+    format: date-time
+    nullable: true
+    description: Time the row was last updated (ISO-8601).
+    example: '2026-01-15T18:30:00Z'

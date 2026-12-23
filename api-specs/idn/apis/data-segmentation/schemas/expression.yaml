@@ -1,0 +1,78 @@
+type: object
+title: Expression
+properties:
+  operator:
+    type: string
+    description: Operator for the expression
+    enum:
+      - AND
+      - EQUALS
+    example: EQUALS
+  attribute:
+    type: string
+    description: Name for the attribute
+    example: location
+    nullable: true
+  value:
+    $ref: ./value.yaml
+  metadata:
+    type: object
+    nullable: true
+    description: >-
+      Extra information about the attribute that the expression uses, such as the source and account schema it
+      comes from. Usually `null`.
+    properties:
+      sourceId:
+        type: string
+        nullable: true
+        description: The ID of the source whose account attribute the expression uses.
+        example: 2c9180835d2e5168015d32f890ca1581
+      schemaId:
+        type: string
+        nullable: true
+        description: The ID of the account schema whose attribute the expression uses.
+        example: 2c9180835d2e5168015d32f890ca1582
+      schemaName:
+        type: string
+        nullable: true
+        description: The name of the account schema whose attribute the expression uses.
+        example: account
+      extraExpression:
+        description: An additional expression that is evaluated together with this expression.
+        nullable: true
+        allOf:
+          - $ref: ./expression.yaml
+      isAMM:
+        type: boolean
+        default: false
+        nullable: true
+        description: Indicates whether the expression uses an access model metadata attribute.
+        example: false
+    example: null
+  children:
+    type: array
+    nullable: true
+    description: List of expressions
+    items:
+      type: object
+      properties:
+        operator:
+          type: string
+          description: Operator for the expression
+          enum:
+            - AND
+            - EQUALS
+          example: EQUALS
+        attribute:
+          type: string
+          description: Name for the attribute
+          example: location
+          nullable: true
+        value:
+          $ref: ./value.yaml
+        children:
+          type: string
+          nullable: true
+          description: There cannot be anymore nested children. This will always be null.
+          example: null
+    example: []

@@ -1,0 +1,519 @@
+type: object
+x-sailpoint-lint-ignore:
+  schema-property-names-must-not-be-type: >-
+    Property name "type" is part of the existing sp-approvals JSON contract; do not rename in the spec (SailPoint Rule 410).
+  schema-array-names-should-be-plural: >-
+    Array properties escalationChain and serialChain match sp-approvals wire JSON; do not rename in the spec (SailPoint Rule 120).
+properties:
+  id:
+    type: string
+    description: >-
+      ID of the object that this configuration applies to. It depends on `scope`: the approval ID, the domain object ID
+      (role, access profile, entitlement or other object), the approval type, or the tenant ID. Returned in lower case.
+    example: 2c91808568c529c60168cca6f90c1313
+  scope:
+    type: string
+    description: >-
+      Level that this configuration applies to. Configurations put with scope ROLE, ACCESS_PROFILE or ENTITLEMENT are
+      stored and returned as DOMAIN_OBJECT.
+    enum:
+      - APPROVAL_REQUEST
+      - DOMAIN_OBJECT
+      - APPROVAL_TYPE
+      - TENANT
+    example: DOMAIN_OBJECT
+  reminderConfig:
+    type: object
+    nullable: true
+    properties:
+      enabled:
+        type: boolean
+        example: false
+        description: Indicates if reminders are enabled.
+        default: false
+      daysUntilFirstReminder:
+        type: integer
+        example: 0
+        format: int64
+        description: Number of days until the first reminder.
+      reminderCronSchedule:
+        type: string
+        example: "@every 24h"
+        description: Cron schedule for reminders.
+        externalDocs:
+          description: Predefined schedules and cron expression format
+          url: https://pkg.go.dev/github.com/robfig/cron#hdr-Predefined_schedules
+      maxReminders:
+        type: integer
+        example: 5
+        format: int64
+        description: Maximum number of reminders. Max is 20.
+    description: Configuration for reminders.
+  escalationConfig:
+    type: object
+    nullable: true
+    properties:
+      enabled:
+        type: boolean
+        example: true
+        description: Indicates if escalations are enabled.
+        default: false
+      daysUntilFirstEscalation:
+        type: integer
+        example: 2
+        format: int64
+        description: Number of days until the first escalation.
+      escalationCronSchedule:
+        type: string
+        example: "@every 72h"
+        description: Cron schedule for escalations.
+        externalDocs:
+          description: Predefined schedules and cron expression format
+          url: https://pkg.go.dev/github.com/robfig/cron#hdr-Predefined_schedules
+      escalationChain:
+        type: array
+        nullable: true
+        items:
+          type: object
+          properties:
+            tier:
+              type: integer
+              format: int32
+              example: 1
+              description: Position of this entry in the chain, starting at 1. Entries are assigned in this order.
+            identityId:
+              type: string
+              example: "fdfda352157d4cc79bb749953131b457"
+              description: Optional Identity ID of the type of identity defined in the 'identityType' field.
+            identityType:
+              type: string
+              enum:
+                - "IDENTITY"
+                - "GOVERNANCE_GROUP"
+                - "MANAGER_OF"
+                - "ACCOUNT_OWNER"
+                - "MACHINE_ACCOUNT_OWNER"
+                - "MACHINE_IDENTITY_OWNER"
+                - "MANAGER_OF_REQUESTED_TARGET_OWNER"
+                - "MANAGER_OF_MACHINE_IDENTITY_OWNER"
+                - "MANAGER_OF_ACCOUNT_OWNER"
+                - "MANAGER_OF_MACHINE_ACCOUNT_OWNER"
+                - "MANAGER_OF_REQUESTER"
+                - "MANAGER_OF_REQUESTER_OWNER"
+                - "MANAGER_OF_OWNER"
+
+                - "ACCESS_PROFILE_OWNER"
+                - "APPLICATION_OWNER"
+                - "ENTITLEMENT_OWNER"
+                - "ROLE_OWNER"
+                - "SOURCE_OWNER"
+                - "REQUESTED_TARGET_OWNER"
+
+                - "ACCESS_PROFILE_PRIMARY_OWNER"
+                - "APPLICATION_PRIMARY_OWNER"
+                - "ENTITLEMENT_PRIMARY_OWNER"
+                - "ROLE_PRIMARY_OWNER"
+                - "SOURCE_PRIMARY_OWNER"
+                - "ACCOUNT_PRIMARY_OWNER"
+                - "MACHINE_ACCOUNT_PRIMARY_OWNER"
+                - "MACHINE_IDENTITY_PRIMARY_OWNER"
+                - "REQUESTED_TARGET_PRIMARY_OWNER"
+
+                - "ACCESS_PROFILE_SECONDARY_OWNER_GROUP"
+                - "APPLICATION_SECONDARY_OWNER_GROUP"
+                - "ENTITLEMENT_SECONDARY_OWNER_GROUP"
+                - "ROLE_SECONDARY_OWNER_GROUP"
+                - "SOURCE_SECONDARY_OWNER_GROUP"
+                - "ACCOUNT_SECONDARY_OWNER_GROUP"
+                - "MACHINE_ACCOUNT_SECONDARY_OWNER_GROUP"
+                - "MACHINE_IDENTITY_SECONDARY_OWNER_GROUP"
+                - "REQUESTED_TARGET_SECONDARY_OWNER_GROUP"
+
+                - "ACCESS_PROFILE_ALL_OWNER_GROUP"
+                - "APPLICATION_ALL_OWNER_GROUP"
+                - "ENTITLEMENT_ALL_OWNER_GROUP"
+                - "ROLE_ALL_OWNER_GROUP"
+                - "SOURCE_ALL_OWNER_GROUP"
+                - "ACCOUNT_ALL_OWNER_GROUP"
+                - "MACHINE_ACCOUNT_ALL_OWNER_GROUP"
+                - "MACHINE_IDENTITY_ALL_OWNER_GROUP"
+                - "REQUESTED_TARGET_ALL_OWNER_GROUP"
+              example: "IDENTITY"
+              description: Type of identityId in the escalation chain.
+        description: Escalation chain configuration.
+    description: Configuration for escalations.
+  timeoutConfig:
+    type: object
+    nullable: true
+    properties:
+      enabled:
+        type: boolean
+        example: true
+        description: Indicates if timeout is enabled.
+        default: false
+      daysUntilTimeout:
+        type: integer
+        example: 2
+        format: int64
+        description: Number of days until approval request times out. Max value is 90.
+      timeoutResult:
+        type: string
+        enum:
+        - EXPIRED
+        - APPROVED
+        example: "EXPIRED"
+        description: Result of timeout.
+    description: TimeoutConfig contains configurations around when the approval request should expire.
+  cronTimezone:
+    type: object
+    nullable: true
+    properties:
+      location:
+        type: string
+        example: "America/New_York"
+        description: Timezone location for cron schedules.
+      offset:
+        type: string
+        example: ""
+        description: Timezone offset for cron schedules.
+    description: Timezone configuration for cron schedules.
+  serialChain:
+    type: array
+    nullable: true
+    items:
+      type: object
+      properties:
+        tier:
+          type: integer
+          format: int32
+          example: 1
+          description: Position of this entry in the chain, starting at 1. Entries are assigned in this order.
+        identityId:
+          type: string
+          example: "2c9180858090ea8801809a0465e829da"
+          description: Optional Identity ID of the type of identity defined in the 'identityType' field.
+        identityType:
+          type: string
+          enum:
+            - "IDENTITY"
+            - "GOVERNANCE_GROUP"
+            - "MANAGER_OF"
+            - "ACCOUNT_OWNER"
+            - "MACHINE_ACCOUNT_OWNER"
+            - "MACHINE_IDENTITY_OWNER"
+            - "MANAGER_OF_REQUESTED_TARGET_OWNER"
+            - "MANAGER_OF_MACHINE_IDENTITY_OWNER"
+            - "MANAGER_OF_ACCOUNT_OWNER"
+            - "MANAGER_OF_MACHINE_ACCOUNT_OWNER"
+            - "MANAGER_OF_REQUESTER"
+            - "MANAGER_OF_REQUESTER_OWNER"
+            - "MANAGER_OF_OWNER"
+
+            - "ACCESS_PROFILE_OWNER"
+            - "APPLICATION_OWNER"
+            - "ENTITLEMENT_OWNER"
+            - "ROLE_OWNER"
+            - "SOURCE_OWNER"
+            - "REQUESTED_TARGET_OWNER"
+
+            - "ACCESS_PROFILE_PRIMARY_OWNER"
+            - "APPLICATION_PRIMARY_OWNER"
+            - "ENTITLEMENT_PRIMARY_OWNER"
+            - "ROLE_PRIMARY_OWNER"
+            - "SOURCE_PRIMARY_OWNER"
+            - "ACCOUNT_PRIMARY_OWNER"
+            - "MACHINE_ACCOUNT_PRIMARY_OWNER"
+            - "MACHINE_IDENTITY_PRIMARY_OWNER"
+            - "REQUESTED_TARGET_PRIMARY_OWNER"
+
+            - "ACCESS_PROFILE_SECONDARY_OWNER_GROUP"
+            - "APPLICATION_SECONDARY_OWNER_GROUP"
+            - "ENTITLEMENT_SECONDARY_OWNER_GROUP"
+            - "ROLE_SECONDARY_OWNER_GROUP"
+            - "SOURCE_SECONDARY_OWNER_GROUP"
+            - "ACCOUNT_SECONDARY_OWNER_GROUP"
+            - "MACHINE_ACCOUNT_SECONDARY_OWNER_GROUP"
+            - "MACHINE_IDENTITY_SECONDARY_OWNER_GROUP"
+            - "REQUESTED_TARGET_SECONDARY_OWNER_GROUP"
+
+            - "ACCESS_PROFILE_ALL_OWNER_GROUP"
+            - "APPLICATION_ALL_OWNER_GROUP"
+            - "ENTITLEMENT_ALL_OWNER_GROUP"
+            - "ROLE_ALL_OWNER_GROUP"
+            - "SOURCE_ALL_OWNER_GROUP"
+            - "ACCOUNT_ALL_OWNER_GROUP"
+            - "MACHINE_ACCOUNT_ALL_OWNER_GROUP"
+            - "MACHINE_IDENTITY_ALL_OWNER_GROUP"
+            - "REQUESTED_TARGET_ALL_OWNER_GROUP"
+          example: "IDENTITY"
+          description: Type of identityId in the serial chain.
+    description: If the approval request has an approvalCriteria of SERIAL this chain will be used to determine the assignment order.
+  requiresComment:
+    type: string
+    nullable: true
+    enum:
+      - "APPROVAL"
+      - "REJECTION"
+      - "ALL"
+      - "OFF"
+    example: "ALL"
+    description: Determines whether a comment is required when approving or rejecting the approval request.
+  fallbackApprover:
+    x-sailpoint-lint-ignore:
+      schema-property-names-must-be-camel-case: >-
+        Nested property "identityID" matches the sp-approvals wire JSON; do not rename in the spec (SailPoint Rule 118).
+      schema-references-must-use-id-names: >-
+        Nested property "identityID" matches the sp-approvals wire JSON; do not rename in the spec (SailPoint Rule 313).
+    type: object
+    nullable: true
+    properties:
+      identityID:
+        type: string
+        example: "fdfda352157d4cc79bb749953131b457"
+        description: Optional Identity ID of the type of identity defined in the 'type' field.
+      type:
+        type: string
+        enum:
+          - "IDENTITY"
+          - "GOVERNANCE_GROUP"
+          - "MANAGER_OF"
+          - "ACCOUNT_OWNER"
+          - "MACHINE_ACCOUNT_OWNER"
+          - "MACHINE_IDENTITY_OWNER"
+          - "MANAGER_OF_REQUESTED_TARGET_OWNER"
+          - "MANAGER_OF_MACHINE_IDENTITY_OWNER"
+          - "MANAGER_OF_ACCOUNT_OWNER"
+          - "MANAGER_OF_MACHINE_ACCOUNT_OWNER"
+          - "MANAGER_OF_REQUESTER"
+          - "MANAGER_OF_REQUESTER_OWNER"
+          - "MANAGER_OF_OWNER"
+
+          - "ACCESS_PROFILE_OWNER"
+          - "APPLICATION_OWNER"
+          - "ENTITLEMENT_OWNER"
+          - "ROLE_OWNER"
+          - "SOURCE_OWNER"
+          - "REQUESTED_TARGET_OWNER"
+
+          - "ACCESS_PROFILE_PRIMARY_OWNER"
+          - "APPLICATION_PRIMARY_OWNER"
+          - "ENTITLEMENT_PRIMARY_OWNER"
+          - "ROLE_PRIMARY_OWNER"
+          - "SOURCE_PRIMARY_OWNER"
+          - "ACCOUNT_PRIMARY_OWNER"
+          - "MACHINE_ACCOUNT_PRIMARY_OWNER"
+          - "MACHINE_IDENTITY_PRIMARY_OWNER"
+          - "REQUESTED_TARGET_PRIMARY_OWNER"
+
+          - "ACCESS_PROFILE_SECONDARY_OWNER_GROUP"
+          - "APPLICATION_SECONDARY_OWNER_GROUP"
+          - "ENTITLEMENT_SECONDARY_OWNER_GROUP"
+          - "ROLE_SECONDARY_OWNER_GROUP"
+          - "SOURCE_SECONDARY_OWNER_GROUP"
+          - "ACCOUNT_SECONDARY_OWNER_GROUP"
+          - "MACHINE_ACCOUNT_SECONDARY_OWNER_GROUP"
+          - "MACHINE_IDENTITY_SECONDARY_OWNER_GROUP"
+          - "REQUESTED_TARGET_SECONDARY_OWNER_GROUP"
+
+          - "ACCESS_PROFILE_ALL_OWNER_GROUP"
+          - "APPLICATION_ALL_OWNER_GROUP"
+          - "ENTITLEMENT_ALL_OWNER_GROUP"
+          - "ROLE_ALL_OWNER_GROUP"
+          - "SOURCE_ALL_OWNER_GROUP"
+          - "ACCOUNT_ALL_OWNER_GROUP"
+          - "MACHINE_ACCOUNT_ALL_OWNER_GROUP"
+          - "MACHINE_IDENTITY_ALL_OWNER_GROUP"
+          - "REQUESTED_TARGET_ALL_OWNER_GROUP"
+        example: "MANAGER_OF"
+        description: Type of identityID for the fallback approver.
+    description: Configuration for fallback approver. Used if the user cannot be found for whatever reason and escalation config does not exist.
+  machineIdentityManagerAssignment:
+    type: string
+    nullable: true
+    enum:
+      - "MANAGER_OF_REQUESTER"
+      - "MACHINE_IDENTITY_OWNER"
+      - "MANAGER_OF_MACHINE_IDENTITY_OWNER"
+      - "REQUESTED_TARGET_OWNER"
+      - "MANAGER_OF_REQUESTED_TARGET_OWNER"
+      - "ACCOUNT_OWNER"
+      - "MANAGER_OF_ACCOUNT_OWNER"
+    example: "MACHINE_IDENTITY_OWNER"
+    description: >-
+      Specifies how to treat the identity type "MANAGER_OF" when the requestee is a machine identity. If it is not set,
+      the default is MANAGER_OF_REQUESTER.
+  circumventApprovalProcess:
+    type: boolean
+    nullable: true
+    example: false
+    default: false
+    description: When true, all approvals will be created with the status "PASSED" effectively skipping the approval process. Note this field should only be used for Machine Account or Machine related approvals.
+  autoApprove:
+    type: string
+    nullable: true
+    enum:
+    - "OFF"
+    - "DIRECT"
+    - "INDIRECT"
+    - "SELF_REQUEST"
+    description: OFF will prevent the approval request from being assigned to the requester or requestee by assigning it to their manager instead.
+
+      DIRECT when the requester != requestee this will cause steps assigned directly to the requester to be auto-approved.
+
+      INDIRECT when the requester != requestee this will cause steps assigned to the requester or a group containing the requester to be auto-approved.
+
+      SELF_REQUEST will cause steps assigned to the requester or a group containing the requester to be auto-approved whether or not the requester is the same as the requestee.
+
+      This field will only be effective if requestedTarget.reauthRequired is set to false, otherwise the approval will have to be manually approved.
+    example: "OFF"
+  emailConfig:
+    type: object
+    nullable: true
+    properties:
+      assignedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify assigned approvers that a request is waiting for their review.
+        example: DEFAULT
+      requesterCompletedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requester that their request has been approved, rejected, cancelled, or expired.
+        example: DEFAULT
+      requesteeCompletedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requestee that their request has been approved, rejected, cancelled, or expired.
+        example: DEFAULT
+      commentedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify approvers, requester and requestees that another user has commented on the approval request.
+        example: DEFAULT
+      reassignedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify a newly assigned approver that the request has been reassigned to them.
+        example: DEFAULT
+      reminderTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to remind assigned approvers that a request is still pending their review.
+        example: DEFAULT
+      approverEscalationTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify newly assigned approvers that a request has been escalated to them.
+        example: DEFAULT
+      requesterEscalationTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requester that their request has been escalated to new approvers.
+        example: DEFAULT
+      timeoutTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify approvers, requester and requestees that the pending request has timed out.
+        example: "OFF"
+    description: Email notification templates for each notification type. Each template key can be null (use the parent configuration), "OFF" (send no notification), "DEFAULT" (use the default template), or the key of a custom notification template.
+  teamsConfig:
+    type: object
+    nullable: true
+    properties:
+      assignedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify assigned approvers that a request is waiting for their review.
+        example: DEFAULT
+      requesterCompletedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requester that their request has been approved, rejected, cancelled, or expired.
+        example: DEFAULT
+      requesteeCompletedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requestee that their request has been approved, rejected, cancelled, or expired.
+        example: DEFAULT
+      commentedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify approvers, requester and requestees that another user has commented on the approval request.
+        example: DEFAULT
+      reassignedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify a newly assigned approver that the request has been reassigned to them.
+        example: DEFAULT
+      reminderTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to remind assigned approvers that a request is still pending their review.
+        example: DEFAULT
+      approverEscalationTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify newly assigned approvers that a request has been escalated to them.
+        example: DEFAULT
+      requesterEscalationTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requester that their request has been escalated to new approvers.
+        example: DEFAULT
+      timeoutTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify approvers, requester and requestees that the pending request has timed out.
+        example: "OFF"
+    description: Microsoft Teams notification templates for each notification type. Each template key can be null (use the parent configuration), "OFF" (send no notification), "DEFAULT" (use the default template), or the key of a custom notification template.
+  slackConfig:
+    type: object
+    nullable: true
+    properties:
+      assignedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify assigned approvers that a request is waiting for their review.
+        example: DEFAULT
+      requesterCompletedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requester that their request has been approved, rejected, cancelled, or expired.
+        example: DEFAULT
+      requesteeCompletedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requestee that their request has been approved, rejected, cancelled, or expired.
+        example: DEFAULT
+      commentedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify approvers, requester and requestees that another user has commented on the approval request.
+        example: DEFAULT
+      reassignedTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify a newly assigned approver that the request has been reassigned to them.
+        example: DEFAULT
+      reminderTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to remind assigned approvers that a request is still pending their review.
+        example: DEFAULT
+      approverEscalationTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify newly assigned approvers that a request has been escalated to them.
+        example: DEFAULT
+      requesterEscalationTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify the requester that their request has been escalated to new approvers.
+        example: DEFAULT
+      timeoutTemplateKey:
+        type: string
+        nullable: true
+        description: Template key used to notify approvers, requester and requestees that the pending request has timed out.
+        example: "OFF"
+    description: Slack notification templates for each notification type. Each template key can be null (use the parent configuration), "OFF" (send no notification), "DEFAULT" (use the default template), or the key of a custom notification template.
+description: Approval config Object

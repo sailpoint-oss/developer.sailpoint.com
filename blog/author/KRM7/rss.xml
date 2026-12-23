@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Krishna Mummadi on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/KRM7</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Getting Started with SailPoint IIQ Development</title>
+      <link>https://developer.sailpoint.com/blog/getting-started-with-sailpoint-iiq-development</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/getting-started-with-sailpoint-iiq-development</guid>
+      <pubDate>Fri, 22 Mar 2024 14:57:19 GMT</pubDate>
+      <dc:creator>Krishna Mummadi</dc:creator>
+      <description>If you are looking to become a SailPoint developer but don’t know where to start, then congratulations, you are in the right place. When I first started working with SailPoint, I didn’t have a proper…</description>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

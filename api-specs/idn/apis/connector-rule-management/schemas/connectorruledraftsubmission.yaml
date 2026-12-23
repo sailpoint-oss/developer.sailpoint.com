@@ -1,0 +1,22 @@
+description: ConnectorRuleDraftSubmission
+type: object
+title: Connector Rule Draft Submission
+required:
+  - id
+  - status
+properties:
+  id:
+    type: string
+    description: >-
+      The ID of the connector rule. For a new rule, this is the ID the rule has once the change is approved. Use it to
+      get the pending change.
+    example: 8113d48c0b914f17b4c6072d4dcb9dfe
+  status:
+    type: string
+    description: >-
+      Status of the submitted change. `PENDING_REVIEW` means the rule is being reviewed automatically and has not been
+      sent to approvers yet. `PENDING_APPROVAL` means it is waiting for approvers.
+    enum:
+      - PENDING_REVIEW
+      - PENDING_APPROVAL
+    example: PENDING_APPROVAL

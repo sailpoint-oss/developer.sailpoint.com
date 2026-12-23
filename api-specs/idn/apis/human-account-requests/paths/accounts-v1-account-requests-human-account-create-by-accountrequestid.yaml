@@ -1,0 +1,78 @@
+get:
+  summary: Get human account create request
+  description: >-
+    Get the status of a human account create request. The caller must be the requester, the identity the account is
+    for, or an admin. An unknown id, or the id of another kind of request, is not found. While human account
+    provisioning is disabled, this endpoint returns 404.
+  operationId: getHumanAccountRequestV1
+  tags:
+  - Human Account Requests
+  parameters:
+  - name: X-SailPoint-Experimental
+    in: header
+    description: Use this header to enable this experimental API.
+    example: 'true'
+    schema:
+      type: string
+      default: 'true'
+    required: true
+  - in: path
+    name: accountRequestId
+    schema:
+      type: string
+    required: true
+    x-sailpoint-resource-operation-id: createHumanAccountRequestV1
+    description: Id returned when the human account create request was submitted.
+    example: 2d81808474683da6017468693c260196
+  responses:
+    '200':
+      description: Status of the human account create request.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/humanaccountcreatestatus.yaml
+          examples:
+            HumanAccountCreateStatus:
+              value:
+                accountRequestId: 2d81808474683da6017468693c260196
+                requestType: CREATE_HUMAN_ACCOUNT
+                createdAt: '2026-11-01T10:15:30Z'
+                completedAt: '2026-11-01T11:05:01Z'
+                overallStatus: SUCCESS
+                requester:
+                  type: IDENTITY
+                  id: 2c91808568c529c60168cca6f90c1313
+                  name: William Wilson
+                approvalRequestId: 90a7b947-578b-4285-98dc-5d5d01c7b736
+                accountRequestPhases:
+                - name: APPROVAL_PHASE
+                  state: APPROVED
+                  started: '2026-11-01T10:16:00Z'
+                  finished: '2026-11-01T11:00:00Z'
+                - name: PROVISIONING_PHASE
+                  state: PASSED
+                  started: '2026-11-01T11:01:00Z'
+                  finished: '2026-11-01T11:05:00Z'
+                errorDetails: null
+    '400':
+      $ref: ../../shared/responses/400.yaml
+    '401':
+      $ref: ../../shared/responses/401.yaml
+    '403':
+      $ref: ../../shared/responses/403.yaml
+    '404':
+      $ref: ../../shared/responses/404.yaml
+    '429':
+      $ref: ../../shared/responses/429.yaml
+    '500':
+      $ref: ../../shared/responses/500.yaml
+  security:
+  - userAuth:
+    - idn:account-request-status:read
+  - applicationAuth:
+    - idn:account-request-status:read
+  x-sailpoint-userLevels:
+  - USER
+  - ORG_ADMIN
+  - SOURCE_ADMIN
+  - HELPDESK

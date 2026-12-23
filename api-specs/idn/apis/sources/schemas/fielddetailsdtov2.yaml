@@ -1,0 +1,60 @@
+type: object
+title: Field Details Dto V2
+properties:
+  name:
+    type: string
+    description: The name of the attribute.
+    example: userName
+  transform:
+    type: object
+    nullable: true
+    description: The transform to apply to the field. This is null when the field has no transform.
+    example:
+      type: rule
+      attributes:
+        name: Create Unique LDAP Attribute
+    default: {}
+  attributes:
+    type: object
+    description: Attributes required for the transform
+    example:
+      template: firstname.lastname.uniqueCounter
+      cloudMaxUniqueChecks: '50'
+      cloudMaxSize: '20'
+      cloudRequired: 'true'
+  isRequired:
+    type: boolean
+    readOnly: true
+    description: Flag indicating whether or not the attribute is required.
+    default: false
+    example: false
+  type:
+    type: string
+    nullable: true
+    description: |
+      The type of the attribute. This is null when no type is set.
+
+      string: For text-based data.
+
+      int: For whole numbers.
+
+      long: For larger whole numbers.
+
+      date: For date and time values.
+
+      boolean: For true/false values.
+
+      secret: For sensitive data like passwords, which will be masked and encrypted.
+    enum:
+      - string
+      - int
+      - long
+      - date
+      - boolean
+      - secret
+    example: string
+  isMultiValued:
+    type: boolean
+    description: Flag indicating whether or not the attribute is multi-valued.
+    default: false
+    example: false

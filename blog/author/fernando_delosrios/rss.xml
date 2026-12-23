@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Fernando de los Rios Sanchez on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/fernando_delosrios</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Using Custom SaaS Connectors on IdentityIQ</title>
+      <link>https://developer.sailpoint.com/blog/using-custom-saas-connectors-on-identityiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/using-custom-saas-connectors-on-identityiq</guid>
+      <pubDate>Mon, 09 Jun 2025 17:49:02 GMT</pubDate>
+      <dc:creator>Fernando de los Rios Sanchez</dc:creator>
+      <description>Ever since the release of the SaaS Connectivity Framework, I’ve been using it to solve countless use cases that previously had little to no solution—at least not without a dedicated external system.…</description>
+      <category>saas-connector</category>
+      <category>identityiq-blog</category>
+    </item>
+    <item>
+      <title>Identity Security Cloud Extensibility: The Art of the Possible</title>
+      <link>https://developer.sailpoint.com/blog/identity-security-cloud-extensibility-the-art-of-the-possible</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/identity-security-cloud-extensibility-the-art-of-the-possible</guid>
+      <pubDate>Thu, 28 Mar 2024 09:21:52 GMT</pubDate>
+      <dc:creator>Fernando de los Rios Sanchez</dc:creator>
+      <description>The goal of this article is discussing some extensibility strategies on ISC in comparison with IIQ.</description>
+      <category>workflows</category>
+      <category>apis</category>
+      <category>connectors</category>
+      <category>rules</category>
+      <category>transforms</category>
+      <category>saas-connector</category>
+      <category>sailpoint-identity-security-blog</category>
+    </item>
+  </channel>
+</rss>

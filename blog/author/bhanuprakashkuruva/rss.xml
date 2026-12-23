@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Bhanu Prakash Kuruva on the SailPoint Developer Community Blog</title>
+    <link>https://developer.sailpoint.com//blog/author/bhanuprakashkuruva</link>
+    <description>Posts from the SailPoint Developer Community blog.</description>
+    <item>
+      <title>Provisioning of users in two different databases using a single JDBC connector application in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/provisioning-of-users-in-two-different-databases-using-a-single-jdbc-connector-application-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/provisioning-of-users-in-two-different-databases-using-a-single-jdbc-connector-application-in-iiq</guid>
+      <pubDate>Fri, 19 Dec 2025 11:18:35 GMT</pubDate>
+      <dc:creator>Bhanu Prakash Kuruva</dc:creator>
+      <description>This guide is for implementing a custom solution for one of the use cases, like provisioning of accounts from a single JDBC application to more than one database at a time. This solution has some…</description>
+
+    </item>
+    <item>
+      <title>Generate Email Alert for Requestable Groups Without Owners in IIQ</title>
+      <link>https://developer.sailpoint.com/blog/generate-email-alert-for-requestable-groups-without-owners-in-iiq</link>
+      <guid isPermaLink="true">https://developer.sailpoint.com/blog/generate-email-alert-for-requestable-groups-without-owners-in-iiq</guid>
+      <pubDate>Thu, 19 Sep 2024 00:09:47 GMT</pubDate>
+      <dc:creator>Bhanu Prakash Kuruva</dc:creator>
+      <description>Consider that your customer is using IdentityIQ for their IAM solution. The administrators face a challenge of checking the groups from the Active Directory application to see if group owners are…</description>
+      <category>rules</category>
+      <category>identityiq-blog</category>
+    </item>
+  </channel>
+</rss>

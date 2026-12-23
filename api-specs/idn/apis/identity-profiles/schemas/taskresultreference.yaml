@@ -1,0 +1,19 @@
+type: object
+title: Task Result Reference
+description: Reference to the task result of the delete job.
+properties:
+  type:
+    type: string
+    enum:
+      - TASK_RESULT
+    description: DTO type. Always TASK_RESULT.
+    example: TASK_RESULT
+  id:
+    type: string
+    description: ID of the task result.
+    example: ff8081814d977c21014da056804a0af3
+  name:
+    type: string
+    nullable: true
+    description: Name of the task result.
+    example: Identity Profile Deletion c8f030f2-b1a6-4e33-99e8-6935bc18735d

@@ -23,6 +23,7 @@ export default function ApiFilterPanel({
 }): ReactNode {
   const {
     state,
+    readerGroups,
     isActive,
     activeCount,
     toggleLabel,
@@ -32,17 +33,23 @@ export default function ApiFilterPanel({
     normalizeLabels,
   } = useApiFilters();
 
-  const labels = useMemo(() => collectLabels(items), [items]);
+  const labels = useMemo(
+    () => collectLabels(items, readerGroups),
+    [items, readerGroups],
+  );
 
   // A label from a URL can have another case ("saf") or not exist. Use the
-  // spelling from the spec and drop unknown labels.
+  // spelling from the spec and drop unknown labels. Wait for the reader's
+  // groups: until then, the labels of restricted endpoints are not known.
   useEffect(() => {
-    normalizeLabels(labels);
-  }, [labels, state.labels, normalizeLabels]);
+    if (readerGroups !== undefined) {
+      normalizeLabels(labels);
+    }
+  }, [labels, state.labels, readerGroups, normalizeLabels]);
 
   const {visible, total} = useMemo(
-    () => countVisibleItems(items, state),
-    [items, state],
+    () => countVisibleItems(items, state, readerGroups),
+    [items, state, readerGroups],
   );
 
   return (

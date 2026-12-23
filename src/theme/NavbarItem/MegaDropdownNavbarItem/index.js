@@ -21,7 +21,7 @@
  * is passed straight through to NavbarNavLink, so internal + external links,
  * active states and prefetching all behave exactly like normal dropdown links.
  */
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useRef, useEffect, useMemo} from 'react';
 import clsx from 'clsx';
 import {
   useCollapsible,
@@ -35,6 +35,7 @@ import {
   parseFilterFromSearch,
   useApiFilters,
 } from '@site/src/components/ApiFilters/ApiFilterContext';
+import {useLabelAccess} from '@site/src/components/ApiFilters/labelAccess';
 import styles from './styles.module.css';
 
 // ── MegaNav style switcher ────────────────────────────────────────────────
@@ -270,7 +271,25 @@ function MegaDropdownItemMobile({
   );
 }
 
-export default function MegaDropdownNavbarItem({mobile = false, ...props}) {
+// Drops the filter links whose labels are restricted to Discourse groups
+// that the reader is not in, for example `/docs/api?labels=SAF` when the SAF
+// endpoints have a `user-group` in the spec. Other links stay.
+function useAccessibleGroups(groups) {
+  const canUseLabel = useLabelAccess();
+  return useMemo(
+    () =>
+      (groups ?? []).map((group) => ({
+        ...group,
+        items: (group.items ?? []).filter((item) =>
+          (linkFilterLabels(item.to) ?? []).every(canUseLabel),
+        ),
+      })),
+    [groups, canUseLabel],
+  );
+}
+
+export default function MegaDropdownNavbarItem({mobile = false, groups, ...props}) {
   const Comp = mobile ? MegaDropdownItemMobile : MegaDropdownItemDesktop;
-  return <Comp {...props} />;
+  const accessibleGroups = useAccessibleGroups(groups);
+  return <Comp groups={accessibleGroups} {...props} />;
 }

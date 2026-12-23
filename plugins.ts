@@ -1,52 +1,30 @@
 const {createApiPageMD} = require('./createApiPageMD');
 import clsx from 'clsx';
-import apiLabels from './api-labels';
+import apiLabelAccessPlugin, {
+  ISC_SPEC_PATH,
+  readOperationLabels,
+} from './api-label-access';
 import apiRedirectsPlugin from './api-redirects-plugin';
 import discourseContentPlugin from './discourse-content-plugin';
 import llmsGeneratedIndexPlugin from './llms-generated-index-plugin';
 
 /**
  * Reads the filter metadata for the ISC API sidebar from one operation:
- * the `x-sailpoint-labels` extension, `deprecated: true`, and the
- * `X-SailPoint-Experimental` header parameter.
+ * the `x-sailpoint-labels` extension (labels and Discourse groups, see
+ * api-label-access.ts), `deprecated: true`, and the
+ * `X-SailPoint-Experimental` header parameter. `groups` is only present when
+ * the operation is restricted, so that the sidebar stays small.
  */
-// Labels from x-sailpoint-labels that the site shows. Edit api-labels.ts to
-// allow a new one. The map key is the lower-case name.
-const allowedLabelNames = new Map(
-  apiLabels.map(({name}) => [name.toLowerCase(), name]),
-);
-const warnedLabels = new Set<string>();
-
-function warnUnknownLabel(label: string, operationId?: string): void {
-  if (warnedLabels.has(label)) return;
-  warnedLabels.add(label);
-  console.warn(
-    `[api-labels] Ignored x-sailpoint-labels value "${label}"` +
-      (operationId ? ` (first seen on ${operationId})` : '') +
-      '. To show it on the site, add it to api-labels.ts.',
-  );
-}
-
 function getApiFilterProps(api: any): {
   labels: string[];
+  groups?: string[];
   deprecated: boolean;
   experimental: boolean;
 } {
-  const rawLabels = api?.['x-sailpoint-labels'];
-  const labels: string[] = [];
-  if (Array.isArray(rawLabels)) {
-    for (const rawLabel of rawLabels) {
-      if (typeof rawLabel !== 'string' || rawLabel.trim() === '') continue;
-      const label = allowedLabelNames.get(rawLabel.trim().toLowerCase());
-      if (label) {
-        if (!labels.includes(label)) labels.push(label);
-      } else {
-        warnUnknownLabel(rawLabel.trim(), api?.operationId);
-      }
-    }
-  }
+  const {labels, groups} = readOperationLabels(api);
   return {
     labels,
+    ...(groups.length > 0 ? {groups} : {}),
     deprecated: !!api?.deprecated,
     experimental: !!api?.parameters?.find(
       (param: any) => param?.name === 'X-SailPoint-Experimental',
@@ -61,6 +39,7 @@ function labelSlug(label: string): string {
 const pluginConfig = [
   [apiRedirectsPlugin, {}],
   [discourseContentPlugin, {}],
+  [apiLabelAccessPlugin, {}],
   [
     function disableExpensiveBundlerOptimizationPlugin() {
       return {
@@ -135,7 +114,7 @@ const pluginConfig = [
       docsPluginId: 'isc',
       config: {
         isc_versioned: {
-          specPath: 'static/api-specs/idn/sailpoint-api.yaml',
+          specPath: ISC_SPEC_PATH,
           outputDir: 'docs/api/',
           sidebarOptions: {
             groupPathsBy: 'tag',

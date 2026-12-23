@@ -11,6 +11,7 @@ tags: ['postman']
 ---
 
 import CMSLinkComponent from '@site/src/components/PostmanLink';
+import ApiLabelGate from '@site/src/components/ApiFilters/ApiLabelGate';
 
 [Postman](https://www.postman.com/) is a platform you can use to design, build, test, and iterate your APIs. Postman users and teams can create public workspaces they can use to make it easy to access their API collections and environments and get started. SailPoint maintains a [public workspace for the SailPoint Identity Security API collections](https://www.postman.com/sailpoint/workspace/identitynow). You can use this workspace to access all the SailPoint Identity Security API collections and stay up to date.
 
@@ -18,13 +19,43 @@ import CMSLinkComponent from '@site/src/components/PostmanLink';
 
 The following table lists the available SailPoint Identity Security API collections. To import a collection into your workspace, select the 'Run in Postman' button for your desired collection. Doing so forks the collection into your workspace.
 
-| API | Postman Collection |
-| --- | --- |
-| SailPoint Identity Security API | <CMSLinkComponent source="iscCollectionUrl"></CMSLinkComponent> |
-| SailPoint Agentic Fabric API | <CMSLinkComponent source="safCollectionUrl"></CMSLinkComponent> |
-| NERM API | <CMSLinkComponent source="nermCollectionUrl"></CMSLinkComponent> |
-| NERM 2025 API | <CMSLinkComponent source="nerm-v2025CollectionUrl"></CMSLinkComponent> |
-| SaaS Connectivity | [![Run in Postman](./img/button.svg)](https://god.gw.postman.com/run-collection/23226990-a0b5c429-d8dd-4fe2-a4a2-eb7ff85322ef?action=collection%2Ffork&collection-url=entityId%3D23226990-a0b5c429-d8dd-4fe2-a4a2-eb7ff85322ef%26entityType%3Dcollection%26workspaceId%3D80af54be-a333-4712-af5e-41aa9eccbdd0) |
+{/* This table is JSX, not Markdown, so that ApiLabelGate can hide a row.
+    Wrap the row of a collection for one API label in ApiLabelGate. If the
+    endpoints of the label are restricted to Discourse groups in the spec,
+    only the members of those groups see the row. */}
+
+<table>
+  <thead>
+    <tr>
+      <th>API</th>
+      <th>Postman Collection</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SailPoint Identity Security API</td>
+      <td><CMSLinkComponent source="iscCollectionUrl"></CMSLinkComponent></td>
+    </tr>
+    <ApiLabelGate label="SAF">
+      <tr>
+        <td>SailPoint Agentic Fabric API</td>
+        <td><CMSLinkComponent source="safCollectionUrl"></CMSLinkComponent></td>
+      </tr>
+    </ApiLabelGate>
+    <tr>
+      <td>NERM API</td>
+      <td><CMSLinkComponent source="nermCollectionUrl"></CMSLinkComponent></td>
+    </tr>
+    <tr>
+      <td>NERM 2025 API</td>
+      <td><CMSLinkComponent source="nerm-v2025CollectionUrl"></CMSLinkComponent></td>
+    </tr>
+    <tr>
+      <td>SaaS Connectivity</td>
+      <td><a href="https://god.gw.postman.com/run-collection/23226990-a0b5c429-d8dd-4fe2-a4a2-eb7ff85322ef?action=collection%2Ffork&collection-url=entityId%3D23226990-a0b5c429-d8dd-4fe2-a4a2-eb7ff85322ef%26entityType%3Dcollection%26workspaceId%3D80af54be-a333-4712-af5e-41aa9eccbdd0"><img src="/img/button.svg" alt="Run in Postman" /></a></td>
+    </tr>
+  </tbody>
+</table>
 
 You can also fork a collection by selecting the ellipses to the right of the collection and selecting 'Create a fork.'
 

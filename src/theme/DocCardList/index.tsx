@@ -8,6 +8,7 @@ import DocCard from '@theme/DocCard';
 import type {Props} from '@theme/DocCardList';
 import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
 import {
+  DEFAULT_API_FILTER_STATE,
   hasFilterableItems,
   isItemVisible,
   useApiFilters,
@@ -32,16 +33,23 @@ function DocCardListItem({item}: {item: PropSidebarItem}) {
 // the sidebar panel to cards of ISC API tags (customProps.apiFilter).
 export default function DocCardList(props: Props): ReactNode {
   const {items, className} = props;
-  const {state, isActive, reset} = useApiFilters();
+  const {state, readerGroups, isActive, reset} = useApiFilters();
   if (!items) {
     return <DocCardListForCurrentSidebarCategory {...props} />;
   }
   const filteredItems = filterDocCardListItems(items);
   const isApiList = hasFilterableItems(filteredItems);
+  // Restricted endpoints are hidden from readers outside their groups even
+  // when no filter is active. The total counts only what the reader can see.
+  const allowedItems = isApiList
+    ? filteredItems.filter((item) =>
+        isItemVisible(item, DEFAULT_API_FILTER_STATE, readerGroups),
+      )
+    : filteredItems;
   const shownItems =
     isApiList && isActive
-      ? filteredItems.filter((item) => isItemVisible(item, state))
-      : filteredItems;
+      ? allowedItems.filter((item) => isItemVisible(item, state, readerGroups))
+      : allowedItems;
 
   const activeParts = [
     ...state.labels,
@@ -56,7 +64,7 @@ export default function DocCardList(props: Props): ReactNode {
         <div className={filterStyles.filterNote} role="status">
           <span>
             Filters active: {activeParts.join(', ')}. Showing{' '}
-            {shownItems.length} of {filteredItems.length}.
+            {shownItems.length} of {allowedItems.length}.
           </span>
           <button
             type="button"

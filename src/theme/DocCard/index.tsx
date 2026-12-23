@@ -95,8 +95,8 @@ function CardLayout({
 function CardCategory({item}: {item: PropSidebarItemCategory}): ReactNode {
   const href = findFirstSidebarItemLink(item);
   const categoryItemsPlural = useCategoryItemsPlural();
-  const {state, isActive} = useApiFilters();
-  const {visible, total} = countVisibleItems(item.items, state);
+  const {state, readerGroups, isActive} = useApiFilters();
+  const {visible, total} = countVisibleItems(item.items, state, readerGroups);
   const filterDescription =
     isActive && total > 0 ? `${visible} of ${total} endpoints` : undefined;
 

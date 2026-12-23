@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import {useLocation} from '@docusaurus/router';
 import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+import {useForumGroups} from '@site/src/components/community/forum';
 
 /**
  * Filter metadata that `createDocItem` in plugins.ts adds to each ISC API
@@ -16,9 +17,40 @@ import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
  */
 export type ApiFilterProps = {
   labels: string[];
+  /**
+   * Discourse groups that can see the endpoint, from `user-group` in
+   * `x-sailpoint-labels`. Missing or empty means everybody.
+   */
+  groups?: string[];
   deprecated: boolean;
   experimental: boolean;
 };
+
+/**
+ * The names of the Discourse groups of the reader. `undefined` while the site
+ * asks the forum (and during server rendering), an empty list when logged out.
+ */
+export type ReaderGroups = string[] | undefined;
+
+/**
+ * True if a reader in `readerGroups` can see something that is restricted to
+ * `groups`. Not restricted means everybody. While the reader is unknown, a
+ * restricted item is hidden, so it does not show and then go away.
+ * Discourse group names do not depend on case.
+ */
+export function canAccessGroups(
+  groups: string[] | undefined,
+  readerGroups: ReaderGroups,
+): boolean {
+  if (!groups || groups.length === 0) {
+    return true;
+  }
+  if (!readerGroups) {
+    return false;
+  }
+  const mine = new Set(readerGroups.map((group) => group.toLowerCase()));
+  return groups.some((group) => mine.has(group.toLowerCase()));
+}
 
 export type ApiStatus = 'stable' | 'experimental' | 'deprecated';
 
@@ -49,6 +81,8 @@ const STATUS_NONE = 'none';
 
 type ApiFilterContextValue = {
   state: ApiFilterState;
+  /** The Discourse groups of the reader. Restricted endpoints use them. */
+  readerGroups: ReaderGroups;
   isActive: boolean;
   activeCount: number;
   toggleLabel: (label: string) => void;
@@ -170,6 +204,7 @@ export function buildFilterUrl(state: ApiFilterState): string {
 
 export function ApiFilterProvider({children}: {children: ReactNode}) {
   const location = useLocation();
+  const readerGroups = useForumGroups();
   // The first render uses the default state on the server and in the browser.
   // The stored state loads after hydration, so the HTML from SSR stays valid.
   const [state, setState] = useState<ApiFilterState>(DEFAULT_API_FILTER_STATE);
@@ -281,6 +316,7 @@ export function ApiFilterProvider({children}: {children: ReactNode}) {
     const activeCount = state.labels.length + hiddenStatuses;
     return {
       state,
+      readerGroups,
       isActive: activeCount > 0,
       activeCount,
       toggleLabel,
@@ -289,7 +325,15 @@ export function ApiFilterProvider({children}: {children: ReactNode}) {
       reset,
       normalizeLabels,
     };
-  }, [state, toggleLabel, toggleStatus, setCollapsed, reset, normalizeLabels]);
+  }, [
+    state,
+    readerGroups,
+    toggleLabel,
+    toggleStatus,
+    setCollapsed,
+    reset,
+    normalizeLabels,
+  ]);
 
   return (
     <ApiFilterContext.Provider value={value}>
@@ -327,21 +371,35 @@ export function getApiFilterProps(
     : undefined;
 }
 
+/** True if the reader can see the endpoint. Items without filter metadata are open. */
+export function canAccessItem(
+  item: PropSidebarItem,
+  readerGroups: ReaderGroups,
+): boolean {
+  return canAccessGroups(getApiFilterProps(item)?.groups, readerGroups);
+}
+
 /**
- * Returns true if the filter state shows the item.
+ * Returns true if the filter state shows the item, and the reader can see it.
  * Items without filter metadata (guides, NERM, IIQ) are always visible.
+ * A category is visible if it has a visible endpoint, or if it has no
+ * endpoints at all.
  */
 export function isItemVisible(
   item: PropSidebarItem,
   state: ApiFilterState,
+  readerGroups: ReaderGroups,
 ): boolean {
   if (item.type === 'category') {
-    const {visible, total} = countVisibleItems(item.items, state);
-    return total === 0 || visible > 0;
+    const {visible, total} = countVisibleItems(item.items, state, readerGroups);
+    return total === 0 ? !hasFilterableItems(item.items) : visible > 0;
   }
   const props = getApiFilterProps(item);
   if (!props) {
     return true;
+  }
+  if (!canAccessGroups(props.groups, readerGroups)) {
+    return false;
   }
   if (props.deprecated && !state.statuses.deprecated) {
     return false;
@@ -362,21 +420,26 @@ export function isItemVisible(
   return true;
 }
 
-/** Counts the endpoints with filter metadata, and how many of them are visible. */
+/**
+ * Counts the endpoints with filter metadata that the reader can see (total),
+ * and how many of them the filter shows (visible). Endpoints that the reader
+ * cannot see do not count, so the numbers do not tell that they exist.
+ */
 export function countVisibleItems(
   items: PropSidebarItem[],
   state: ApiFilterState,
+  readerGroups: ReaderGroups,
 ): {visible: number; total: number} {
   let visible = 0;
   let total = 0;
   for (const item of items) {
     if (item.type === 'category') {
-      const sub = countVisibleItems(item.items, state);
+      const sub = countVisibleItems(item.items, state, readerGroups);
       visible += sub.visible;
       total += sub.total;
-    } else if (getApiFilterProps(item)) {
+    } else if (getApiFilterProps(item) && canAccessItem(item, readerGroups)) {
       total += 1;
-      if (isItemVisible(item, state)) {
+      if (isItemVisible(item, state, readerGroups)) {
         visible += 1;
       }
     }
@@ -393,14 +456,17 @@ export function hasFilterableItems(items: PropSidebarItem[]): boolean {
   );
 }
 
-/** Collects all labels in the tree, sorted by name. */
-export function collectLabels(items: PropSidebarItem[]): string[] {
+/** Collects the labels of the endpoints that the reader can see, sorted by name. */
+export function collectLabels(
+  items: PropSidebarItem[],
+  readerGroups: ReaderGroups,
+): string[] {
   const labels = new Set<string>();
   const walk = (list: PropSidebarItem[]) => {
     for (const item of list) {
       if (item.type === 'category') {
         walk(item.items);
-      } else {
+      } else if (canAccessItem(item, readerGroups)) {
         getApiFilterProps(item)?.labels.forEach((label) => labels.add(label));
       }
     }

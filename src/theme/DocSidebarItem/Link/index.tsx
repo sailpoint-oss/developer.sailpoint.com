@@ -9,6 +9,7 @@ import type {Props} from '@theme/DocSidebarItem/Link';
 
 import styles from './styles.module.css';
 import {
+  canAccessItem,
   getApiFilterProps,
   isItemVisible,
   useApiFilters,
@@ -35,10 +36,15 @@ export default function DocSidebarItemLink({
   const {href, label, className, autoAddBaseUrl} = item;
   const isActive = isActiveSidebarItem(item, activePath);
   const isInternalLink = isInternalUrl(href);
-  const {state} = useApiFilters();
+  const {state, readerGroups} = useApiFilters();
   const apiFilter = getApiFilterProps(item);
-  // Never hide the link of the page that is open.
-  if (apiFilter && !isActive && !isItemVisible(item, state)) {
+  // Hide a restricted endpoint from readers outside its groups, also when its
+  // page is open. Never hide the open page because of the filter.
+  if (
+    apiFilter &&
+    (!canAccessItem(item, readerGroups) ||
+      (!isActive && !isItemVisible(item, state, readerGroups)))
+  ) {
     return null;
   }
   return (

@@ -144,17 +144,29 @@ function CategoryLinkLabel({label, count}: {label: string; count?: number}) {
 }
 
 /**
- * If the API filter is active and the category has ISC API endpoints,
- * returns the number of visible endpoints. Otherwise returns undefined.
+ * The API filter numbers of a category with ISC API endpoints:
+ * - `count`: if the filter is active, the number of visible endpoints.
+ *   Otherwise undefined.
+ * - `noAccess`: true if the reader can see none of its endpoints, because
+ *   they are all restricted to Discourse groups.
  */
-function useFilteredCount(item: Props['item']): number | undefined {
-  const {state, isActive} = useApiFilters();
+function useCategoryFilter(item: Props['item']): {
+  count: number | undefined;
+  noAccess: boolean;
+} {
+  const {state, readerGroups, isActive} = useApiFilters();
   return useMemo(() => {
-    if (!isActive || !hasFilterableItems(item.items)) {
-      return undefined;
+    if (!hasFilterableItems(item.items)) {
+      return {count: undefined, noAccess: false};
     }
-    return countVisibleItems(item.items, state).visible;
-  }, [isActive, item.items, state]);
+    const {visible, total} = countVisibleItems(item.items, state, readerGroups);
+    return {count: isActive ? visible : undefined, noAccess: total === 0};
+  }, [isActive, item.items, state, readerGroups]);
+}
+
+/** The number of visible endpoints, if the API filter is active. */
+function useFilteredCount(item: Props['item']): number | undefined {
+  return useCategoryFilter(item).count;
 }
 
 export default function DocSidebarItemCategory(props: Props): ReactNode {
@@ -162,12 +174,14 @@ export default function DocSidebarItemCategory(props: Props): ReactNode {
     props.item.items,
     props.activePath,
   );
-  const filteredCount = useFilteredCount(props.item);
-  // Hide a category with no endpoint that matches the API filter,
-  // but never the category of the page that is open.
+  const {count: filteredCount, noAccess} = useCategoryFilter(props.item);
+  // Hide a category whose endpoints the reader cannot see. Hide a category
+  // with no endpoint that matches the API filter, but never the category of
+  // the page that is open.
   if (
-    filteredCount === 0 &&
-    !isActiveSidebarItem(props.item, props.activePath)
+    noAccess ||
+    (filteredCount === 0 &&
+      !isActiveSidebarItem(props.item, props.activePath))
   ) {
     return null;
   }
